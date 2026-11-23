@@ -300,10 +300,25 @@
     else alert(added?('Added '+added+' project'+(added!==1?'s':'')+' to the status report.'):'Synced — all live projects are on the report.');
   };
 
+  // Keep the printed report to one landscape page: measure it at the printable width
+  // (11in − 0.8in margins) and shrink it just enough to fit the height (8.5in − 0.8in).
+  function statusFitCSS(){
+    var src=document.getElementById('status-print'); if(!src) return '';
+    var W=Math.floor(10.2*96), H=Math.floor(7.7*96)-12;
+    var probe=document.createElement('div');
+    probe.style.cssText='position:absolute;left:-99999px;top:0;width:'+W+'px;visibility:hidden';
+    probe.innerHTML=src.innerHTML; document.body.appendChild(probe);
+    var h=probe.scrollHeight, w=probe.scrollWidth; probe.remove();
+    var k=Math.min(1, H/Math.max(1,h), W/Math.max(1,w));
+    if(k>=1) return '';
+    k=Math.floor(k*1000)/1000;
+    return 'body>*{zoom:'+k+'}';
+  }
+
   window.statusPrint = function(){
     if(!document.getElementById('status-print')) renderStatus();
     if(typeof printPreview==='function')
-      printPreview('status-print','Weekly Procurement Status','@page{size:landscape;margin:0.4in}table{width:100%}', 'Weekly Status');
+      printPreview('status-print','Weekly Procurement Status','@page{size:letter landscape;margin:0.4in}html,body{margin:0;padding:0}table{width:100%}tr,td{page-break-inside:avoid;break-inside:avoid}'+statusFitCSS(), 'Weekly Status');
     else window.print();
   };
 })();

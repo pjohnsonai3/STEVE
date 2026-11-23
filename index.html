@@ -398,8 +398,26 @@
 
     <!-- WEEKLY STATUS (global) -->
     <div class="page" id="page-status">
+      <div class="no-print" style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:var(--text2)">
+        <label for="status-zoom">Text size</label>
+        <button class="btn btn-sm" onclick="statusZoomStep(-10)" title="Smaller">A&minus;</button>
+        <input type="range" id="status-zoom" min="80" max="200" step="10" value="100" oninput="statusZoomSet(this.value)" style="width:140px" />
+        <button class="btn btn-sm" onclick="statusZoomStep(10)" title="Larger">A+</button>
+        <span id="status-zoom-val" style="min-width:38px;text-align:right">100%</span>
+        <button class="btn btn-sm" onclick="statusZoomSet(100)">Reset</button>
+      </div>
       <div id="status-body"></div>
     </div>
+    <script>
+    function statusZoomSet(v){
+      v=Math.max(80,Math.min(200,parseInt(v)||100));
+      var b=document.getElementById('status-body'),r=document.getElementById('status-zoom'),t=document.getElementById('status-zoom-val');
+      if(b) b.style.zoom=v/100; if(r) r.value=v; if(t) t.textContent=v+'%';
+      try{localStorage.setItem('steve_status_zoom',v)}catch(e){}
+    }
+    function statusZoomStep(d){ statusZoomSet((parseInt((document.getElementById('status-zoom')||{}).value)||100)+d); }
+    document.addEventListener('DOMContentLoaded',function(){ var v=100; try{v=localStorage.getItem('steve_status_zoom')||100}catch(e){} statusZoomSet(v); });
+    </script>
 
     <!-- DASHBOARD (legacy global view — no longer in nav) -->
     <div class="page" id="page-dashboard">
@@ -19292,7 +19310,7 @@ document.addEventListener('wheel', function(e){
 </script>
 <script>
 // Version stamp: when this copy of STEVE was last updated, plus a nudge when a newer one is online.
-var STEVE_BUILD='2026-11-17T20:58:25.425Z';
+var STEVE_BUILD='2026-11-23T16:00:10.795Z';
 (function(){
   function fmt(iso){ var d=new Date(iso); return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' · '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); }
   function show(newer){
