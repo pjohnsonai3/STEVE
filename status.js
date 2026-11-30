@@ -125,6 +125,10 @@
 
   let STATUS_ROWS = null;
 
+  // Printed column widths (% of the page width). Long-text columns get more room
+  // so cells wrap into fewer lines and rows stay short.
+  const PRINT_W = { project:15, projectContact:9, procContact:10, paDate:16, firstPOs:12, lastPOs:12, install:16, closeout:10 };
+
   // Derive a row's auto-fields from live STEVE data for one project.
   function deriveProject(p){
     const fmt = iso => { if(!iso) return ''; const d=new Date(iso); return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}); };
@@ -255,9 +259,10 @@
             '<div style="font-size:24px;font-weight:700">Weekly Procurement Status</div>'+
             '<div style="font-size:15px;color:#555">Week of '+week+'</div>'+
           '</div>'+
-          '<table style="width:100%;border-collapse:collapse;font-size:14px">'+
-            '<thead><tr>'+STATUS_COLS.map(c=>'<th style="background:#3F606D;color:#fff;text-align:left;font-weight:600;font-size:13px;padding:8px 10px;border:1px solid #33505c;vertical-align:top">'+c.label+'</th>').join('')+'</tr></thead>'+
-            '<tbody>'+STATUS_ROWS.map(function(row){ return '<tr>'+STATUS_COLS.map(function(c){ return '<td style="border:1px solid #d5dbde;padding:7px 10px;vertical-align:top;line-height:1.4'+(c.k==='project'?';font-weight:600':'')+'">'+(row[c.k]||'')+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody>'+
+          '<table class="st-print-table" style="width:100%;border-collapse:collapse;table-layout:fixed">'+
+            '<colgroup>'+STATUS_COLS.map(c=>'<col style="width:'+(PRINT_W[c.k]||12)+'%">').join('')+'</colgroup>'+
+            '<thead><tr>'+STATUS_COLS.map(c=>'<th style="background:#3F606D;color:#fff;text-align:left;font-weight:600;font-size:.92em;padding:.45em .6em;border:1px solid #33505c;vertical-align:top;line-height:1.25">'+c.label+'</th>').join('')+'</tr></thead>'+
+            '<tbody>'+STATUS_ROWS.map(function(row){ return '<tr>'+STATUS_COLS.map(function(c){ return '<td style="border:1px solid #d5dbde;padding:.35em .6em;vertical-align:top;line-height:1.28;overflow-wrap:anywhere'+(c.k==='project'?';font-weight:600':'')+'">'+(row[c.k]||'')+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody>'+
           '</table>'+
         '</div>'+
       '</div>';
@@ -300,16 +305,30 @@
     else alert(added?('Added '+added+' project'+(added!==1?'s':'')+' to the status report.'):'Synced — all live projects are on the report.');
   };
 
-  // Print at full size and let the report flow onto extra landscape pages, with the
-  // column headers repeated, rather than shrinking the text to squeeze onto one page.
+  // Tabloid landscape (17in x 11in, 0.4in margins). Find the LARGEST cell text size
+  // that still fits the whole report on one page: the table spans the full page
+  // width and text wraps inside each cell.
+  const PAGE_W_IN = 17, PAGE_H_IN = 11, MARGIN_IN = 0.4;
   function statusFitCSS(){
-    return 'thead{display:table-header-group}';
+    var src=document.getElementById('status-print'); if(!src) return '';
+    var W=Math.floor((PAGE_W_IN-2*MARGIN_IN)*96), H=Math.floor((PAGE_H_IN-2*MARGIN_IN)*96)-16;
+    var probe=document.createElement('div');
+    probe.style.cssText='position:absolute;left:-99999px;top:0;width:'+W+'px;visibility:hidden';
+    probe.innerHTML=src.innerHTML; document.body.appendChild(probe);
+    var tbl=probe.querySelector('.st-print-table');
+    var best=8;
+    for(var fs=22; fs>=8; fs-=0.5){
+      if(tbl) tbl.style.fontSize=fs+'px';
+      if(probe.scrollHeight<=H){ best=fs; break; }
+    }
+    probe.remove();
+    return '.st-print-table{font-size:'+best+'px}.st-print-table td *{font-size:inherit !important}';
   }
 
   window.statusPrint = function(){
     if(!document.getElementById('status-print')) renderStatus();
     if(typeof printPreview==='function')
-      printPreview('status-print','Weekly Procurement Status','@page{size:letter landscape;margin:0.4in}html,body{margin:0;padding:0}table{width:100%}tr,td{page-break-inside:avoid;break-inside:avoid}'+statusFitCSS(), 'Weekly Status');
+      printPreview('status-print','Weekly Procurement Status','@page{size:'+PAGE_W_IN+'in '+PAGE_H_IN+'in;margin:'+MARGIN_IN+'in}html,body{margin:0;padding:0}table{width:100%}tr,td{page-break-inside:avoid;break-inside:avoid}'+statusFitCSS(), 'Weekly Status');
     else window.print();
   };
 })();
