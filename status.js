@@ -252,12 +252,12 @@
       '<div id="status-print" style="display:none">'+
         '<div style="font-family:\'Source Sans 3\',Arial,sans-serif;color:#1a1a1a">'+
           '<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1a1a1a;padding-bottom:8px;margin-bottom:14px">'+
-            '<div style="font-size:18px;font-weight:700">Weekly Procurement Status</div>'+
-            '<div style="font-size:12px;color:#555">Week of '+week+'</div>'+
+            '<div style="font-size:24px;font-weight:700">Weekly Procurement Status</div>'+
+            '<div style="font-size:15px;color:#555">Week of '+week+'</div>'+
           '</div>'+
-          '<table style="width:100%;border-collapse:collapse;font-size:10.5px">'+
-            '<thead><tr>'+STATUS_COLS.map(c=>'<th style="background:#3F606D;color:#fff;text-align:left;font-weight:600;padding:7px 10px;border:1px solid #33505c;vertical-align:top">'+c.label+'</th>').join('')+'</tr></thead>'+
-            '<tbody>'+STATUS_ROWS.map(function(row){ return '<tr>'+STATUS_COLS.map(function(c){ return '<td style="border:1px solid #d5dbde;padding:6px 9px;vertical-align:top;line-height:1.4'+(c.k==='project'?';font-weight:600':'')+'">'+(row[c.k]||'')+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody>'+
+          '<table style="width:100%;border-collapse:collapse;font-size:14px">'+
+            '<thead><tr>'+STATUS_COLS.map(c=>'<th style="background:#3F606D;color:#fff;text-align:left;font-weight:600;font-size:13px;padding:8px 10px;border:1px solid #33505c;vertical-align:top">'+c.label+'</th>').join('')+'</tr></thead>'+
+            '<tbody>'+STATUS_ROWS.map(function(row){ return '<tr>'+STATUS_COLS.map(function(c){ return '<td style="border:1px solid #d5dbde;padding:7px 10px;vertical-align:top;line-height:1.4'+(c.k==='project'?';font-weight:600':'')+'">'+(row[c.k]||'')+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody>'+
           '</table>'+
         '</div>'+
       '</div>';
@@ -300,19 +300,10 @@
     else alert(added?('Added '+added+' project'+(added!==1?'s':'')+' to the status report.'):'Synced — all live projects are on the report.');
   };
 
-  // Keep the printed report to one landscape page: measure it at the printable width
-  // (11in − 0.8in margins) and shrink it just enough to fit the height (8.5in − 0.8in).
+  // Print at full size and let the report flow onto extra landscape pages, with the
+  // column headers repeated, rather than shrinking the text to squeeze onto one page.
   function statusFitCSS(){
-    var src=document.getElementById('status-print'); if(!src) return '';
-    var W=Math.floor(10.2*96), H=Math.floor(7.7*96)-12;
-    var probe=document.createElement('div');
-    probe.style.cssText='position:absolute;left:-99999px;top:0;width:'+W+'px;visibility:hidden';
-    probe.innerHTML=src.innerHTML; document.body.appendChild(probe);
-    var h=probe.scrollHeight, w=probe.scrollWidth; probe.remove();
-    var k=Math.min(1, H/Math.max(1,h), W/Math.max(1,w));
-    if(k>=1) return '';
-    k=Math.floor(k*1000)/1000;
-    return 'body>*{zoom:'+k+'}';
+    return 'thead{display:table-header-group}';
   }
 
   window.statusPrint = function(){

@@ -61,13 +61,16 @@
     return UNKNOWN_BAND;
   }
 
-  // Compare two item numbers: number first, then suffix — so 101 precedes 101A,
-  // and 401F precedes 401H. Unnumbered lines sort last, keeping their order.
+  // Compare two item numbers: prefix letters first (D before PDR before PP), then the
+  // number, then the suffix — so D-101 precedes D-101A, and D-401F precedes D-401H.
+  // Unnumbered lines sort last, keeping their order.
   function cmpItems(a, b) {
     var pa = parseNum(a.itemNum), pb = parseNum(b.itemNum);
     if (!pa && !pb) return 0;
     if (!pa) return 1;
     if (!pb) return -1;
+    var xa = pa.prefix.toUpperCase(), xb = pb.prefix.toUpperCase();
+    if (xa !== xb) return xa < xb ? -1 : 1;
     if (pa.num !== pb.num) return pa.num - pb.num;
     if (pa.suffix !== pb.suffix) return pa.suffix < pb.suffix ? -1 : 1;
     return 0;
@@ -94,16 +97,9 @@
     var before = lines().map(function (i) { return i.id; }).join('|');
 
     gs.forEach(function (g) {
-      // Room-coded numbers (L-100, MLR-100, PD-100…) stay grouped by their code,
-      // in the order the codes first appear; numbers sort within each code.
-      var rank = {}, nr = 0;
-      g.items.forEach(function (it) { var p = parseNum(it.itemNum); var k = p ? p.prefix.toUpperCase() : ''; if (p && !(k in rank)) rank[k] = nr++; });
+      // Prefix letters, then number, then suffix (D-200, D-201, D-201B… PDR-200… PP-200…).
       var stable = g.items.map(function (it, i) { return { it: it, i: i }; });
-      stable.sort(function (x, y) {
-        var px = parseNum(x.it.itemNum), py = parseNum(y.it.itemNum);
-        if (px && py) { var rx = rank[px.prefix.toUpperCase()], ry = rank[py.prefix.toUpperCase()]; if (rx !== ry) return rx - ry; }
-        return cmpItems(x.it, y.it) || x.i - y.i;
-      });
+      stable.sort(function (x, y) { return cmpItems(x.it, y.it) || x.i - y.i; });
       g.items = stable.map(function (x) { return x.it; });
     });
 
