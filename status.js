@@ -305,30 +305,44 @@
     else alert(added?('Added '+added+' project'+(added!==1?'s':'')+' to the status report.'):'Synced — all live projects are on the report.');
   };
 
-  // Tabloid landscape (17in x 11in, 0.4in margins). Find the LARGEST cell text size
-  // that still fits the whole report on one page: the table spans the full page
-  // width and text wraps inside each cell.
-  const PAGE_W_IN = 17, PAGE_H_IN = 11, MARGIN_IN = 0.4;
-  function statusFitCSS(){
-    var src=document.getElementById('status-print'); if(!src) return '';
-    var W=Math.floor((PAGE_W_IN-2*MARGIN_IN)*96), H=Math.floor((PAGE_H_IN-2*MARGIN_IN)*96)-16;
-    var probe=document.createElement('div');
-    probe.style.cssText='position:absolute;left:-99999px;top:0;width:'+W+'px;visibility:hidden';
-    probe.innerHTML=src.innerHTML; document.body.appendChild(probe);
-    var tbl=probe.querySelector('.st-print-table');
-    var best=8;
-    for(var fs=22; fs>=8; fs-=0.5){
-      if(tbl) tbl.style.fontSize=fs+'px';
-      if(probe.scrollHeight<=H){ best=fs; break; }
-    }
-    probe.remove();
-    return '.st-print-table{font-size:'+best+'px}.st-print-table td *{font-size:inherit !important}';
+  // Tabloid landscape (17in x 11in, 0.4in margins). The "Text size" slider above the
+  // table sets the printed text size (100% = 15px). The fit runs inside the print window
+  // itself, right before printing, once fonts have loaded: if the chosen size would
+  // spill onto a second page it steps down just enough to keep everything on one page.
+  const PAGE_W_IN = 17, PAGE_H_IN = 11, MARGIN_IN = 0.4, PRINT_BASE_PX = 15;
+
+  function statusPrintTargetPx(){
+    var r=document.getElementById('status-zoom');
+    var z=parseInt(r&&r.value)||100;
+    return Math.round(PRINT_BASE_PX*z/100*2)/2;
+  }
+
+  function fitScript(target){
+    var W=Math.floor((PAGE_W_IN-2*MARGIN_IN)*96), H=Math.floor((PAGE_H_IN-2*MARGIN_IN)*96)-10;
+    return '<scr'+'ipt>(function(){'+
+      'var T='+target+',MIN=7,W='+W+',H='+H+';'+
+      'function fit(){var r=document.getElementById("stp-root");if(!r)return;var t=r.querySelector(".st-print-table");if(!t)return;'+
+        'r.style.width=W+"px";var fs=T;'+
+        'for(;fs>MIN;fs-=0.5){t.style.fontSize=fs+"px";if(r.scrollHeight<=H)break;}'+
+        't.style.fontSize=fs+"px";r.style.width="";}'+
+      'var p=window.print;window.print=function(){try{fit();}catch(e){}p.call(window);};'+
+      'try{fit();}catch(e){}'+
+    '})();</scr'+'ipt>';
   }
 
   window.statusPrint = function(){
-    if(!document.getElementById('status-print')) renderStatus();
-    if(typeof printPreview==='function')
-      printPreview('status-print','Weekly Procurement Status','@page{size:'+PAGE_W_IN+'in '+PAGE_H_IN+'in;margin:'+MARGIN_IN+'in}html,body{margin:0;padding:0}table{width:100%}tr,td{page-break-inside:avoid;break-inside:avoid}'+statusFitCSS(), 'Weekly Status');
-    else window.print();
+    renderStatus();   // rebuild the print copy from the latest edits
+    var src=document.getElementById('status-print');
+    if(!src || typeof printPreview!=='function'){ window.print(); return; }
+    var job=document.createElement('div'); job.id='status-print-job'; job.style.display='none';
+    job.innerHTML='<div id="stp-root">'+src.innerHTML+'</div>'+fitScript(statusPrintTargetPx());
+    document.body.appendChild(job);
+    try{
+      printPreview('status-print-job','Weekly Procurement Status',
+        '@page{size:'+PAGE_W_IN+'in '+PAGE_H_IN+'in;margin:'+MARGIN_IN+'in}'+
+        'html,body{margin:0;padding:0}table{width:100%}'+
+        '.st-print-table td *{font-size:inherit !important}'+
+        'tr,td{page-break-inside:avoid;break-inside:avoid}', 'Weekly Status');
+    } finally { job.remove(); }
   };
 })();
