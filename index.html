@@ -398,25 +398,31 @@
 
     <!-- WEEKLY STATUS (global) -->
     <div class="page" id="page-status">
-      <div class="no-print" style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:var(--text2)">
-        <label for="status-zoom">Text size</label>
-        <button class="btn btn-sm" onclick="statusZoomStep(-10)" title="Smaller">A&minus;</button>
-        <input type="range" id="status-zoom" min="80" max="200" step="10" value="100" oninput="statusZoomSet(this.value)" style="width:140px" />
-        <button class="btn btn-sm" onclick="statusZoomStep(10)" title="Larger">A+</button>
-        <span id="status-zoom-val" style="min-width:38px;text-align:right">100%</span>
-        <button class="btn btn-sm" onclick="statusZoomSet(100)">Reset</button>
+      <div class="no-print" style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:8px;font-size:12px;color:var(--text2)">
+        <label for="status-zoom">Print text size</label>
+        <div style="display:flex;flex-direction:column;align-items:stretch;width:150px">
+          <input type="range" id="status-zoom" min="0" max="2" step="1" value="1" list="status-zoom-ticks" oninput="statusPrintSizeSet(this.value)" aria-valuetext="12 pt" style="width:100%;margin:0" />
+          <datalist id="status-zoom-ticks"><option value="0" label="10 pt"></option><option value="1" label="12 pt"></option><option value="2" label="14 pt"></option></datalist>
+          <div aria-hidden="true" style="display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-top:2px"><span>10 pt</span><span>12 pt</span><span>14 pt</span></div>
+        </div>
+        <span id="status-zoom-val" style="min-width:40px;text-align:right;font-weight:600;color:var(--text)">12 pt</span>
       </div>
       <div id="status-body"></div>
     </div>
     <script>
-    function statusZoomSet(v){
-      v=Math.max(80,Math.min(200,parseInt(v)||100));
+    // Weekly Status print text size: 10, 12 or 14 pt. The table on screen scales to match.
+    var STATUS_PRINT_PT = [10,12,14];
+    function statusPrintSizeSet(i){
+      i=Math.max(0,Math.min(2,parseInt(i))); if(isNaN(i)) i=1;
+      var pt=STATUS_PRINT_PT[i];
       var b=document.getElementById('status-body'),r=document.getElementById('status-zoom'),t=document.getElementById('status-zoom-val');
-      if(b) b.style.zoom=v/100; if(r) r.value=v; if(t) t.textContent=v+'%';
-      try{localStorage.setItem('steve_status_zoom',v)}catch(e){}
+      if(b) b.style.zoom=(pt*96/72/12.5).toFixed(3);   // screen table is 12.5px at 100%
+      if(r){ r.value=i; r.setAttribute('aria-valuetext',pt+' pt'); }
+      if(t) t.textContent=pt+' pt';
+      window.statusPrintPt=pt;
+      try{localStorage.setItem('steve_status_print_pt',pt)}catch(e){}
     }
-    function statusZoomStep(d){ statusZoomSet((parseInt((document.getElementById('status-zoom')||{}).value)||100)+d); }
-    document.addEventListener('DOMContentLoaded',function(){ var v=100; try{v=localStorage.getItem('steve_status_zoom')||100}catch(e){} statusZoomSet(v); });
+    document.addEventListener('DOMContentLoaded',function(){ var pt=12; try{pt=parseInt(localStorage.getItem('steve_status_print_pt'))||12}catch(e){} var i=STATUS_PRINT_PT.indexOf(pt); statusPrintSizeSet(i<0?1:i); });
     </script>
 
     <!-- DASHBOARD (legacy global view — no longer in nav) -->
@@ -19259,7 +19265,7 @@ document.addEventListener('wheel', function(e){
 <script src="closeout-binder.js?v=1789494623914"></script>
 <script src="pdf-images.js?v=1789494623914"></script>
 <script src="attachments.js?v=1789494623914"></script>
-<script src="status.js?v=1796067000000"></script>
+<script src="status.js?v=1796068000000"></script>
 <script src="cleanup.js?v=1789494623914"></script>
 <script src="backup.js?v=1789494623914"></script>
 <script src="autofill.js?v=1789494623914"></script>

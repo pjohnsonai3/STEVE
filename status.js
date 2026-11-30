@@ -305,26 +305,14 @@
     else alert(added?('Added '+added+' project'+(added!==1?'s':'')+' to the status report.'):'Synced — all live projects are on the report.');
   };
 
-  // Tabloid landscape (17in x 11in, 0.4in margins). The fit runs inside the print
-  // window itself, right before printing, once fonts have loaded, and picks the largest
-  // text size that keeps the whole report on one page.
+  // Tabloid landscape (17in x 11in, 0.4in margins). Cell text prints at the size chosen
+  // on the Print text size slider (10, 12 or 14 pt). The table always spans the full
+  // page width and text wraps inside each cell; if the report runs past one page, the
+  // column headers repeat on the next.
   const PAGE_W_IN = 17, PAGE_H_IN = 11, MARGIN_IN = 0.4;
-
-  // Print always uses the largest text that still fits the whole report on one page
-  // (the on-screen Text size slider only affects the screen view).
-  function statusPrintTargetPx(){ return 32; }
-
-  function fitScript(target){
-    var W=Math.floor((PAGE_W_IN-2*MARGIN_IN)*96), H=Math.floor((PAGE_H_IN-2*MARGIN_IN)*96)-10;
-    return '<scr'+'ipt>(function(){'+
-      'var T='+target+',MIN=7,W='+W+',H='+H+';'+
-      'function fit(){var r=document.getElementById("stp-root");if(!r)return;var t=r.querySelector(".st-print-table");if(!t)return;'+
-        'r.style.width=W+"px";var fs=T;'+
-        'for(;fs>MIN;fs-=0.5){t.style.fontSize=fs+"px";if(r.scrollHeight<=H)break;}'+
-        't.style.fontSize=fs+"px";r.style.width="";}'+
-      'var p=window.print;window.print=function(){try{fit();}catch(e){}p.call(window);};'+
-      'try{fit();}catch(e){}'+
-    '})();</scr'+'ipt>';
+  function statusPrintPt(){
+    var pt = parseInt(window.statusPrintPt);
+    return [10,12,14].indexOf(pt) >= 0 ? pt : 12;
   }
 
   window.statusPrint = function(){
@@ -332,14 +320,15 @@
     var src=document.getElementById('status-print');
     if(!src || typeof printPreview!=='function'){ window.print(); return; }
     var job=document.createElement('div'); job.id='status-print-job'; job.style.display='none';
-    job.innerHTML='<div id="stp-root">'+src.innerHTML+'</div>'+fitScript(statusPrintTargetPx());
+    job.innerHTML='<div id="stp-root">'+src.innerHTML+'</div>';
     document.body.appendChild(job);
     try{
       printPreview('status-print-job','Weekly Procurement Status',
         '@page{size:'+PAGE_W_IN+'in '+PAGE_H_IN+'in;margin:'+MARGIN_IN+'in}'+
         'html,body{margin:0;padding:0}table{width:100%}'+
         '*{-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
-        '.st-print-table{width:100% !important;table-layout:fixed !important}'+
+        '.st-print-table{width:100% !important;table-layout:fixed !important;font-size:'+statusPrintPt()+'pt !important}'+
+        'thead{display:table-header-group}'+
         '.st-print-table td,.st-print-table th{white-space:normal !important;overflow-wrap:anywhere;word-break:normal}'+
         '.st-print-table td *{font-size:inherit !important;line-height:inherit !important;font-family:inherit !important;white-space:normal !important;width:auto !important;min-width:0 !important;max-width:100% !important;margin:0 !important;float:none !important;position:static !important}'+
         'tr,td{page-break-inside:avoid;break-inside:avoid}', 'Weekly Status');
