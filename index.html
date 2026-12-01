@@ -2306,8 +2306,8 @@
             <input type="checkbox" id="pa-show-costtags" checked onchange="localStorage.setItem('steve_pa_costtags',this.checked?'1':'0');recalcPA()" style="cursor:pointer" /> Cost tags
           </label>
           <div style="width:1px;height:20px;background:var(--border2);margin:0 4px"></div>
-          <label style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--text2);cursor:pointer;user-select:none" title="Show the item notes carried over from the Preliminary Budget under each line — on screen and on the printed PA.">
-            <input type="checkbox" id="pa-show-notes" onchange="localStorage.setItem('steve_pa_shownotes',this.checked?'1':'0');if(this.checked)paBackfillNotes();recalcPA()" style="cursor:pointer" /> Item notes
+          <label style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--text2);cursor:pointer;user-select:none" title="Show each line’s notes under its description, as in the Preliminary Budget — on screen and on the printed PA.">
+            <input type="checkbox" id="pa-show-notes" checked onchange="localStorage.setItem('steve_pa_shownotes',this.checked?'1':'0');if(this.checked)paBackfillNotes();recalcPA()" style="cursor:pointer" /> Item notes
           </label>
           <div style="width:1px;height:20px;background:var(--border2);margin:0 4px"></div>
           <div id="pa-view-toggle" style="display:flex;border:1px solid var(--border2);border-radius:var(--radius-sm);overflow:hidden"><button id="pa-view-internal" onclick="paSetView('internal')" style="padding:4px 10px;font-size:11.5px;font-family:inherit;border:none;background:var(--surface);color:var(--text2);cursor:pointer">Internal</button><button id="pa-view-client" onclick="paSetView('client')" style="padding:4px 10px;font-size:11.5px;font-family:inherit;border:none;border-left:1px solid var(--border2);background:var(--surface);color:var(--text2);cursor:pointer">Client View</button><button id="pa-view-area" onclick="paSetView('area')" style="padding:4px 10px;font-size:11.5px;font-family:inherit;border:none;border-left:1px solid var(--border2);background:var(--surface);color:var(--text2);cursor:pointer">By Category</button><button id="pa-view-byarea" onclick="paSetView('byarea')" style="padding:4px 10px;font-size:11.5px;font-family:inherit;border:none;border-left:1px solid var(--border2);background:var(--surface);color:var(--text2);cursor:pointer">By Area</button><button id="pa-view-longlead" onclick="paSetView('longlead')" style="padding:4px 10px;font-size:11.5px;font-family:inherit;border:none;border-left:1px solid var(--border2);background:var(--surface);color:var(--text2);cursor:pointer">Long Lead &amp; Fabrics</button></div>
@@ -3078,8 +3078,8 @@
           <div><div style="font-weight:500">Fee percentages</div><div style="font-size:12px;color:var(--text3)">Procurement fee, contingency, freight &amp; tax %</div></div>
         </label>
         <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px">
-          <input type="checkbox" id="pbpa-notes" style="margin-top:2px" />
-          <div><div style="font-weight:500">Notes &amp; remarks</div><div style="font-size:12px;color:var(--text3)">Copy item-level notes into the PA description</div></div>
+          <input type="checkbox" id="pbpa-notes" checked style="margin-top:2px" />
+          <div><div style="font-weight:500">Notes &amp; remarks</div><div style="font-size:12px;color:var(--text3)">Copy each item's notes — they show under the line on the PA, as in the budget</div></div>
         </label>
       </div>
       <div style="margin-top:18px;padding:12px 14px;background:var(--accent-bg);border-radius:var(--radius-sm);font-size:12px;color:var(--accent-ink)">
@@ -7564,13 +7564,13 @@ function buildBudgetPreview({projName,proj,dateStr,feePct,contPct,freightPct,tax
       _paCat=catName;
       const ext=item.costType==='excluded'?0:(parseFloat(item.qty)||0)*(parseFloat(item.price)||0);
       const priceC = editable ? '$'+docField('pa',i,'price',item.price,{type:'number'}) : (item.price?'$'+fmtD(item.price):'');
-      const descC  = editable ? docField('pa',i,'description',item.description,{placeholder:'Source / description',multi:true}) : (item.description?escHtml(item.description):'');
+      const descC  = editable ? docField('pa',i,'description',item.description,{placeholder:'Description / source',multi:true}) : (item.description?escHtml(item.description).replace(/\n/g,'<br>'):'');
       return `<tr style="vertical-align:top;border-bottom:1px solid #eee">
         <td style="padding:5px 8px;font-size:11px">${cell(i,'itemNum',item.itemNum,{placeholder:'#'})}</td>
         <td style="padding:5px 8px;font-size:11.5px">
           <div style="font-weight:${item.bold?'700':'400'};margin-bottom:2px">${cell(i,'name',item.name,{placeholder:'Item name'})}</div>
           ${editable?`<div style="font-size:10.5px;color:#555">${descC}</div>`:(item.description?`<div style="font-size:10.5px;color:#555">${descC}</div>`:'')}
-          ${paNotesOn()&&(editable||item.notes)?`<div style="font-size:10.5px;color:#8A5A00;font-style:italic;margin-top:3px;padding:2px 6px;background:#FFFBF0;border-left:2px solid #E8C060;-webkit-print-color-adjust:exact;print-color-adjust:exact">↳ ${editable?docField('pa',i,'notes',item.notes,{placeholder:'Add a note',multi:true}):escHtml(item.notes).replace(/\n/g,'<br>')}</div>`:''}
+          ${paNotesOn()&&(editable||item.notes)?`<div style="font-size:10.5px;color:#8A5A00;font-style:italic;margin-top:3px;padding:2px 6px;background:#FFFBF0;border-left:2px solid #E8C060;-webkit-print-color-adjust:exact;print-color-adjust:exact">↳ ${editable?docField('pa',i,'notes',item.notes,{placeholder:'Notes / remarks',multi:true}):escHtml(item.notes).replace(/\n/g,'<br>')}</div>`:''}
           ${editable?`<div style="font-size:10.5px;color:#888;margin-top:2px">📍 ${docField('pa',i,'location',item.location,{placeholder:'Area',list:paLocations()})} &nbsp;▸ ${docField('pa',i,'__cat',catName,{placeholder:'Category',list:_docCatNames('pa')})}</div>`:''}
           ${window.paGroupByArea&&catName?`<div style="font-size:9.5px;color:#999;margin-top:2px;text-transform:uppercase;letter-spacing:.04em">${escHtml(catName)}</div>`:''}
         </td>
@@ -7783,33 +7783,46 @@ function paCostTagsOn(){
 setTimeout(function(){ const cb=document.getElementById('pa-show-costtags'); if(cb) cb.checked=localStorage.getItem('steve_pa_costtags')!=='0'; },800);
 // "Item notes" view: shows each line's notes from the Preliminary Budget (screen only).
 function paNotesOn(){
-  const on=localStorage.getItem('steve_pa_shownotes')==='1';
+  const on=localStorage.getItem('steve_pa_shownotes')!=='0';
   const cb=document.getElementById('pa-show-notes'); if(cb&&cb.checked!==on) cb.checked=on;
   return on;
 }
-setTimeout(function(){ const cb=document.getElementById('pa-show-notes'); if(cb) cb.checked=localStorage.getItem('steve_pa_shownotes')==='1'; },800);
+setTimeout(function(){ const cb=document.getElementById('pa-show-notes'); if(cb) cb.checked=localStorage.getItem('steve_pa_shownotes')!=='0'; },800);
 // PAs converted before notes were kept: pull each line's notes back from the source
 // Preliminary Budget (or, failing that, the project's budgets) by item # + name.
 function paBackfillNotes(){
+  // PAs converted before this fix lost each line's budget description and notes.
+  // Match lines back to the source Preliminary Budget (or the project's budgets) by
+  // item # + name, restore the description line above the source, and the notes.
   if(typeof paLineItems==='undefined'||!Array.isArray(paLineItems)) return;
-  const missing=paLineItems.filter(it=>!it.isCategory&&it.notes==null);
-  if(!missing.length) return;
+  const todo=paLineItems.filter(it=>!it.isCategory&&!it._pbSynced);
+  if(!todo.length) return;
   const pa=(typeof currentPAId!=='undefined'&&currentPAId)?pas.find(p=>p.id===currentPAId):null;
   const projName=(pa&&pa.project)||((document.getElementById('pa-project')||{}).value)||'';
   const pbs=(typeof prelimBudgets!=='undefined'?prelimBudgets:[]);
   let src=pa&&pa.sourcePBId?pbs.filter(b=>b.id===pa.sourcePBId):[];
   if(!src.length) src=pbs.filter(b=>b.project===projName);
   const norm=v=>String(v==null?'':v).trim().toLowerCase();
-  const pool=[]; src.forEach(b=>(b.items||[]).forEach(it=>{ if(!it.isCategory&&it.notes) pool.push(it); }));
+  const pool=[]; src.forEach(b=>(b.items||[]).forEach(it=>{ if(!it.isCategory) pool.push(it); }));
   let found=0;
-  missing.forEach(it=>{
+  todo.forEach(it=>{
     let m=pool.find(p=>norm(p.itemNum)===norm(it.itemNum)&&norm(p.name)===norm(it.name));
     if(!m&&norm(it.name)){ const byName=pool.filter(p=>norm(p.name)===norm(it.name)); if(byName.length===1) m=byName[0]; }
     if(!m&&norm(it.itemNum)){ const byNum=pool.filter(p=>norm(p.itemNum)===norm(it.itemNum)); if(byNum.length===1) m=byNum[0]; }
-    it.notes=m?m.notes:''; if(m) found++;
+    it._pbSynced=true;
+    if(!m){ if(it.notes==null) it.notes=''; return; }
+    let desc=String(it.description||'');
+    if(m.notes){                     // older conversions put notes in the description: move them out
+      desc=desc.split(' — '+m.notes).join('').split(m.notes).join('').replace(/\s*—\s*$/,'').trim();
+      if(!it.notes) it.notes=m.notes;
+    }
+    if(m.description && desc.indexOf(m.description)<0) desc=m.description+(desc?'\n'+desc:'');
+    it.description=desc;
+    if(it.notes==null) it.notes='';
+    found++;
   });
   if(typeof paPersist==='function') paPersist();
-  if(found&&typeof ai3Toast==='function') ai3Toast('Recovered notes for '+found+' item'+(found!==1?'s':'')+' from the Preliminary Budget');
+  if(found&&typeof ai3Toast==='function') ai3Toast('Restored budget descriptions and notes for '+found+' item'+(found!==1?'s':''));
 }
 // Areas already used on this PA, its project's budgets and other PAs — offered as suggestions.
 function paLocations(){
@@ -9533,14 +9546,14 @@ function executePBtoPA(){
       if(item.isCategory){
         newItems.push({id:Date.now()+Math.random(),isCategory:true,name:item.name,bold:true});
       } else {
-        // Item notes always carry over in their own field (see "Show item notes" in the PA).
-        // The "Notes & remarks" option additionally prints them in the PA description.
-        const desc=[copyVendors&&item.vendor?item.vendor:'',copyNotes&&item.notes?item.notes:''].filter(Boolean).join(' — ');
+        // Mirror the Preliminary Budget: the product description line, then the source,
+        // with the item's notes carried in their own field (shown under the line on the PA).
+        const desc=[item.description||'',copyVendors&&item.vendor?item.vendor:''].filter(Boolean).join('\n');
         newItems.push({id:Date.now()+Math.random(),isCategory:false,
           itemNum:item.itemNum||'',name:item.name||'',vendor:copyVendors?(item.vendor||''):'',
           description:desc,qty:copyPrices?(item.qty==null||item.qty===''?1:item.qty):(item.qty===0?0:1),price:copyPrices?(item.price||0):0,
           location:item.location||'',costType:item.costType||'',
-          leadTime:copyLeads?(item.leadTime||''):'',feeTier:item.feeTier||'',notes:item.notes||'',bold:false});
+          leadTime:copyLeads?(item.leadTime||''):'',feeTier:item.feeTier||'',notes:copyNotes?(item.notes||''):'',_pbSynced:true,bold:false});
       }
     });
   }
