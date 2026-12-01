@@ -2268,7 +2268,7 @@
           </div>
           <div style="display:flex;align-items:center;gap:6px;font-size:12px">
             <label for="pa-desc" style="color:var(--text2);white-space:nowrap" title="A short description of what this PA covers — shows in the PA list">Description</label>
-            <input type="text" id="pa-desc" placeholder="e.g. Long-lead seating &amp; lighting" oninput="paPersist()" style="width:240px;padding:4px 6px;border:1px solid var(--border2);border-radius:3px;font-size:12px;font-family:inherit" />
+            <input type="text" id="pa-desc" placeholder="e.g. Long-lead seating &amp; lighting" oninput="paPersist();recalcPA();(function(){var c=currentPAId&&pas.find(function(x){return x.id===currentPAId});var bc=document.getElementById('pa-editor-breadcrumb');if(c&&bc)bc.textContent=paLabel(c);})()" style="width:240px;padding:4px 6px;border:1px solid var(--border2);border-radius:3px;font-size:12px;font-family:inherit" />
           </div>
           <div style="display:flex;align-items:center;gap:6px;font-size:12px">
             <label style="color:var(--text2)">Date</label>
@@ -6846,12 +6846,15 @@ let paNotes = [];
 function paNextSeq(project, exceptId){
   return (pas||[]).filter(p=>p.project===project&&p.id!==exceptId).reduce((m,p)=>Math.max(m,parseInt(p.paSeq)||0),0)+1;
 }
-function paLabel(p){ return (p.isOriginalFull?'ORIGINAL FULL PA · ':(p.paSeq?'PA '+p.paSeq+' · ':''))+(p.paNum||''); }
+function paLabel(p){ return (p.isOriginalFull?'ORIGINAL FULL PA · ':(p.paSeq?'PA '+p.paSeq+' · ':''))+(p.paNum||'')+(p.desc?' · '+p.desc:''); }
 function paHeadingSuffix(){
   const cp=currentPAId?pas.find(p=>p.id===currentPAId):null;
-  if(cp&&cp.isOriginalFull) return ' \u2014 ORIGINAL FULL PA';
+  // The PA's description shows right after its number: "Purchase Authorization 2 — Seating"
+  const d=((document.getElementById('pa-desc')||{}).value||'').trim();
+  const dS=d?' \u2014 '+escHtml(d):'';
+  if(cp&&cp.isOriginalFull) return ' \u2014 ORIGINAL FULL PA'+dS;
   const v=(document.getElementById('pa-seq')||{}).value;
-  return v?' '+escHtml(v):'';
+  return (v?' '+escHtml(v):'')+dS;
 }
 function paEnsureSeq(){
   // A PA whose system number is itself a PA number ("2", "PA 2", "PA-2") keeps that number.
@@ -6905,8 +6908,7 @@ function renderPAList(){
         const sub=p.items?p.items.filter(i=>!i.isCategory).reduce((a,i)=>a+(i.qty*(i.price||0)),0):0;
         const total=calcPATotal(p);
         return`<tr>
-          <td style="font-weight:500;color:var(--accent-ink)">${p.isOriginalFull?'ORIGINAL FULL PA':(p.paSeq?'PA '+p.paSeq:'—')}<div style="font-size:11px;font-weight:400;color:var(--text3)">${p.paNum||''}</div></td>
-          <td style="color:var(--text);max-width:320px">${p.desc?escHtml(p.desc):'<span style="color:var(--text3)">—</span>'}</td>
+          <td style="font-weight:500;color:var(--accent-ink)">${p.isOriginalFull?'ORIGINAL FULL PA':(p.paSeq?'PA '+p.paSeq:'—')}${p.desc?`<span style="font-weight:400;color:var(--text)"> — ${escHtml(p.desc)}</span>`:''}<div style="font-size:11px;font-weight:400;color:var(--text3)">${p.paNum||''}</div></td>
           ${showProjCol?`<td>${p.project||'—'}</td><td style="color:var(--text2);font-size:13px">${p.client||'—'}</td>`:''}
           <td>${p.date||'—'}</td>
           <td>$${fmtD(sub)}</td><td style="font-weight:500">$${fmtD(total)}</td>
@@ -6918,13 +6920,13 @@ function renderPAList(){
           </td>
         </tr>`;
       }).join('')
-    :`<tr><td colspan="${showProjCol?9:7}" style="text-align:center;padding:32px;color:var(--text3)">No purchase authorizations${projFilter?' for this project':''} yet.</td></tr>`;
+    :`<tr><td colspan="${showProjCol?8:6}" style="text-align:center;padding:32px;color:var(--text3)">No purchase authorizations${projFilter?' for this project':''} yet.</td></tr>`;
 
   // Update header to match visible columns
   const thead = document.querySelector('#page-purchase-auth thead tr');
   if(thead){
     thead.innerHTML = `
-      <th>PA #</th><th>Description</th>
+      <th>PA # / Description</th>
       ${showProjCol?'<th>Project</th><th>Client</th>':''}
       <th>Date</th><th>Subtotal</th><th>Total</th><th>Status</th><th></th>`;
   }
