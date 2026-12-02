@@ -7320,6 +7320,7 @@ function showPAEditor(pa, previewOnly){
   { const sq=document.getElementById('pa-seq'); if(sq){ sq.disabled=!!(pa&&pa.isOriginalFull); sq.title=sq.disabled?'This is the ORIGINAL FULL PA — it is kept for reference and is not numbered':''; } }
   { const sq=document.getElementById('pa-seq'); if(sq) delete sq.dataset.userSet; if(sq) sq.value=(pa&&pa.isOriginalFull)?'':pa&&pa.paSeq?pa.paSeq:(pa&&pa.project?paNextSeq(pa.project):''); }
   { const de=document.getElementById('pa-desc'); if(de) de.value=(pa&&pa.desc)||''; }
+  paInstallerTerms=(pa&&pa.installerTerms!=null)?pa.installerTerms:PA_INSTALLER_DEFAULT;
   document.getElementById('pa-editor-breadcrumb').textContent=pa?paLabel(pa):'New Authorization';
   renderPALineItemsForm();
   renderPANotesForm();
@@ -7434,6 +7435,7 @@ function savePA(){
     notes:JSON.parse(JSON.stringify(paNotes)),
     paSeq:parseInt((document.getElementById('pa-seq')||{}).value)||null,
     desc:((document.getElementById('pa-desc')||{}).value||'').trim(),
+    installerTerms:paInstallerTerms,
   };
   if(currentPAId){
     const idx=pas.findIndex(p=>p.id===currentPAId);
@@ -7469,6 +7471,7 @@ function paPersist(){
     notes:JSON.parse(JSON.stringify(paNotes)),
     paSeq:parseInt((document.getElementById('pa-seq')||{}).value)||null,
     desc:((document.getElementById('pa-desc')||{}).value||'').trim(),
+    installerTerms:paInstallerTerms,
   };
   if(currentPAId){
     const idx=pas.findIndex(p=>p.id===currentPAId);
@@ -7691,6 +7694,32 @@ function buildBudgetPreview({projName,proj,dateStr,feePct,contPct,freightPct,tax
 
 
 
+// Installer / receiver clause in the PA's Terms and Conditions — editable per PA.
+const PA_INSTALLER_DEFAULT="Caudelle's Furniture Specialists will act as the Owner's agent in receipt and storage of all goods. The Owner has the right to inspect all goods in conjunction with Caudelle's inspection.";
+let paInstallerTerms=PA_INSTALLER_DEFAULT;
+function paInstallerHTML(editable){
+  const t=String(paInstallerTerms==null?'':paInstallerTerms).trim();
+  if(!editable) return t?escHtml(t)+' ':'';
+  return `<span class="doc-field" id="pa-installer-terms" onclick="paEditInstaller(this)" title="Click to edit the installer / receiver information for this PA" style="background:#FFF8E6;outline:1px dashed #E3B343;outline-offset:1px;cursor:text">${t?escHtml(t):'<span class="doc-ph">Installer / receiver information (click to add)</span>'}</span> `;
+}
+function paEditInstaller(span){
+  if(span.querySelector('textarea')) return;
+  const ta=document.createElement('textarea');
+  ta.value=paInstallerTerms||''; ta.rows=3;
+  ta.style.cssText='width:100%;font:inherit;font-size:10px;line-height:1.5;padding:4px 6px;border:1px solid #E3B343;border-radius:3px;box-sizing:border-box;display:block;margin:4px 0';
+  ta.setAttribute('aria-label','Installer / receiver information');
+  const bar=document.createElement('div');
+  bar.style.cssText='display:flex;gap:6px;margin-bottom:4px';
+  bar.innerHTML='<button type="button" class="btn btn-sm">Done</button><button type="button" class="btn btn-sm">Reset to default</button>';
+  span.innerHTML=''; span.onclick=null; span.appendChild(ta); span.appendChild(bar);
+  let done=false;
+  const commit=v=>{ if(done) return; done=true; if(typeof pushUndo==='function'&&v!==paInstallerTerms) pushUndo('Edit installer terms'); paInstallerTerms=v; paPersist(); recalcPA(); };
+  bar.children[0].onmousedown=e=>{ e.preventDefault(); commit(ta.value.trim()); };
+  bar.children[1].onmousedown=e=>{ e.preventDefault(); commit(PA_INSTALLER_DEFAULT); };
+  ta.onblur=()=>commit(ta.value.trim());
+  ta.onkeydown=e=>{ if(e.key==='Escape'){ done=true; recalcPA(); } };
+  ta.focus();
+}
 function recalcPA(){
   const projName=document.getElementById('pa-project').value;
   const proj=projects.find(p=>p.name===projName);
@@ -7753,7 +7782,7 @@ function recalcPA(){
         <div style="flex:1"><div style="font-size:11px;margin-bottom:20px">AUTHORIZATION:</div><div style="border-bottom:1px solid #999;margin-bottom:4px"></div><div style="font-size:10px;color:#666">Signature</div></div>
         <div style="width:160px"><div style="font-size:11px;margin-bottom:20px">Date:</div><div style="border-bottom:1px solid #999;margin-bottom:4px"></div><div style="font-size:10px;color:#666">Date</div></div>
       </div>
-      <div style="font-size:9.5px;line-height:1.55;color:#333"><strong>TERMS AND CONDITIONS:</strong> Make check payable to ai3, Inc. Payment will serve as authorization for ai3, Inc. to purchase the above-referenced goods, services, or materials on your behalf. The balance of this order plus applicable shipping charges, receipt and installation fees, contingency fee, and all applicable sales tax are due IN FULL prior to purchasing. Any discrepancies or differences in pricing estimates must be balanced/paid in full prior to order shipment. Caudelle's Furniture Specialists will act as the Owner's agent in receipt and storage of all goods. The Owner has the right to inspect all goods in conjunction with Caudelle's inspection. ai3 is not responsible for any damages incurred in transit. ai3 is not responsible for charges incurred due to Owner revisions or reselections, source price increases, or variances in freight and sales tax.</div>
+      <div style="font-size:9.5px;line-height:1.55;color:#333"><strong>TERMS AND CONDITIONS:</strong> Make check payable to ai3, Inc. Payment will serve as authorization for ai3, Inc. to purchase the above-referenced goods, services, or materials on your behalf. The balance of this order plus applicable shipping charges, receipt and installation fees, contingency fee, and all applicable sales tax are due IN FULL prior to purchasing. Any discrepancies or differences in pricing estimates must be balanced/paid in full prior to order shipment. ${paInstallerHTML(paEditable)}ai3 is not responsible for any damages incurred in transit. ai3 is not responsible for charges incurred due to Owner revisions or reselections, source price increases, or variances in freight and sales tax.</div>
     </div>
   </div>`;
   let _paBodyV=paBody;
