@@ -9663,6 +9663,9 @@ function buildPBPrintDoc(){
   const dateStr=date?new Date(date+'T12:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}):'';
   const rec=currentPBId?prelimBudgets.find(p=>p.id===currentPBId):null;
   const revised=rec&&rec.status&&/revis/i.test(rec.status);
+  // Header: client + project + location on the left, the ai3 logo on the right (as on screen)
+  const _pbClient=(proj&&proj.client&&proj.client!==projName)?proj.client:'';
+  const _pbLogo=document.querySelector('.logo img')?document.querySelector('.logo img').src:'';
   // Grouping
   const byCat = pbViewMode==='area' || !items.some(i=>!i.isCategory&&String(i.location||'').trim());
   const groups=[], m={}; let cat='';
@@ -9712,10 +9715,15 @@ function buildPBPrintDoc(){
   </table>`;
   const notes=(typeof pbGenNotes!=='undefined'&&String(pbGenNotes||'').trim())?`<div style="margin-top:22px;font-size:10pt;page-break-inside:avoid"><div style="font-weight:600;margin-bottom:4px">General Notes</div><div style="white-space:pre-line;color:#333">${E(pbGenNotes)}</div></div>`:'';
   return `<div style="font-family:'Source Sans 3','Helvetica Neue',Arial,sans-serif;font-weight:400;color:#1a1a1a;line-height:1.35">
-    <div style="margin-bottom:16px">
-      <div style="font-size:15pt;font-weight:600">${E(projName)}</div>
-      <div style="font-size:11.5pt">FF&amp;E Preliminary Budget</div>
-      <div style="font-size:10.5pt;color:#444">${revised?'REVISED - ':''}${E(dateStr)}</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:12px;border-bottom:2.5px solid #1a1a1a;margin-bottom:16px;page-break-inside:avoid">
+      <div>
+        ${_pbClient?`<div style="font-size:17pt;font-weight:700;line-height:1.15">${E(_pbClient)}</div>`:''}
+        <div style="font-size:${_pbClient?'13pt':'17pt'};font-weight:700;margin-top:2px">${E(projName)}</div>
+        ${proj&&proj.location?`<div style="font-size:9.5pt;color:#666;margin-top:1px">${E(proj.location)}</div>`:''}
+        <div style="font-size:11.5pt;font-weight:600;margin-top:6px">FF&amp;E Preliminary Budget</div>
+        <div style="font-size:10.5pt;color:#444">${revised?'REVISED - ':''}${E(dateStr)}</div>
+      </div>
+      ${_pbLogo?`<img src="${_pbLogo}" alt="ai3" style="height:48px;width:auto;flex-shrink:0" />`:'<div style="font-weight:700;font-size:20pt">ai3</div>'}
     </div>
     <table style="width:100%;border-collapse:collapse">
       <thead><tr style="font-size:10pt;font-weight:600;text-align:left">
