@@ -7975,6 +7975,9 @@ function printPreview(previewId, title, extraCss, filename){
     .bt-research-btn, .rf-count, .doc-rowx, .doc-additem, .no-print { display: none !important; }
     body, body * { font-synthesis: none; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     b, strong, th { font-weight: 600; }
+    /* STEVE's own page number, so the browser's header/footer (which prints the page's
+       blob: address) can be turned off in the print dialog without losing page numbers. */
+    @page { @bottom-center { content: "Page " counter(page) " of " counter(pages); font: 8.5pt 'Source Sans 3','Helvetica Neue',Arial,sans-serif; color: #666; } }
     ${extraCss||''}
   </style>
 </head>
