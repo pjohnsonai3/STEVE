@@ -9495,8 +9495,8 @@ function buildPBClientPreview({projName,proj,dateStr,feePct,contPct,freightPct,t
       </div>
     </div>
 
-    <!-- Per-Category Detail Pages -->
-    ${detailPages}
+    <!-- Per-Category Detail Pages (on screen only: the printed client copy is the one-page summary) -->
+    ${(typeof _pbPrintMode!=='undefined'&&_pbPrintMode)?'':detailPages}
   </div>`;
 }
 
