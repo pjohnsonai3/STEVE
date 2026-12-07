@@ -4262,7 +4262,9 @@ let _ffeParsed = null;
       const isSub=/[.]/.test(norm(name)) || /glass|fabric|com$/i.test(name);
       const slot=bySheet[code]||(bySheet[code]={swatch:'',products:[]});
       if(isSub){ if(!slot.swatch){ const sw=dataUrl(imgs[0].mp); if(sw){ slot.swatch=sw; count++; } } }
-      else { imgs.forEach(i=>{ const u=dataUrl(i.mp); if(u){ slot.products.push(u); count++; } }); }
+      // ai3 item tabs put the product photo in the right-hand image column (F) and finish /
+      // hardware swatches to its left, so list the right-most image first: it becomes the item's picture.
+      else { imgs.slice().sort((a,b)=>b.col-a.col||a.row-b.row).forEach(i=>{ const u=dataUrl(i.mp); if(u){ slot.products.push(u); count++; } }); }
     }
     return { bySheet, count, logoFile };
   }
@@ -4533,6 +4535,15 @@ let _ffeParsed = null;
         if(im.products.length){ rec.imgProducts=im.products.slice(); rec.imgProduct=im.products[0]; }
         if(im.swatch) rec.imgSwatch=im.swatch;
       });
+      // Also give each Procurement Tracker line its picture (C1 → product image,
+      // C1.F1 fabric line → the swatch from its tab), so the Tracker and Item Schedule show it.
+      const _bt=budgetTrackers[name];
+      if(_bt&&_bt.items) _bt.items.forEach(it=>{ if(it.isCategory||it.photo||!it.itemNum) return;
+        const code=String(it.itemNum).trim(), base=code.split(/[.\s]/)[0];
+        const own=imgByItem[code], par=imgByItem[base];
+        const isSub=code!==base;
+        const pic = isSub ? ((own&&(own.swatch||own.products[0]))||(par&&par.swatch)||'') : ((own&&(own.products[0]||own.swatch))||'');
+        if(pic) it.photo=pic; });
     }
     console.log('[ffe] images attached:',attached,'(cloud:'+cloud+', inline:'+inline+', failed:'+failed+')');
 
@@ -19463,7 +19474,9 @@ var STEVE_BUILD='2026-11-23T16:00:10.795Z';
 // ============================================================================
 (function(){
   const norm = v => String(v==null?'':v).trim().toLowerCase().replace(/\s+/g,' ');
-  const keyOf = it => norm(it.itemNum)+'|'+norm(it.name);
+  // One line per item number (names often differ slightly between a PA and the tracker);
+  // lines without an item number are matched by name.
+  const keyOf = it => norm(it.itemNum) ? norm(it.itemNum) : '|'+norm(it.name);
   let isGroup = 'category';   // 'category' | 'area'
 
   function store(proj){
@@ -19513,6 +19526,12 @@ var STEVE_BUILD='2026-11-23T16:00:10.795Z';
     }
     // Tracker is the record of what was ordered: its qty and photo win when the item is there.
     order.forEach(r=>{ const t=btByKey[r.key]; if(t){ if(parseFloat(t.qty)) r.qty=parseFloat(t.qty); if(t.photo) r.photo=t.photo; } });
+    // No tracker photo? Use the picture on the item's source PO (imported workbooks put them there).
+    const pov = (typeof vendorPOs!=='undefined'?vendorPOs:[]).filter(v=>v.project===proj && v.itemNum);
+    const poBy = {}; pov.forEach(v=>{ poBy[norm(v.itemNum)] = poBy[norm(v.itemNum)] || v; });
+    order.forEach(r=>{ if(r.photo || !r.itemNum) return;
+      const code=norm(r.itemNum), base=code.split(/[.\s]/)[0], own=poBy[code], par=poBy[base];
+      r.photo = (code!==base) ? ((own&&(own.imgSwatch||own.imgProduct))||(par&&par.imgSwatch)||'') : ((own&&(own.imgProduct||(own.imgProducts||[])[0]||own.imgSwatch))||''); });
     const st = store(proj);
     order.forEach(r=>{ if(st.photos[r.key]) r.photo = st.photos[r.key]; });
     return { rows:order, paCount:useP.length, hasTracker:!!(bt&&bt.items&&bt.items.length) };
