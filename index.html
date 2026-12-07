@@ -9639,6 +9639,17 @@ function printPB(){
   const projName=document.getElementById('pb-project').value||'Preliminary Budget';
   const pbNum=currentPBId?(prelimBudgets.find(p=>p.id===currentPBId)||{pbNum:''}).pbNum:'';
   const filename=pbNum||projName;
+  // Client View and Area View print exactly what is on screen: the client cover/summary
+  // page with one page per category (or the by-area layout), header and ai3 logo included.
+  if(pbViewMode==='client'||pbViewMode==='area'){
+    _pbPrintMode=true; recalcPB();
+    printPreview('pb-preview', pbViewMode==='client'?'Preliminary Budget — Client View':'Preliminary Budget — By Area',
+      '@page{size:letter;margin:0.4in}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+      'body>div>div{padding:0 !important;max-width:none !important}'+
+      'tr,td{page-break-inside:avoid;break-inside:avoid}thead{display:table-header-group}', filename+(pbViewMode==='client'?' - Client':' - By Area'));
+    _pbPrintMode=false; recalcPB();
+    return;
+  }
   // Print a clean, client-ready sheet laid out like ai3's budget: grouped by area
   // (or by category), name with source lines beneath, area subtotals, then the fees.
   const box=document.createElement('div'); box.id='pb-print-doc'; box.style.display='none';
