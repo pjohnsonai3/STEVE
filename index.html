@@ -2029,6 +2029,9 @@
         <select class="select-styled" id="bt-category-filter" onchange="renderBTTable()" style="width:160px">
           <option value="">All Categories</option>
         </select>
+        <select class="select-styled" id="bt-area-filter" onchange="renderBTTable()" style="width:150px" title="Show one area / room">
+          <option value="">All Areas</option>
+        </select>
         <select class="select-styled" id="bt-status-filter" onchange="renderBTTable()" style="width:140px">
           <option value="">All Statuses</option>
         </select>
@@ -2555,6 +2558,7 @@
             <option>Lighting</option><option>Drapery</option><option>Carpet</option>
             <option>Art</option><option>Accessories</option><option>Installation</option>
           </select>
+          <select class="select-styled" id="vpo-area-filter" onchange="renderVPOList()" title="Show POs for one area / room"><option value="">All Areas</option></select>
           <select class="select-styled" id="vpo-pa-filter" onchange="renderVPOList()" style="display:none" title="Show POs for one Purchase Authorization"><option value="">All PAs</option></select>
           <span id="vpo-scope-label" style="font-size:11.5px;color:var(--accent-ink);font-style:italic;padding:0 4px;align-self:center"></span>
           <button class="btn btn-sm" onclick="vpoBulkRenumberOpen()" title="Reset every PO for the selected project to the standard {project number}-{item number} format" style="margin-left:auto">↻ Renumber POs</button>
@@ -2599,6 +2603,9 @@
               <option>Drapery Fabric</option><option>Installation</option>
               <option>Furniture</option><option>Fabric / COM</option><option>Carpet</option>
             </select>
+          </div>
+          <div style="font-size:12px;color:var(--text2)"><label for="vpo-area">Area</label>
+            <input id="vpo-area" list="vpo-area-list" placeholder="Room / area" oninput="vpoAreaInput(this.value)" style="margin-left:6px;width:150px;padding:3px 6px;font-size:12px;font-family:inherit;border:1px solid var(--border2);border-radius:3px" />
           </div>
           <div style="font-size:12px;color:var(--text2)">Status
             <select id="vpo-status-field" onchange="recalcVPO()" style="margin-left:6px">
@@ -10238,9 +10245,30 @@ async function printSelectedVPOs(){
   setTimeout(()=>{ tmp.innerHTML=''; }, 3000);
 }
 
+// ── PO Area (room) ─────────────────────────────────────────────────────────
+// A PO's area is its own "Location in project" (itemLocation). When that is blank,
+// it shows the area of the same item # on the project's PAs / Preliminary Budgets.
+function vpoAreaLookup(projName){
+  const m={}; const n=v=>String(v||'').trim().toLowerCase();
+  const take=list=>(list||[]).forEach(it=>{ if(!it.isCategory&&it.itemNum&&String(it.location||'').trim()&&!m[n(it.itemNum)]) m[n(it.itemNum)]=String(it.location).trim(); });
+  (typeof pas!=='undefined'?pas:[]).filter(p=>!projName||p.project===projName).forEach(p=>take(p.items));
+  (typeof prelimBudgets!=='undefined'?prelimBudgets:[]).filter(p=>!projName||p.project===projName).forEach(p=>take(p.items));
+  return m;
+}
+function vpoArea(v, lk){
+  const own=String(v.itemLocation||'').trim(); if(own) return {area:own, inherited:false};
+  const by=lk&&lk[String(v.itemNum||'').trim().toLowerCase()]; return by?{area:by, inherited:true}:{area:'', inherited:false};
+}
+function vpoSetArea(id, val){
+  const v=vendorPOs.find(x=>x.id===id); if(!v) return;
+  v.itemLocation=String(val||'').trim();
+  if(typeof saveAll==='function') saveAll(); else DB.save('fp11_vpos', vendorPOs);
+  renderVPOList();
+}
 function renderVPOList(){
   const q=(document.getElementById('vpo-search').value||'').toLowerCase();
   const tf=document.getElementById('vpo-type-filter').value;
+  const af=(document.getElementById('vpo-area-filter')||{}).value||'';
   const projFilter = activeProject ? activeProject.name : (document.getElementById('vpo-project-filter').value||'');
   const showProjCol = !activeProject;
   if(typeof vpoPAPopulate==='function') vpoPAPopulate(projFilter);
@@ -10257,11 +10285,24 @@ function renderVPOList(){
     psel.style.display = activeProject ? 'none' : '';
   }
 
+  // Areas available in this scope → the All Areas dropdown + the area picker list
+  const _areaLk = vpoAreaLookup(projFilter);
+  const _scope = vendorPOs.filter(v=>!projFilter || v.project===projFilter);
+  const _areas = [...new Set(_scope.map(v=>vpoArea(v,_areaLk).area).filter(Boolean).concat(Object.values(_areaLk)))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  { const asel=document.getElementById('vpo-area-filter');
+    if(asel){ const cur=asel.value;
+      asel.innerHTML='<option value="">All Areas</option>'+_areas.map(a=>`<option ${a===cur?'selected':''}>${escHtml(a)}</option>`).join('')+`<option value="__none__" ${cur==='__none__'?'selected':''}>No area assigned</option>`;
+      if(cur && cur!=='__none__' && !_areas.includes(cur)) asel.value=''; } }
+  { let dl=document.getElementById('vpo-area-list'); if(!dl){ dl=document.createElement('datalist'); dl.id='vpo-area-list'; document.body.appendChild(dl); }
+    dl.innerHTML=_areas.map(a=>`<option value="${escHtml(a)}"></option>`).join(''); }
+  const af2=(document.getElementById('vpo-area-filter')||{}).value||'';
+
   const list=vendorPOs.filter(v=>{
     if(projFilter && v.project !== projFilter) return false;
     if(tf && v.type !== tf) return false;
+    if(af2){ const a=vpoArea(v,_areaLk).area; if(af2==='__none__' ? !!a : a!==af2) return false; }
     if(typeof vpoPAMatch==='function' && !vpoPAMatch(v)) return false;
-    if(q && !(v.poNum||'').toLowerCase().includes(q) && !(v.project||'').toLowerCase().includes(q) && !(v.mfrName||'').toLowerCase().includes(q) && !(v.itemHeadline||v.itemName||'').toLowerCase().includes(q)) return false;
+    if(q && !(v.poNum||'').toLowerCase().includes(q) && !(v.project||'').toLowerCase().includes(q) && !(v.mfrName||'').toLowerCase().includes(q) && !(v.itemHeadline||v.itemName||'').toLowerCase().includes(q) && !vpoArea(v,_areaLk).area.toLowerCase().includes(q)) return false;
     return true;
   });
 
@@ -10273,6 +10314,7 @@ function renderVPOList(){
     project:v => (v.project||'').toLowerCase(),
     mfrName:v => (v.mfrName||'').toLowerCase(),
     type:   v => (v.type||'').toLowerCase(),
+    area:   v => (vpoArea(v,_areaLk).area||'\uffff').toLowerCase(),
     qty:    v => (v.qty||0),
     total:  v => (v.qty||0)*(v.unitPrice||0),
     status: v => (v.status||'').toLowerCase(),
@@ -10302,6 +10344,7 @@ function renderVPOList(){
     (showProjCol ? sortableTh('project','Project') : '') +
     sortableTh('mfrName','Manufacturer') +
     sortableTh('type','Type') +
+    sortableTh('area','Area') +
     sortableTh('qty','Qty') +
     sortableTh('total','Total') +
     sortableTh('status','Status') +
@@ -10316,6 +10359,7 @@ function renderVPOList(){
         ${showProjCol ? `<td>${v.project||'—'}</td>` : ''}
         <td>${v.mfrName||'—'}</td>
         <td><span class="badge badge-gray">${v.type||'—'}</span></td>
+        <td>${(()=>{ const ar=vpoArea(v,_areaLk); return `<input list="vpo-area-list" value="${escHtml(ar.area)}" placeholder="+ Area" aria-label="Area for ${escHtml(v.poNum||'PO')}" title="${ar.inherited?'From the PA — type to set it on this PO':'Area / room for this PO'}" onchange="vpoSetArea(${v.id},this.value)" style="width:118px;padding:3px 6px;font-size:11.5px;font-family:inherit;border:1px solid ${ar.area?'var(--border2)':'var(--border)'};border-radius:10px;background:${ar.area?'var(--accent-bg)':'transparent'};color:${ar.inherited?'var(--text2)':'var(--accent-ink)'};${ar.inherited?'font-style:italic;':''}">`; })()}</td>
         <td>${v.qty||0}</td>
         <td style="font-weight:500">$${fmtD((v.qty||0)*(v.unitPrice||0))}</td>
         <td>${statusBadge(v.status||'Draft')}</td>
@@ -10323,7 +10367,7 @@ function renderVPOList(){
           <button class="btn btn-sm" onclick="openVPOEditor(${v.id})">Edit</button>
           <button class="btn btn-sm" onclick="openVPOEditor(${v.id},true)">Print</button>
         </td></tr>`).join('')
-    :`<tr><td colspan="${showProjCol?11:10}" style="text-align:center;padding:32px;color:var(--text3)">No purchase orders${activeProject?' for this project':''} yet.</td></tr>`;
+    :`<tr><td colspan="${showProjCol?12:11}" style="text-align:center;padding:32px;color:var(--text3)">No purchase orders${activeProject?' for this project':''} yet.</td></tr>`;
   vpoUpdateSelBar();
 }
 
@@ -10439,7 +10483,7 @@ function executeGeneratePOs(){
       itemFinish:   item.description||'',
       itemDims:     '',
       itemDetails:  '',
-      itemLocation: '',
+      itemLocation: item.location||'',
       qty:          item.qty||1,
       unitPrice:    item.price||0,
       delivery:     item.leadTime||'',
@@ -10815,7 +10859,7 @@ function showVPOEditor(v){
     itemFinish:       v ? (v.itemFinish||'')        : '',
     itemDims:         v ? (v.itemDims||'')          : '',
     itemDetails:      v ? (v.itemDetails||'')       : '',
-    itemLocation:     v ? (v.itemLocation||'')      : '',
+    itemLocation:     v ? (v.itemLocation||((typeof vpoAreaLookup==='function'&&v.itemNum)?(vpoAreaLookup(v.project||'')[String(v.itemNum).trim().toLowerCase()]||''):''))      : '',
     qty:              v ? (v.qty!=null?v.qty:1)     : 1,
     unitPrice:        v ? (v.unitPrice!=null?v.unitPrice:'') : '',
     delivery:         v ? (v.delivery||'')          : '',
@@ -10849,6 +10893,8 @@ function showVPOEditor(v){
     links:            v ? (v.links||'')             : '',
     extraPages:       v && Array.isArray(v.extraPages) ? v.extraPages.map(pg=>({ title:pg.title||'', body:pg.body||'', images:(pg.images||[]).slice(), imgLayout:Object.assign({},pg.imgLayout||{}) })) : [],
     fmt:              v ? (v.fmt||{})               : {},
+    extraLines:       v ? JSON.parse(JSON.stringify(v.extraLines||[])) : [],   // user-added spec lines [{label,value}]
+    labels:           v ? Object.assign({}, v.labels||{}) : {},                // renamed spec-row labels {fieldKey:label}
     _poNumEdited:     v ? !!v.poNum                 : false,
     _billToEdited:    v ? !!v.billTo                : false
   };
@@ -11366,6 +11412,8 @@ function getVPOFormData(){
     notes:f.notes||'',
     links:f.links||'',
     extraPages:(f.extraPages||[]).map(pg=>({ title:pg.title||'', body:pg.body||'', images:(pg.images||[]).slice(), imgLayout:Object.assign({},pg.imgLayout||{}) })),
+    extraLines:(f.extraLines||[]).filter(l=>l&&(String(l.label||'').trim()||String(l.value||'').trim())).map(l=>({label:l.label||'',value:l.value||''})),
+    labels:f.labels||{},
     fmt:f.fmt||{},
     imgProducts: vpoImages.products.slice(),
     imgProduct: vpoImages.products[0] || '', // legacy: first image, for list thumbnails
@@ -11426,7 +11474,19 @@ function vpoPoNum(proj, itemNum){
   return 'PO';
 }
 
+// Area box in the PO edit bar ↔ the PO's "Location" (itemLocation) on the document.
+function vpoAreaInput(val){ if(!vpoForm) return; vpoForm.itemLocation=val; recalcVPO(); }
+function vpoAreaSync(){
+  const el=document.getElementById('vpo-area'); if(!el||!vpoForm) return;
+  if(document.activeElement!==el) el.value=vpoForm.itemLocation||'';
+  // suggestions: this project's areas (same list as the PO list's Area column)
+  let dl=document.getElementById('vpo-area-list'); if(!dl){ dl=document.createElement('datalist'); dl.id='vpo-area-list'; document.body.appendChild(dl); }
+  const pj=vpoForm.project||'', lk=(typeof vpoAreaLookup==='function')?vpoAreaLookup(pj):{};
+  const areas=[...new Set(vendorPOs.filter(v=>!pj||v.project===pj).map(v=>String(v.itemLocation||'').trim()).filter(Boolean).concat(Object.values(lk)))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  dl.innerHTML=areas.map(a=>`<option value="${escHtml(a)}"></option>`).join('');
+}
 function recalcVPO(){
+  try{ vpoAreaSync(); }catch(e){}
   // Keep the PO number current for new, un-overridden POs as project/item change.
   if(!currentVPOId && !vpoForm._poNumEdited){
     const proj=projects.find(p=>p.name===vpoForm.project);
@@ -11464,8 +11524,16 @@ function buildVPODoc(d, editable){
     if(!editable && (val==null || String(val).trim()==='')) return '';
     let pre='';
     if(key.indexOf('com')===0 && !_comStarted){ _comStarted=true; pre='<tr><td colspan="2" style="padding:9px 0 3px"><div style="font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#4A6E7E;border-top:1px dashed #cbd3d7;padding-top:6px">COM &middot; Customer&rsquo;s Own Material</div></td></tr>'; }
-    return pre+'<tr><td style="padding:3px 10px 3px 0;color:#777;width:120px;vertical-align:top">'+escHtml(label)+':</td><td style="font-weight:'+(key==='itemName'?600:400)+'">'+vpoF(editable,key,val,{multiline:multi,placeholder:label})+'</td></tr>';
-  }).join('');
+    const lbl=(d.labels&&String(d.labels[key]||'').trim())||label;
+    return pre+'<tr><td style="padding:3px 10px 3px 0;color:#777;width:120px;vertical-align:top">'+(editable?vpoF(true,'labels.'+key,lbl,{placeholder:label}):escHtml(lbl))+':</td><td style="font-weight:'+(key==='itemName'?600:400)+'">'+vpoF(editable,key,val,{multiline:multi,placeholder:lbl})+'</td></tr>';
+  }).join('')
+  // User-added lines (e.g. Trim, Pattern, Special Instructions) — label and value both editable.
+  + (d.extraLines||[]).map(function(ln,i){
+      if(!editable && !String(ln.value||'').trim() && !String(ln.label||'').trim()) return '';
+      return '<tr><td style="padding:3px 10px 3px 0;color:#777;width:120px;vertical-align:top">'+vpoF(editable,'extraLines.'+i+'.label',ln.label,{placeholder:'Label'})+':</td><td>'+vpoF(editable,'extraLines.'+i+'.value',ln.value,{multiline:true,placeholder:'Details'})
+        +(editable?' <span class="no-print" onclick="vpoRemoveLine('+i+')" title="Remove this line" style="cursor:pointer;color:#bbb;font-size:11px;margin-left:6px">✕</span>':'')+'</td></tr>';
+    }).join('')
+  + (editable?'<tr class="no-print"><td colspan="2" style="padding:6px 0 2px"><button type="button" onclick="vpoAddLine()" style="font-size:10.5px;font-family:inherit;border:1px dashed #9aa9b0;background:#f7fafb;color:#3F606D;border-radius:3px;padding:3px 10px;cursor:pointer">+ Add line</button> <span style="font-size:9.5px;color:#999">Click any label to rename it</span></td></tr>':'');
   const shipInstr = editable
     ? vpoF(true,'shipInstructions',d.shipInstructions,{multiline:true,placeholder:'Delivery instructions'})
     : (d.shipInstructions?d.shipInstructions.split('\n').filter(Boolean).map(l=>`<div style="font-size:11px">${escHtml(l)}</div>`).join(''):'');
@@ -11622,6 +11690,18 @@ function buildVPODoc(d, editable){
 </div>`;
 }
 
+function vpoAddLine(){
+  if(!vpoForm) return; if(!Array.isArray(vpoForm.extraLines)) vpoForm.extraLines=[];
+  if(typeof pushUndo==='function') pushUndo('Add PO line');
+  vpoForm.extraLines.push({label:'',value:''}); recalcVPO();
+  // open the new label for typing
+  setTimeout(()=>{ const sp=document.querySelector('#vpo-preview .vpo-field[data-f="extraLines.'+(vpoForm.extraLines.length-1)+'.label"]'); if(sp) vpoEditField(sp); },30);
+}
+function vpoRemoveLine(i){
+  if(!vpoForm||!Array.isArray(vpoForm.extraLines)) return;
+  if(typeof pushUndo==='function') pushUndo('Remove PO line');
+  vpoForm.extraLines.splice(i,1); recalcVPO();
+}
 function saveVPO(){
   const d=getVPOFormData();
   if(!d.mfrName){alert('Manufacturer name is required.');return;}
@@ -12922,6 +13002,22 @@ function renderBTTable(){
       return inCat;
     });
   }
+
+  // Apply area filter — a line's area is its own location, else its PO's Area, else the PA / budget line's
+  { const asel=document.getElementById('bt-area-filter');
+    if(asel){
+      const n=v=>String(v||'').trim().toLowerCase();
+      const poA={}; (typeof vendorPOs!=='undefined'?vendorPOs:[]).forEach(v=>{ if(v.project===projName&&v.itemNum&&String(v.itemLocation||'').trim()&&!poA[n(v.itemNum)]) poA[n(v.itemNum)]=String(v.itemLocation).trim(); });
+      const lk=(typeof vpoAreaLookup==='function')?vpoAreaLookup(projName):{};
+      const areaOf=it=>String(it.location||'').trim()||poA[n(it.itemNum)]||lk[n(it.itemNum)]||'';
+      const areas=[...new Set(bt.items.filter(i=>!i.isCategory).map(areaOf).filter(Boolean))].sort((x,y)=>x.localeCompare(y,undefined,{numeric:true}));
+      const cur=asel.value;
+      asel.innerHTML='<option value="">All Areas</option>'+areas.map(a=>`<option ${a===cur?'selected':''}>${escHtml(a)}</option>`).join('')+`<option value="__none__" ${cur==='__none__'?'selected':''}>No area assigned</option>`;
+      if(cur && cur!=='__none__' && !areas.includes(cur)) asel.value='';
+      const af=asel.value;
+      if(af) visibleItems = visibleItems.filter(item=> item.isCategory || (af==='__none__' ? !areaOf(item) : areaOf(item)===af));
+      if(af) visibleItems = visibleItems.filter((item,ix,arr)=> !item.isCategory || (arr[ix+1] && !arr[ix+1].isCategory));
+    } }
 
   // Apply status filter
   if(statusFilter){
