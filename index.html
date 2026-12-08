@@ -19583,7 +19583,7 @@ var STEVE_BUILD='2026-11-23T16:00:10.795Z';
       const k = encodeURIComponent(r.key);
       if(r.photo){
         const a = adjOf(proj, r.key);
-        const frame = `<div class="is-frame" data-key="${k}" style="position:relative;width:${FR}px;height:${FR}px;margin:0 auto;overflow:hidden;background:#fff">`
+        const frame = `<div class="is-frame" data-key="${k}" ${editable?`title="Drag to position · scroll to zoom · click to adjust"`:''} style="position:relative;width:${FR}px;height:${FR}px;margin:0 auto;overflow:hidden;background:#fff;${editable?`cursor:grab;touch-action:none;user-select:none;${isAdjKey===r.key?'outline:2px solid #3F606D;outline-offset:1px;':''}`:''}">`
           + `<img ${src} alt="${E(r.name)}" style="${imgStyle(a)}" /></div>`;
         if(!editable) return frame;
         const open = isAdjKey===r.key;
@@ -19601,6 +19601,7 @@ var STEVE_BUILD='2026-11-23T16:00:10.795Z';
               ${sl('Zoom','z',1,4,0.05,a.z)}
               ${sl('Left/Right','x',0,100,1,a.x)}
               ${sl('Up/Down','y',0,100,1,a.y)}
+              <div style="font-size:9.5px;color:#888;margin-top:3px;line-height:1.3">Tip: drag the image to place it; scroll over it to zoom.</div>
               <button type="button" onclick="isAdjReset('${k}')" style="font-size:10px;border:none;background:none;color:#999;cursor:pointer;padding:0;margin-top:2px">Reset</button>
             </div>` : '');
       }
@@ -19684,6 +19685,50 @@ var STEVE_BUILD='2026-11-23T16:00:10.795Z';
     const fr = document.querySelector('#page-item-schedule .is-frame[data-key="'+k+'"] img'); if(fr) fr.setAttribute('style', imgStyle(a));
   };
   window.isAdjSave = function(rerender){ save(); if(rerender) renderItemSchedule(); };
+
+  // Drag an image inside its frame to position it; mouse wheel / trackpad pinch zooms.
+  // A click without dragging opens (or closes) that image's Adjust panel.
+  (function(){
+    let drag=null;
+    const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+    document.addEventListener('pointerdown', e=>{
+      const fr = e.target.closest && e.target.closest('#page-item-schedule .is-frame'); if(!fr || e.button!==0) return;
+      const proj=curProj(); if(!proj) return;
+      const key=decodeURIComponent(fr.dataset.key);
+      e.preventDefault();
+      drag={ fr, k:fr.dataset.key, key, x0:e.clientX, y0:e.clientY, a:adjOf(proj,key), size:fr.clientWidth||110, moved:false };
+      try{ fr.setPointerCapture(e.pointerId); }catch(_){}
+      fr.style.cursor='grabbing';
+    });
+    document.addEventListener('pointermove', e=>{
+      if(!drag) return;
+      const dx=e.clientX-drag.x0, dy=e.clientY-drag.y0;
+      if(!drag.moved && Math.abs(dx)+Math.abs(dy)<4) return;
+      if(!drag.moved){
+        drag.moved=true;
+        // Nothing to move in a whole-image Fit at 100% — switch to Fill so the drag does something.
+        if(drag.a.fit!=='cover' && drag.a.z<=1){ drag.a.fit='cover'; isAdj(drag.k,'fit','cover'); }
+      }
+      const sc=100/(drag.size*Math.max(1,drag.a.z));
+      isAdj(drag.k,'x', clamp(drag.a.x - dx*sc, 0, 100));
+      isAdj(drag.k,'y', clamp(drag.a.y - dy*sc, 0, 100));
+    });
+    const end=e=>{
+      if(!drag) return; const d=drag; drag=null; d.fr.style.cursor='grab';
+      if(d.moved){ isAdjKey=d.key; isAdjSave(true); } else { isAdjOpen(d.k); }
+    };
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+    let wt=null;
+    document.addEventListener('wheel', e=>{
+      const fr = e.target.closest && e.target.closest('#page-item-schedule .is-frame'); if(!fr) return;
+      const proj=curProj(); if(!proj) return;
+      e.preventDefault();
+      const a=adjOf(proj, decodeURIComponent(fr.dataset.key));
+      isAdj(fr.dataset.key,'z', clamp(+(a.z*Math.exp(-e.deltaY*0.0015)).toFixed(3), 1, 4));
+      clearTimeout(wt); wt=setTimeout(()=>{ isAdjKey=decodeURIComponent(fr.dataset.key); isAdjSave(true); }, 350);
+    }, {passive:false});
+  })();
   window.isAdjReset = function(k){ const proj=curProj(); if(!proj) return; delete store(proj).imgAdj[decodeURIComponent(k)]; save(); renderItemSchedule(); };
   window.isAutoGrow = function(el){ el.style.height='auto'; el.style.height=Math.max(44, el.scrollHeight+2)+'px'; };
   window.isNoteSave = function(el){
