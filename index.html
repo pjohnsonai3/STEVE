@@ -2528,6 +2528,9 @@
                 <button id="pb-view-byarea" onclick="pbSetView('byarea')" title="Edit the budget grouped by project area, like an area-by-area budget sheet"
                   style="padding:5px 12px;font-size:11.5px;font-family:inherit;border:none;border-left:1px solid var(--border2);background:var(--surface);color:var(--text2);cursor:pointer">By Area</button>
               </div>
+              <label id="pb-client-pages-wrap" style="display:none;align-items:center;gap:5px;font-size:11.5px;color:var(--text2);cursor:pointer;user-select:none;margin-left:10px" title="Client View printout: the summary page, followed by one page per category">
+                <input type="checkbox" id="pb-client-pages" onchange="localStorage.setItem('steve_pb_client_pages',this.checked?'1':'0')" style="cursor:pointer" /> Print category pages
+              </label>
             </div>
             <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:auto;max-height:calc(100vh - 140px)">
               <div id="pb-preview"></div>
@@ -8927,6 +8930,9 @@ function pbEnsureInstallCategory(){
 function pbSetView(mode){
   window.pbGroupByArea = (mode==='byarea');
   pbViewMode = mode==='byarea' ? 'internal' : mode;
+  { const w=document.getElementById('pb-client-pages-wrap'), c=document.getElementById('pb-client-pages');
+    if(w) w.style.display = pbViewMode==='client' ? 'inline-flex' : 'none';
+    if(c) c.checked = localStorage.getItem('steve_pb_client_pages')!=='0'; }
   [['pb-view-internal','internal'],['pb-view-client','client'],['pb-view-area','area'],['pb-view-byarea','byarea']].forEach(function(pair){
     const _act = pair[1]==='byarea' ? window.pbGroupByArea : (pair[1]===pbViewMode && !(window.pbGroupByArea && pair[1]==='internal'));
     const b=document.getElementById(pair[0]); if(!b) return;
@@ -9512,8 +9518,8 @@ function buildPBClientPreview({projName,proj,dateStr,feePct,contPct,freightPct,t
       </div>
     </div>
 
-    <!-- Per-Category Detail Pages (on screen only: the printed client copy is the one-page summary) -->
-    ${(typeof _pbPrintMode!=='undefined'&&_pbPrintMode)?'':detailPages}
+    <!-- Per-Category Detail Pages (printed unless "Print category pages" is unticked) -->
+    ${(typeof _pbPrintMode!=='undefined'&&_pbPrintMode&&localStorage.getItem('steve_pb_client_pages')==='0')?'':detailPages}
   </div>`;
 }
 
