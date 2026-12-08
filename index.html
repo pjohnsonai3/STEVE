@@ -19589,7 +19589,7 @@ var STEVE_BUILD='2026-11-23T16:00:10.795Z';
   function store(proj){
     if(!itemSchedules[proj]) itemSchedules[proj] = { notes:{}, photos:{} };
     const s = itemSchedules[proj];
-    if(!s.notes) s.notes = {}; if(!s.photos) s.photos = {}; if(!s.imgAdj) s.imgAdj = {}; if(!s.imgSize) s.imgSize = 'M';
+    if(!s.notes) s.notes = {}; if(!s.photos) s.photos = {}; if(!s.imgAdj) s.imgAdj = {}; if(!s.imgSize) s.imgSize = 'M'; if(!s.hidden) s.hidden = {}; if(!s.show) s.show = {};
     return s;
   }
   function save(){ try{ DB.save('fp11_itemsched', itemSchedules); }catch(e){} }
@@ -19660,6 +19660,24 @@ var STEVE_BUILD='2026-11-23T16:00:10.795Z';
     if(r.vendor && !lines.some(l=>norm(l).indexOf(norm(r.vendor))>=0)) lines.push(r.vendor);
     return lines;
   }
+  // Split the description into manufacturer text and product / model text so each can be turned off.
+  // "ISA International, 1441 Blake Arm Bar Stool" → mfr "ISA International" + detail "1441 Blake Arm Bar Stool".
+  function descParts(r){
+    const v = norm(r.vendor), out = [];
+    descLines(r).forEach(l=>{
+      const nl = norm(l);
+      if(v && nl===v){ out.push({t:l, k:'mfr'}); return; }
+      if(v && nl.indexOf(v)===0){
+        const rest = l.slice(String(r.vendor).trim().length).replace(/^\s*[,\-–—:|]\s*/,'');
+        if(rest && rest.length < l.length){ out.push({t:l.slice(0, l.length-rest.length).replace(/[\s,\-–—:|]+$/,''), k:'mfr'}); out.push({t:rest, k:'detail'}); return; }
+      }
+      out.push({t:l, k:'detail'});
+    });
+    return out;
+  }
+  const IS_SHOW_KEYS = [['image','Image'],['name','Item name'],['detail','Product / model'],['mfr','Manufacturer'],['qty','Qty'],['notes','Notes']];
+  function showOf(proj){ const sh = store(proj).show; const o={}; IS_SHOW_KEYS.forEach(([k])=>o[k]=sh[k]!==false); return o; }
+  let isShowHidden = true;   // on screen: list hidden items (greyed) so they can be brought back
   function noteOf(proj, r){
     const st = store(proj);
     return (st.notes[r.key]!=null) ? st.notes[r.key] : (r.itemNote||'');
@@ -19705,24 +19723,34 @@ var STEVE_BUILD='2026-11-23T16:00:10.795Z';
         ? `<button type="button" onclick="isPhotoUpload('${k}')" style="width:${FR}px;height:${Math.round(FR*0.76)}px;border:1px dashed #bbb;border-radius:3px;background:#fafafa;color:#888;font-size:10.5px;cursor:pointer;font-family:inherit">+ Add image</button>`
         : '';
     };
+    const SH = showOf(proj), HID = store(proj).hidden;
+    const ncol = 2 + (SH.image?1:0) + (SH.qty?1:0) + (SH.notes?1:0);
+    const shownRows = rows.filter(r=>!HID[r.key]);
     let body = '';
     groups(rows).forEach(g=>{
-      body += `<tr><td colspan="5" style="padding:8px 10px 5px;font-weight:700;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;background:#f2f2f2;border-top:1.5px solid #999;border-bottom:1px solid #ccc;-webkit-print-color-adjust:exact;print-color-adjust:exact">${E(g.name)} <span style="font-weight:400;letter-spacing:0;text-transform:none;color:#777">(${g.list.length})</span></td></tr>`;
-      g.list.forEach(r=>{
+      const list = g.list.filter(r=> !HID[r.key] || (editable && isShowHidden));
+      if(!list.length) return;
+      const nShown = g.list.filter(r=>!HID[r.key]).length;
+      body += `<tr><td colspan="${ncol}" style="padding:8px 10px 5px;font-weight:700;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;background:#f2f2f2;border-top:1.5px solid #999;border-bottom:1px solid #ccc;-webkit-print-color-adjust:exact;print-color-adjust:exact">${E(g.name)} <span style="font-weight:400;letter-spacing:0;text-transform:none;color:#777">(${nShown})</span></td></tr>`;
+      list.forEach(r=>{
+        const hid = !!HID[r.key];
+        const k = encodeURIComponent(r.key);
         const note = noteOf(proj, r);
         const noteCell = editable
-          ? `<textarea aria-label="Notes for ${E(r.itemNum||r.name)}" data-key="${encodeURIComponent(r.key)}" oninput="isAutoGrow(this)" onchange="isNoteSave(this)" placeholder="Add notes" rows="2" style="width:100%;box-sizing:border-box;border:1px solid #ddd;border-radius:3px;padding:5px 6px;font:inherit;font-size:11.5px;line-height:1.4;resize:vertical;background:#fffdf6">${E(note)}</textarea>`
+          ? `<textarea aria-label="Notes for ${E(r.itemNum||r.name)}" data-key="${k}" oninput="isAutoGrow(this)" onchange="isNoteSave(this)" placeholder="Add notes" rows="2" style="width:100%;box-sizing:border-box;border:1px solid #ddd;border-radius:3px;padding:5px 6px;font:inherit;font-size:11.5px;line-height:1.4;resize:vertical;background:#fffdf6">${E(note)}</textarea>`
           : E(note).replace(/\n/g,'<br>');
-        body += `<tr style="vertical-align:top;border-bottom:1px solid #e5e5e5;page-break-inside:avoid;break-inside:avoid">
-          <td style="padding:8px 8px;font-size:11px;color:#444;white-space:nowrap">${E(r.itemNum)}</td>
-          <td style="padding:8px 8px;text-align:center">${imgCell(r)}</td>
-          <td style="padding:8px 8px;font-size:11.5px"><div style="font-weight:600;margin-bottom:2px">${E(r.name)}</div>${descLines(r).map(l=>`<div style="font-size:10.5px;color:#555">${E(l)}</div>`).join('')}${(editable&&r.sources.length)?`<div class="no-print" style="font-size:9.5px;color:#999;margin-top:3px">${E(r.sources.join(' · '))}</div>`:''}</td>
-          <td style="padding:8px 8px;font-size:11.5px;text-align:center">${r.qty?E(r.qty):''}</td>
-          <td style="padding:8px 8px;font-size:11px;line-height:1.4">${noteCell}</td>
+        const parts = descParts(r).filter(pt=> pt.k==='mfr' ? SH.mfr : SH.detail);
+        const hideBtn = editable ? `<div class="no-print" style="margin-top:6px"><button type="button" onclick="isToggleHide('${k}')" style="font-size:10px;font-family:inherit;border:1px solid ${hid?'#3F606D':'#ddd'};background:${hid?'#3F606D':'#fff'};color:${hid?'#fff':'#777'};border-radius:10px;padding:1px 8px;cursor:pointer" title="${hid?'Show this item again':'Hide this item from the schedule and the PDF'}">${hid?'Hidden · Show':'Hide'}</button></div>` : '';
+        body += `<tr style="vertical-align:top;border-bottom:1px solid #e5e5e5;page-break-inside:avoid;break-inside:avoid;${hid?'opacity:.38;background:repeating-linear-gradient(135deg,#fafafa 0 8px,#f2f2f2 8px 16px);':''}">
+          <td style="padding:8px 8px;font-size:11px;color:#444;white-space:nowrap">${E(r.itemNum)}${hideBtn}</td>
+          ${SH.image?`<td style="padding:8px 8px;text-align:center">${imgCell(r)}</td>`:''}
+          <td style="padding:8px 8px;font-size:11.5px">${SH.name?`<div style="font-weight:600;margin-bottom:2px">${E(r.name)}</div>`:''}${parts.map(pt=>`<div style="font-size:10.5px;color:${pt.k==='mfr'?'#333':'#555'}">${E(pt.t)}</div>`).join('')}${(editable&&r.sources.length)?`<div class="no-print" style="font-size:9.5px;color:#999;margin-top:3px">${E(r.sources.join(' · '))}</div>`:''}</td>
+          ${SH.qty?`<td style="padding:8px 8px;font-size:11.5px;text-align:center">${r.qty?E(r.qty):''}</td>`:''}
+          ${SH.notes?`<td style="padding:8px 8px;font-size:11px;line-height:1.4">${noteCell}</td>`:''}
         </tr>`;
       });
     });
-    if(!rows.length) body = `<tr><td colspan="5" style="padding:30px;text-align:center;color:#888;font-size:12px">No items yet. Items appear here from this project's Purchase Authorizations and Procurement Tracker.</td></tr>`;
+    if(!rows.length) body = `<tr><td colspan="${ncol}" style="padding:30px;text-align:center;color:#888;font-size:12px">No items yet. Items appear here from this project's Purchase Authorizations and Procurement Tracker.</td></tr>`;
     return `<div style="font-family:'Source Sans 3','Helvetica Neue',Arial,sans-serif;color:#1a1a1a;${editable?'padding:36px 44px;max-width:1000px;margin:0 auto':''}">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:14px;border-bottom:2.5px solid #1a1a1a;margin-bottom:16px">
         <div>
@@ -19730,18 +19758,18 @@ var STEVE_BUILD='2026-11-23T16:00:10.795Z';
           <div style="font-size:${client?'15':'22'}px;font-weight:700;margin-bottom:2px">${E(proj)}</div>
           ${p.location?`<div style="font-size:11px;color:#666;margin-bottom:4px">${E(p.location)}</div>`:''}
           <div style="font-size:13px;font-weight:600;margin-bottom:2px">FF&amp;E Item Schedule</div>
-          <div style="font-size:12px;color:#666">${E(today)} · ${rows.length} item${rows.length!==1?'s':''}</div>
+          <div style="font-size:12px;color:#666">${E(today)} · ${shownRows.length} item${shownRows.length!==1?'s':''}</div>
         </div>
         ${LOGO?`<img src="${LOGO}" alt="ai3" style="height:44px;width:auto" />`:'<div style="font-weight:700;font-size:20px">ai3</div>'}
       </div>
       <table style="width:100%;border-collapse:collapse;table-layout:fixed">
-        <colgroup><col style="width:62px"><col style="width:${Math.max(FR+18, editable?150:0)}px"><col><col style="width:52px"><col style="width:30%"></colgroup>
+        <colgroup><col style="width:${editable?78:62}px">${SH.image?`<col style="width:${Math.max(FR+18, editable?150:0)}px">`:''}<col>${SH.qty?'<col style="width:52px">':''}${SH.notes?'<col style="width:30%">':''}</colgroup>
         <thead><tr style="border-top:2px solid #1a1a1a;border-bottom:1px solid #1a1a1a">
           <th style="padding:7px 8px;text-align:left;font-size:10.5px;font-weight:600">Item #</th>
-          <th style="padding:7px 8px;text-align:center;font-size:10.5px;font-weight:600">Image</th>
+          ${SH.image?'<th style="padding:7px 8px;text-align:center;font-size:10.5px;font-weight:600">Image</th>':''}
           <th style="padding:7px 8px;text-align:left;font-size:10.5px;font-weight:600">Description</th>
-          <th style="padding:7px 8px;text-align:center;font-size:10.5px;font-weight:600">Qty</th>
-          <th style="padding:7px 8px;text-align:left;font-size:10.5px;font-weight:600">Notes</th>
+          ${SH.qty?'<th style="padding:7px 8px;text-align:center;font-size:10.5px;font-weight:600">Qty</th>':''}
+          ${SH.notes?'<th style="padding:7px 8px;text-align:left;font-size:10.5px;font-weight:600">Notes</th>':''}
         </tr></thead>
         <tbody>${body}</tbody>
       </table>
@@ -19758,6 +19786,11 @@ var STEVE_BUILD='2026-11-23T16:00:10.795Z';
     const src = [info.paCount?info.paCount+' PA'+(info.paCount!==1?'s':''):'', info.hasTracker?'the Procurement Tracker':''].filter(Boolean).join(' and ');
     host.innerHTML = `<div class="no-print" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;color:var(--text2)">
         <span>Every item on this project${src?' from '+escHtml(src):''}. Images come from the Procurement Tracker; add or replace any here.</span>
+        <div style="order:9;flex-basis:100%;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:7px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm)">
+          <span style="font-weight:600;color:var(--text)">Show:</span>
+          ${(()=>{ const sh=showOf(proj); return IS_SHOW_KEYS.map(([k,l])=>`<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" ${sh[k]?'checked':''} onchange="isSetShow('${k}',this.checked)" /> ${l}</label>`).join(''); })()}
+          ${(()=>{ const n=Object.keys(store(proj).hidden).filter(k=>store(proj).hidden[k]).length; return `<span style="margin-left:auto;color:var(--text2)">${n} hidden item${n!==1?'s':''}${n?` · <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" ${isShowHidden?'checked':''} onchange="isSetShowHidden(this.checked)" /> list them here</label> · <button type="button" onclick="isUnhideAll()" style="border:none;background:none;color:var(--accent-ink);cursor:pointer;font:inherit;padding:0;text-decoration:underline">Show all</button>`:''}</span>`; })()}
+        </div>
         <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px">Image size
           <span style="display:inline-flex;border:1px solid var(--border2);border-radius:var(--radius-sm);overflow:hidden">${Object.keys(IS_SIZES).map(z=>`<button type="button" onclick="isSetSize('${z}')" aria-pressed="${store(proj).imgSize===z}" style="padding:4px 9px;font-size:11.5px;font-family:inherit;border:none;cursor:pointer;background:${store(proj).imgSize===z?'var(--accent)':'var(--surface)'};color:${store(proj).imgSize===z?'#fff':'var(--text2)'}">${z}</button>`).join('')}</span>
         </span>
@@ -19772,6 +19805,10 @@ var STEVE_BUILD='2026-11-23T16:00:10.795Z';
   };
 
   window.isSetGroup = function(g){ isGroup = g; renderItemSchedule(); };
+  window.isSetShow = function(k, on){ const proj=curProj(); if(!proj) return; store(proj).show[k] = !!on; save(); renderItemSchedule(); };
+  window.isToggleHide = function(k){ const proj=curProj(); if(!proj) return; const key=decodeURIComponent(k), h=store(proj).hidden; if(h[key]) delete h[key]; else h[key]=true; save(); renderItemSchedule(); };
+  window.isSetShowHidden = function(on){ isShowHidden = !!on; renderItemSchedule(); };
+  window.isUnhideAll = function(){ const proj=curProj(); if(!proj) return; store(proj).hidden = {}; save(); renderItemSchedule(); };
   window.isSetSize = function(z){ const proj=curProj(); if(!proj) return; store(proj).imgSize = z; save(); renderItemSchedule(); };
   window.isAdjOpen = function(k){ const key=decodeURIComponent(k); isAdjKey = (isAdjKey===key) ? null : key; renderItemSchedule(); };
   // Live update while dragging a slider (no re-render); saved on release.
