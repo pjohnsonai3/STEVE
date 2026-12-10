@@ -11623,7 +11623,7 @@ function buildVPODoc(d, editable){
       ${proj&&proj.location?`<tr><td style="padding:2px 8px 2px 0;color:#777;vertical-align:top">Location:</td><td>${escHtml(proj.location)}</td></tr>`:''}
     </table>
     <table style="border-collapse:collapse;width:100%">
-      <tr><td style="padding:2px 8px 2px 0;color:#1a1a1a;font-weight:700;white-space:nowrap;width:118px">Manufacturer:</td><td style="font-weight:700">${vpoF(editable,'mfrName',d.mfrName,{placeholder:'Manufacturer name'})}</td></tr>
+      <tr><td style="padding:2px 8px 2px 0;color:#1a1a1a;font-weight:700;white-space:nowrap;width:118px">Manufacturer:</td><td style="font-weight:700">${vpoF(editable,'mfrName',d.mfrName,{placeholder:'Manufacturer name'})}${editable?` <span class="no-print" onclick="event.stopPropagation();vpoMfrPick(event)" title="Choose a manufacturer from the directory — fills the manufacturer and source details" style="cursor:pointer;color:#555;font-size:10px;font-weight:600;border:1px solid #bbb;border-radius:3px;padding:0 5px;margin-left:4px;background:#f7f7f7">Choose ▾</span>`:''}</td></tr>
       ${(editable||d.mfrTel)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Manufacturer Phone:</td><td>${vpoF(editable,'mfrTel',d.mfrTel,{placeholder:'Phone'})}</td></tr>`:''}
       ${(editable||d.mfrEmail)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Manufacturer Email:</td><td>${vpoF(editable,'mfrEmail',d.mfrEmail,{placeholder:'Email'})}</td></tr>`:''}
       ${(editable||d.mfrWeb)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Manufacturer Website:</td><td>${vpoF(editable,'mfrWeb',d.mfrWeb,{placeholder:'Website'})}</td></tr>`:''}
@@ -11888,6 +11888,41 @@ function vpoSourceOptions(){
     if(s.srcCompany) add({ company:s.srcCompany, contact:s.contact||'', phone:s.contactPhone||'', email:s.contactEmail||'', web:s.srcWebsite||'', tag:'Rep for '+(s.name||'') });
   });
   return out;
+}
+// Choose a manufacturer from the directory: fills Manufacturer name/phone/email/website
+// and, from the same record, Source Company/Contact/Phone/Email/Website.
+function vpoMfrPick(ev){
+  const old=document.getElementById('vpo-src-pop'); if(old){ old.remove(); return; }
+  const all=(typeof suppliers!=='undefined'?suppliers:[]).filter(s=>s&&String(s.name||'').trim()).slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),undefined,{sensitivity:'base'}));
+  const E=v=>escHtml(v==null?'':String(v));
+  const pop=document.createElement('div'); pop.id='vpo-src-pop';
+  pop.style.cssText='position:fixed;z-index:10000;background:#fff;border:1px solid #bbb;box-shadow:0 6px 20px rgba(0,0,0,.16);border-radius:4px;font-size:12px;width:340px;max-height:380px;display:flex;flex-direction:column';
+  const rows=q=>{ const l=all.filter(s=>typeof _supMatches==='function'?_supMatches(s,String(q||'').toLowerCase().trim()):true);
+    return l.length ? l.slice(0,100).map(s=>`<div data-id="${E(s.id)}" style="padding:6px 9px;cursor:pointer;border-top:1px solid #eee"><div style="font-weight:600">${E(s.name)}</div><div style="color:#888;font-size:10.5px">${[s.phone,s.email,(s.srcCompany||s.contact)?'Source: '+[s.srcCompany,s.contact].filter(Boolean).join(' · '):''].filter(Boolean).map(E).join(' · ')}</div></div>`).join('')+(l.length>100?`<div style="padding:6px 9px;color:#999;font-size:10.5px">Showing 100 of ${l.length} — keep typing to narrow</div>`:'')
+      : '<div style="padding:10px;color:#888">No manufacturer matches. Add it on the Manufacturer page.</div>'; };
+  pop.innerHTML='<div style="padding:6px;border-bottom:1px solid #e2e2e2;background:#f4f4f4"><input id="vpo-src-q" placeholder="Search manufacturer, source, contact, phone…" style="width:100%;box-sizing:border-box;padding:4px 7px;border:1px solid #ccc;border-radius:3px;font:inherit;font-size:12px" /></div><div id="vpo-src-list" style="overflow:auto">'+rows((vpoForm&&vpoForm.mfrName)||'')+'</div>';
+  document.body.appendChild(pop);
+  const x=(ev&&ev.clientX)||200, y=((ev&&ev.clientY)||200)+8;
+  pop.style.left=Math.max(8,Math.min(x, window.innerWidth-pop.offsetWidth-12))+'px';
+  pop.style.top=Math.max(8,Math.min(y, window.innerHeight-pop.offsetHeight-12))+'px';
+  const q=document.getElementById('vpo-src-q'); q.value=(vpoForm&&vpoForm.mfrName)||''; q.focus(); q.select();
+  if(!document.querySelector('#vpo-src-list [data-id]')){ q.value=''; document.getElementById('vpo-src-list').innerHTML=rows(''); }
+  q.oninput=()=>{ document.getElementById('vpo-src-list').innerHTML=rows(q.value); };
+  pop.addEventListener('click',e=>{ const r=e.target.closest('[data-id]'); if(!r) return;
+    const s2=all.find(x=>String(x.id)===r.dataset.id); if(!s2) return;
+    if(typeof pushUndo==='function') pushUndo('Choose PO manufacturer');
+    const set=(k,v)=>{ vpoForm[k]=String(v||'').trim(); };
+    set('mfrName',s2.name); set('mfrTel',s2.phone); set('mfrEmail',s2.email); set('mfrWeb',s2.website);
+    // Source lines come from the same record; a record with no source on file leaves the PO's source as it is.
+    if([s2.srcCompany,s2.contact,s2.contactPhone,s2.contactEmail,s2.srcWebsite].some(v=>String(v||'').trim())){
+      set('srcName',s2.srcCompany); set('srcContact',s2.contact); set('srcContactTel',s2.contactPhone); set('srcContactEmail',s2.contactEmail); set('srcWeb',s2.srcWebsite);
+    }
+    // the old per-PO manufacturer contact lines are retired — clear them so they can't show through
+    vpoForm.mfrContact=''; vpoForm.mfrContactTel=''; vpoForm.mfrContactEmail='';
+    if(typeof vpoAfterEdit==='function'){ try{ vpoAfterEdit('mfrName'); }catch(_){} }
+    pop.remove(); recalcVPO(); if(typeof ai3Toast==='function') ai3Toast('✓ Filled from '+s2.name);
+  });
+  setTimeout(()=>{ document.addEventListener('mousedown', function off(e){ if(pop.isConnected && !pop.contains(e.target)){ pop.remove(); } if(!pop.isConnected) document.removeEventListener('mousedown',off); }); },10);
 }
 function vpoSrcPick(ev){
   const opts=vpoSourceOptions();
