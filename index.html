@@ -11642,8 +11642,8 @@ function buildVPODoc(d, editable){
       ${(editable||shipInstr)?`<tr><td style="padding:2px 8px 2px 0;color:#777;vertical-align:top">Instructions:</td><td><strong>${shipInstr}</strong></td></tr>`:''}
     </table>
     <table style="border-collapse:collapse;width:100%">
-      ${(editable||d.srcName)?`<tr><td style="padding:2px 8px 2px 0;color:#1a1a1a;font-weight:700;white-space:nowrap;width:118px">Source Company:</td><td style="font-weight:700">${vpoF(editable,'srcName',d.srcName,{placeholder:'Source company'})}</td></tr>`:''}
-      ${(editable||_srcC)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Source Contact:</td><td style="font-weight:600">${vpoF(editable,'srcContact',_srcC,{placeholder:'Contact person'})}${(editable&&typeof ctPickBtn==='function')?ctPickBtn('src',d.srcName||d.mfrName):''}</td></tr>`:''}
+      ${(editable||d.srcName)?`<tr><td style="padding:2px 8px 2px 0;color:#1a1a1a;font-weight:700;white-space:nowrap;width:118px">Source Company:</td><td style="font-weight:700">${vpoF(editable,'srcName',d.srcName,{placeholder:'Source company'})}${editable?` <span class="no-print" onclick="event.stopPropagation();vpoSrcPick(event)" title="Choose a source from the Manufacturer directory" style="cursor:pointer;color:#555;font-size:10px;font-weight:600;border:1px solid #bbb;border-radius:3px;padding:0 5px;margin-left:4px;background:#f7f7f7">Choose ▾</span>`:''}</td></tr>`:''}
+      ${(editable||_srcC)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Source Contact:</td><td style="font-weight:600">${vpoF(editable,'srcContact',_srcC,{placeholder:'Contact person'})}${(editable&&typeof ctPickBtn==='function')?(ctPickBtn('src',d.srcName)||ctPickBtn('src',d.mfrName)):''}</td></tr>`:''}
       ${(editable||_srcT)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Source Phone:</td><td>${vpoF(editable,'srcContactTel',_srcT,{placeholder:'Phone'})}</td></tr>`:''}
       ${(editable||_srcE)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Source Email:</td><td>${vpoF(editable,'srcContactEmail',_srcE,{placeholder:'Email'})}</td></tr>`:''}
       ${(editable||d.srcWeb)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Source Website:</td><td>${vpoF(editable,'srcWeb',d.srcWeb,{placeholder:'Website'})}</td></tr>`:''}
@@ -11867,6 +11867,48 @@ function vpoFindVendorMatch(name){
   const cands = list.filter(s=>{ const n=_vpoNormVendor(s.name); return n && (n.includes(q)||q.includes(n)); })
                     .sort((a,b)=>_vpoNormVendor(b.name).length-_vpoNormVendor(a.name).length);
   return cands[0] || null;
+}
+// ── Source dropdown on the PO ────────────────────────────────────────────────
+// Lists every source on file: the current manufacturer's own source first, then
+// every other Source Company / source-type record in the Manufacturer directory.
+// Picking one fills Source Company, Contact, Phone, Email and Website.
+function vpoSourceOptions(){
+  const out=[], seen={}; const n=v=>String(v||'').trim().toLowerCase();
+  const add=o=>{ const k=n(o.company)+'|'+n(o.contact); if(!o.company&&!o.contact) return; if(seen[k]) return; seen[k]=1; out.push(o); };
+  const mf = (typeof vpoFindVendorMatch==='function' && vpoForm && vpoForm.mfrName) ? vpoFindVendorMatch(vpoForm.mfrName) : null;
+  const fromRec=(s,tag)=>{
+    add({ company:s.srcCompany||'', contact:s.contact||'', phone:s.contactPhone||'', email:s.contactEmail||'', web:s.srcWebsite||'', tag });
+    (Array.isArray(s.contacts)?s.contacts:[]).forEach(c=>{ if(c&&(c.name||c.email)) add({ company:s.srcCompany||'', contact:c.name||'', phone:c.phone||'', email:c.email||'', web:s.srcWebsite||'', tag }); });
+  };
+  if(mf) fromRec(mf, 'For '+mf.name);
+  (typeof suppliers!=='undefined'?suppliers:[]).forEach(s=>{
+    if(mf && s===mf) return;
+    const isSrcKind = s.kind==='Source'||s.kind==='Both';
+    if(isSrcKind) add({ company:s.name||'', contact:s.contact||'', phone:s.contactPhone||s.phone||'', email:s.contactEmail||s.email||'', web:s.website||'', tag:'Source' });
+    if(s.srcCompany) add({ company:s.srcCompany, contact:s.contact||'', phone:s.contactPhone||'', email:s.contactEmail||'', web:s.srcWebsite||'', tag:'Rep for '+(s.name||'') });
+  });
+  return out;
+}
+function vpoSrcPick(ev){
+  const opts=vpoSourceOptions();
+  const old=document.getElementById('vpo-src-pop'); if(old){ old.remove(); return; }
+  const pop=document.createElement('div'); pop.id='vpo-src-pop';
+  pop.style.cssText='position:fixed;z-index:10000;background:#fff;border:1px solid #bbb;box-shadow:0 6px 20px rgba(0,0,0,.16);border-radius:4px;font-size:12px;width:320px;max-height:360px;display:flex;flex-direction:column';
+  const E=v=>escHtml(v==null?'':String(v));
+  const rows=q=>{ const t=String(q||'').toLowerCase(); const l=opts.filter(o=>!t||[o.company,o.contact,o.email,o.phone,o.tag].join(' ').toLowerCase().includes(t));
+    return l.length ? l.slice(0,80).map((o,i)=>`<div data-i="${opts.indexOf(o)}" style="padding:6px 9px;cursor:pointer;border-top:1px solid #eee"><div style="font-weight:600">${E(o.company||'(no company)')}${o.contact?` <span style="font-weight:400">· ${E(o.contact)}</span>`:''}</div><div style="color:#888;font-size:10.5px">${[o.tag,o.email,o.phone].filter(Boolean).map(E).join(' · ')}</div></div>`).join('')
+      : '<div style="padding:10px;color:#888">No sources on file yet. Add one on the Manufacturer page (Source Company / Source Contact).</div>'; };
+  pop.innerHTML='<div style="padding:6px;border-bottom:1px solid #e2e2e2;background:#f4f4f4"><input id="vpo-src-q" placeholder="Search sources…" style="width:100%;box-sizing:border-box;padding:4px 7px;border:1px solid #ccc;border-radius:3px;font:inherit;font-size:12px" /></div><div id="vpo-src-list" style="overflow:auto">'+rows('')+'</div>';
+  document.body.appendChild(pop);
+  const x=(ev&&ev.clientX)||200, y=((ev&&ev.clientY)||200)+8;
+  pop.style.left=Math.max(8,Math.min(x, window.innerWidth-pop.offsetWidth-12))+'px';
+  pop.style.top=Math.max(8,Math.min(y, window.innerHeight-pop.offsetHeight-12))+'px';
+  const q=document.getElementById('vpo-src-q'); q.focus(); q.oninput=()=>{ document.getElementById('vpo-src-list').innerHTML=rows(q.value); };
+  pop.addEventListener('click',e=>{ const r=e.target.closest('[data-i]'); if(!r) return; const o=opts[+r.dataset.i]; if(!o) return;
+    if(typeof pushUndo==='function') pushUndo('Choose PO source');
+    vpoForm.srcName=o.company||vpoForm.srcName||''; vpoForm.srcContact=o.contact||''; vpoForm.srcContactTel=o.phone||''; vpoForm.srcContactEmail=o.email||''; if(o.web) vpoForm.srcWeb=o.web;
+    pop.remove(); recalcVPO(); if(typeof ai3Toast==='function') ai3Toast('✓ Source set: '+(o.company||o.contact)); });
+  setTimeout(()=>{ document.addEventListener('mousedown', function off(e){ if(pop.isConnected && !pop.contains(e.target)){ pop.remove(); } if(!pop.isConnected) document.removeEventListener('mousedown',off); }); },10);
 }
 function vpoMatchVendor(){
   const name = (vpoForm.mfrName||'').trim();
