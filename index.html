@@ -272,9 +272,9 @@
     <a data-page="status" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><path d="M9 15l2 2 4-4"/></svg></span> Weekly Status</a>
     <a class="active" data-page="projects" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span> Projects</a>
     <a data-page="templates" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="12" height="16" rx="1.5"/><path d="M8 7h4M8 11h4M8 15h2"/><path d="M8 3V1.8M20 6v13a2 2 0 0 1-2 2H9"/></svg></span> Templates</a>
-    <a data-page="suppliers" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16l1 5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0z"/><path d="M5 11v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M9.5 20v-4.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V20"/></svg></span> Sources</a>
-    <a data-page="manufacturers" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 20V10l5 3V10l5 3V9l5 3v8z"/><line x1="3" y1="20" x2="21" y2="20"/><path d="M18 12V5l2-2"/></svg></span> Manufacturers</a>
-    <a data-page="contacts" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><circle cx="10" cy="10" r="2.4"/><path d="M6.2 16.4a4.2 4.2 0 0 1 7.6 0"/><line x1="16" y1="9" x2="18" y2="9"/><line x1="16" y1="12" x2="18" y2="12"/></svg></span> Contacts</a>
+    <a data-page="suppliers" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16l1 5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0z"/><path d="M5 11v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M9.5 20v-4.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V20"/></svg></span> Manufacturer</a>
+    <a data-page="manufacturers" onclick="nav(this)" style="display:none"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 20V10l5 3V10l5 3V9l5 3v8z"/><line x1="3" y1="20" x2="21" y2="20"/><path d="M18 12V5l2-2"/></svg></span> Manufacturers</a>
+    <a data-page="contacts" onclick="nav(this)" style="display:none"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><circle cx="10" cy="10" r="2.4"/><path d="M6.2 16.4a4.2 4.2 0 0 1 7.6 0"/><line x1="16" y1="9" x2="18" y2="9"/><line x1="16" y1="12" x2="18" y2="12"/></svg></span> Contacts</a>
     <a data-page="library" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 5h6v14H4zM10 5h6v14h-6zM15.5 6.2l3.3.6-2.2 12.6-3.3-.6"/></svg></span> Library</a>
     <a data-page="import" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="8 4 8 20"/><polyline points="5 7 8 4 11 7"/><polyline points="16 20 16 4"/><polyline points="13 17 16 20 19 17"/></svg></span> Import / Export</a>
     </div>
@@ -1914,8 +1914,8 @@
     <!-- SUPPLIERS PAGE -->
     <div class="page" id="page-suppliers">
       <div class="search-row">
-        <input class="search-input" placeholder="Search vendors..." id="supplier-search" oninput="renderSuppliers()" />
-        <select class="select-styled" id="supplier-filter" onchange="renderSuppliers()">
+        <input class="search-input" placeholder="Search manufacturer, source company, contact, email, phone…" id="supplier-search" oninput="renderSuppliers()" />
+        <select class="select-styled" id="supplier-filter" onchange="renderSuppliers()" style="display:none">
           <option value="">All Status</option>
           <option>Active</option><option>Inactive</option><option>Pending</option>
         </select>
@@ -1924,13 +1924,12 @@
         <div class="table-wrap">
           <table>
             <thead><tr>
-              <th onclick="sortSuppliers('name')" style="cursor:pointer;user-select:none;white-space:nowrap">Source <span class="sort-ind" data-k="name" style="font-size:10px;color:var(--accent)"></span></th>
+              <th onclick="sortSuppliers('name')" style="cursor:pointer;user-select:none;white-space:nowrap">Manufacturer <span class="sort-ind" data-k="name" style="font-size:10px;color:var(--accent)"></span></th>
+              <th onclick="sortSuppliers('contact')" style="cursor:pointer;user-select:none;white-space:nowrap">Source Contact <span class="sort-ind" data-k="contact" style="font-size:10px;color:var(--accent)"></span></th>
               <th onclick="sortSuppliers('category')" style="cursor:pointer;user-select:none;white-space:nowrap">Category <span class="sort-ind" data-k="category" style="font-size:10px;color:var(--accent)"></span></th>
               <th onclick="sortSuppliers('country')" style="cursor:pointer;user-select:none;white-space:nowrap">Country <span class="sort-ind" data-k="country" style="font-size:10px;color:var(--accent)"></span></th>
-              <th onclick="sortSuppliers('lead')" style="cursor:pointer;user-select:none;white-space:nowrap">Lead Time <span class="sort-ind" data-k="lead" style="font-size:10px;color:var(--accent)"></span></th>
               <th onclick="sortSuppliers('rating')" style="cursor:pointer;user-select:none;white-space:nowrap">Rating <span class="sort-ind" data-k="rating" style="font-size:10px;color:var(--accent)"></span></th>
               <th onclick="sortSuppliers('discount')" style="cursor:pointer;user-select:none;white-space:nowrap">Discount <span class="sort-ind" data-k="discount" style="font-size:10px;color:var(--accent)"></span></th>
-              <th onclick="sortSuppliers('status')" style="cursor:pointer;user-select:none;white-space:nowrap">Status <span class="sort-ind" data-k="status" style="font-size:10px;color:var(--accent)"></span></th>
               <th></th>
             </tr></thead>
             <tbody id="suppliers-tbody"></tbody>
@@ -2955,39 +2954,43 @@
 <div class="modal-overlay" id="supplier-modal">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title" id="supplier-modal-title">Add Source</div>
+      <div class="modal-title" id="supplier-modal-title">Add Manufacturer</div>
       <button class="modal-close" onclick="closeModal('supplier-modal')">✕</button>
     </div>
     <div class="modal-body">
       <div class="form-grid2">
-        <div class="form-row"><label>Company Name *</label><input id="s-name" placeholder="e.g. Nordic Interiors AB" /></div>
+        <div class="form-row"><label>Manufacturer Name *</label><input id="s-name" placeholder="e.g. Brown Jordan" /></div>
         <div class="form-row"><label>Category *</label>
           <select id="s-cat"><option>Seating</option><option>Tables</option><option>Storage</option><option>Bedroom</option><option>Outdoor</option><option>Lighting</option><option>Mixed</option></select>
         </div>
       </div>
       <div class="form-grid2">
         <div class="form-row"><label>Country</label><input id="s-country" placeholder="e.g. Sweden" /></div>
-        <div class="form-row"><label>Lead Time (days)</label><input type="number" id="s-lead" placeholder="30" /></div>
+        <div class="form-row"><label>Manufacturer Rating</label><div id="s-rating-stars" style="margin-top:5px"></div><input type="hidden" id="s-rating" />
+          <input type="hidden" id="s-lead" /><select id="s-status" style="display:none"><option>Active</option><option>Inactive</option><option>Pending</option></select></div>
       </div>
       <div class="form-grid2">
-        <div class="form-row"><label>Contact Email</label><input type="email" id="s-email" placeholder="buyer@vendor.com" /></div>
-        <div class="form-row"><label>Phone</label><input id="s-phone" placeholder="+1 555 0100" /></div>
+        <div class="form-row"><label>Manufacturer Email</label><input type="email" id="s-email" placeholder="orders@manufacturer.com" /></div>
+        <div class="form-row"><label>Manufacturer Phone</label><input id="s-phone" placeholder="+1 555 0100" /></div>
       </div>
       <div class="form-grid2">
-        <div class="form-row"><label>Website</label><input id="s-web" placeholder="vendor.com" /></div>
-        <div class="form-row"><label>Contact Person</label><input id="s-contact" placeholder="e.g. Dana Reyes" /></div>
+        <div class="form-row"><label>Manufacturer Website</label><input id="s-web" placeholder="manufacturer.com" /></div>
+        <div class="form-row"></div>
+      </div>
+      <div style="margin:6px 0 8px;padding-top:10px;border-top:1px solid var(--border);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3)">Source (rep / dealer you buy through)</div>
+      <div class="form-grid2">
+        <div class="form-row"><label>Source Company</label><input id="s-src-company" placeholder="e.g. Klem Group" /></div>
+        <div class="form-row"><label>Source Contact</label><input id="s-contact" placeholder="e.g. Jill Hafeli" /></div>
       </div>
       <div class="form-grid2">
-        <div class="form-row"><label>Contact Email</label><input type="email" id="s-contact-email" placeholder="dana@vendor.com" /></div>
-        <div class="form-row"><label>Contact Phone</label><input id="s-contact-phone" placeholder="+1 555 0101" /></div>
+        <div class="form-row"><label>Source Email</label><input type="email" id="s-contact-email" placeholder="jill@klemgroup.com" /></div>
+        <div class="form-row"><label>Source Phone</label><input id="s-contact-phone" placeholder="+1 555 0101" /></div>
       </div>
       <div class="form-grid2">
-        <div class="form-row"><label>Rating</label><div id="s-rating-stars" style="margin-top:5px"></div><input type="hidden" id="s-rating" /></div>
-        <div class="form-row"><label>Status</label>
-          <select id="s-status"><option>Active</option><option>Inactive</option><option>Pending</option></select>
-        </div>
+        <div class="form-row"><label>Source Website</label><input id="s-src-web" placeholder="klemgroup.com" /></div>
+        <div class="form-row"><label>Source Rating</label><div id="s-src-rating-stars" style="margin-top:5px"></div><input type="hidden" id="s-src-rating" /></div>
       </div>
-      <div class="form-grid2">
+      <div class="form-grid2" style="border-top:1px solid var(--border);padding-top:10px;margin-top:4px">
         <div class="form-row"><label>Default Discount % <span style="font-weight:400;color:var(--text3)">(off list price)</span></label><input type="number" id="s-discount" min="0" max="100" step="0.1" placeholder="e.g. 50" /></div>
         <div class="form-row"></div>
       </div>
@@ -2995,7 +2998,7 @@
     </div>
     <div class="modal-footer">
       <button class="btn" onclick="closeModal('supplier-modal')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveSupplier()">Save Source</button>
+      <button class="btn btn-primary" onclick="saveSupplier()">Save Manufacturer</button>
     </div>
   </div>
 </div>
@@ -5181,7 +5184,7 @@ const pageConfig={
   'status':{title:'Weekly Status',actions:'<span style="display:inline-flex;gap:4px;align-items:center;border-right:1px solid var(--border);padding-right:9px;margin-right:3px"><span style="font-size:11px;color:var(--text3)">Flag text:</span><button class="btn btn-sm" onmousedown="return false" onclick="statusColor(\'#1A1A1A\')">Normal</button><button class="btn btn-sm" onmousedown="return false" onclick="statusColor(\'#AE1A1D\')" style="color:#AE1A1D;font-weight:700">Red</button><button class="btn btn-sm" onmousedown="return false" onclick="statusColor(\'#2563A8\')" style="color:#2563A8;font-weight:700">Blue</button></span><button class="btn btn-sm" onclick="statusSyncProjects()" title="Add any STEVE projects not yet on the report">↻ Sync projects</button> <button class="btn btn-sm" onclick="statusAddRow()">+ Add project</button> <button class="btn btn-primary" onclick="statusPrint()">⎙ Print / PDF</button>'},
   'reports':{title:'Reports & Analytics',actions:''},
   'home':{title:'Home',actions:''},
-  'suppliers':{title:'Sources',actions:'<button class="btn" onclick="openImportSuppliers()" title="Import vendors from an Excel or CSV file">Import</button><button class="btn" onclick="clearAllSuppliers()" title="Remove every vendor from the directory">Clear All</button><button class="btn btn-primary" onclick="openAddSupplier()">+ Add Source</button>'},
+  'suppliers':{title:'Manufacturer',actions:'<button class="btn" onclick="openImportSuppliers()" title="Import manufacturers from an Excel or CSV file">Import</button><button class="btn" onclick="clearAllSuppliers()" title="Remove every manufacturer from the directory">Clear All</button><button class="btn btn-primary" onclick="openAddSupplier()">+ Add Manufacturer</button>'},
   'budget-tracker':{title:'Procurement Tracker',actions:'<button class="btn btn-sm" onclick="editCurrentProject()">✎ Edit Project</button>'},
   'invoice-register':{title:'Invoice Register',actions:'<button class="btn btn-primary" onclick="irOpenLog()">+ Log invoice</button>'},
   'owner-statement':{title:'Owner Statement',actions:''},
@@ -6545,29 +6548,46 @@ function sortSuppliers(key){
   else supplierSort = { key, dir:(key==='rating'?-1:1) };   // rating defaults high→low
   renderSuppliers();
 }
+// Every word typed must appear somewhere on the record: manufacturer, source company,
+// contacts, emails, phones (digits only), websites, category, country, notes.
+function _supHaystack(s){
+  const parts=[s.name,s.category,s.country,s.email,s.phone,s.website,s.contact,s.contactEmail,s.contactPhone,s.srcCompany,s.srcWebsite,s.notes,s.kind];
+  (Array.isArray(s.contacts)?s.contacts:[]).forEach(c=>{ if(c) parts.push(c.name,c.title,c.email,c.phone,c.role); });
+  const txt=parts.filter(Boolean).join(' ').toLowerCase();
+  return { txt, flat:txt.replace(/[^a-z0-9@.]/g,''), digits:txt.replace(/\D/g,'') };
+}
+function _supMatches(s,q){
+  if(!q) return true;
+  const h=_supHaystack(s);
+  return q.split(/\s+/).filter(Boolean).every(w=>{
+    if(h.txt.includes(w)) return true;
+    const d=w.replace(/\D/g,''); if(d.length>=3 && d.length===w.replace(/[\s().+\-]/g,'').length && h.digits.includes(d)) return true;
+    return false;
+  }) || h.flat.includes(q.replace(/[^a-z0-9@.]/g,''));   // "Klem Group" also finds klemgroup.com
+}
 function renderSuppliers(){
-  const q=(document.getElementById('supplier-search').value||'').toLowerCase();
-  const filt=document.getElementById('supplier-filter').value;
-  const list=suppliers.filter(s=>(!q||s.name.toLowerCase().includes(q)||s.category.toLowerCase().includes(q)||s.country.toLowerCase().includes(q))&&(!filt||s.status===filt));
+  const q=(document.getElementById('supplier-search').value||'').toLowerCase().trim();
+  const list=suppliers.filter(s=>_supMatches(s,q));
   const sk=supplierSort.key, sd=supplierSort.dir;
   list.sort((a,b)=>{
     if(sk==='lead'||sk==='rating'||sk==='discount'){ return ((+a[sk]||0)-(+b[sk]||0))*sd; }
     const x=(a[sk]||'').toString().toLowerCase(), y=(b[sk]||'').toString().toLowerCase();
     return (x<y?-1:x>y?1:0)*sd;
   });
+  const E=v=>escHtml(v==null?'':String(v));
   document.getElementById('suppliers-tbody').innerHTML=list.length
     ?list.map(s=>`<tr>
-        <td><span style="font-weight:500">${s.name}</span>${s.email?`<br><span style="font-size:12px;color:var(--text3)">${s.email}</span>`:''}</td>
-        <td>${s.category}</td><td>${s.country}</td><td>${s.lead||'—'} days</td>
+        <td><span style="font-weight:500">${E(s.name)}</span>${s.email?`<br><span style="font-size:12px;color:var(--text3)">${E(s.email)}</span>`:''}${s.phone?`<br><span style="font-size:12px;color:var(--text3)">${E(s.phone)}</span>`:''}</td>
+        <td>${s.contact?`<span style="font-weight:500">${E(s.contact)}</span>`:'<span style="color:var(--text3)">—</span>'}${s.srcCompany?`<br><span style="font-size:12px;color:var(--text2)">${E(s.srcCompany)}</span>`:''}${s.contactEmail?`<br><span style="font-size:12px;color:var(--text3)">${E(s.contactEmail)}</span>`:''}${s.contactPhone?`<br><span style="font-size:12px;color:var(--text3)">${E(s.contactPhone)}</span>`:''}</td>
+        <td>${E(s.category)}</td><td>${E(s.country)}</td>
         <td style="color:var(--accent2)">${starWidgetHTML(s.rating,'vendor',s.id)}</td>
         <td>${s.discount?s.discount+'%':'—'}</td>
-        <td>${statusBadge(s.status)}</td>
         <td><button class="btn btn-sm" onclick="viewSupplier(${s.id})">Edit</button></td>
       </tr>`).join('')
-    :`<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--text3)">No sources found.</td></tr>`;
+    :`<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text3)">No manufacturers found${q?' for “'+E(q)+'”':''}.</td></tr>`;
 }
 
-function openAddSupplier(){editingSupplier=null;document.getElementById('supplier-modal-title').textContent='Add Source';['s-name','s-country','s-lead','s-email','s-phone','s-rating','s-discount','s-notes','s-web','s-contact','s-contact-email','s-contact-phone'].forEach(id=>document.getElementById(id).value='');document.getElementById('s-status').value='Active';buildRatingStars();openModal('supplier-modal');}
+function openAddSupplier(){editingSupplier=null;document.getElementById('supplier-modal-title').textContent='Add Manufacturer';['s-name','s-country','s-lead','s-email','s-phone','s-rating','s-discount','s-notes','s-web','s-contact','s-contact-email','s-contact-phone','s-src-company','s-src-web','s-src-rating'].forEach(id=>document.getElementById(id).value='');document.getElementById('s-status').value='Active';buildRatingStars();openModal('supplier-modal');}
 
 // Remove every vendor from the directory — memory, localStorage, and the cloud.
 function clearAllSuppliers(){
@@ -6795,9 +6815,9 @@ async function runSupplierImport(){
 
 function saveSupplier(){
   const name=document.getElementById('s-name').value.trim();
-  if(!name){alert('Company name is required.');return;}
+  if(!name){alert('Manufacturer name is required.');return;}
   pushUndoSnapshot(editingSupplier?'Edit vendor':'Add vendor', ['suppliers']);
-  const data={name,category:document.getElementById('s-cat').value,country:document.getElementById('s-country').value.trim(),lead:parseInt(document.getElementById('s-lead').value)||0,email:document.getElementById('s-email').value.trim(),phone:document.getElementById('s-phone').value.trim(),rating:parseFloat(document.getElementById('s-rating').value)||0,discount:parseFloat(document.getElementById('s-discount').value)||0,status:document.getElementById('s-status').value,notes:document.getElementById('s-notes').value.trim(),website:document.getElementById('s-web').value.trim(),contact:document.getElementById('s-contact').value.trim(),contactEmail:document.getElementById('s-contact-email').value.trim(),contactPhone:document.getElementById('s-contact-phone').value.trim()};
+  const data={name,category:document.getElementById('s-cat').value,country:document.getElementById('s-country').value.trim(),lead:parseInt(document.getElementById('s-lead').value)||0,email:document.getElementById('s-email').value.trim(),phone:document.getElementById('s-phone').value.trim(),rating:parseFloat(document.getElementById('s-rating').value)||0,discount:parseFloat(document.getElementById('s-discount').value)||0,status:document.getElementById('s-status').value,notes:document.getElementById('s-notes').value.trim(),website:document.getElementById('s-web').value.trim(),contact:document.getElementById('s-contact').value.trim(),contactEmail:document.getElementById('s-contact-email').value.trim(),contactPhone:document.getElementById('s-contact-phone').value.trim(),srcCompany:document.getElementById('s-src-company').value.trim(),srcWebsite:document.getElementById('s-src-web').value.trim(),srcRating:parseFloat(document.getElementById('s-src-rating').value)||0};
   let _rec;
   if(editingSupplier){const idx=suppliers.findIndex(s=>s.id===editingSupplier);if(idx>=0){suppliers[idx]={...suppliers[idx],...data};_rec=suppliers[idx];}}
   else {_rec={id:genId(),...data};suppliers.push(_rec);}
@@ -6806,7 +6826,7 @@ function saveSupplier(){
 }
 function viewSupplier(id){
   const s=suppliers.find(x=>x.id===id);if(!s)return;
-  editingSupplier=id;document.getElementById('supplier-modal-title').textContent='Edit Source';
+  editingSupplier=id;document.getElementById('supplier-modal-title').textContent='Edit Manufacturer';document.getElementById('s-src-company').value=s.srcCompany||'';document.getElementById('s-src-web').value=s.srcWebsite||'';document.getElementById('s-src-rating').value=s.srcRating||'';
   document.getElementById('s-name').value=s.name;document.getElementById('s-cat').value=s.category;document.getElementById('s-country').value=s.country;document.getElementById('s-lead').value=s.lead;document.getElementById('s-email').value=s.email;document.getElementById('s-phone').value=s.phone;document.getElementById('s-rating').value=s.rating;document.getElementById('s-discount').value=s.discount||'';document.getElementById('s-status').value=s.status;document.getElementById('s-notes').value=s.notes;document.getElementById('s-web').value=s.website||'';document.getElementById('s-contact').value=s.contact||'';document.getElementById('s-contact-email').value=s.contactEmail||'';document.getElementById('s-contact-phone').value=s.contactPhone||'';
   buildRatingStars();
   openModal('supplier-modal');
@@ -6851,6 +6871,7 @@ function srSet(el, v){
 function buildRatingStars(){
   const c=document.getElementById('s-rating-stars'); if(!c) return;
   c.innerHTML = starWidgetHTML(document.getElementById('s-rating').value, 'input', 's-rating');
+  const c2=document.getElementById('s-src-rating-stars'); if(c2) c2.innerHTML = starWidgetHTML(document.getElementById('s-src-rating').value, 'input', 's-src-rating');
 }
 function setVendorRating(id, v){
   const s=suppliers.find(x=>String(x.id)===String(id)); if(!s) return;
@@ -11499,6 +11520,8 @@ function recalcVPO(){
 // Build the Source PO document. editable=true → inline-editable fields (editor);
 // editable=false → clean static text with empty optionals omitted (print/PDF).
 function buildVPODoc(d, editable){
+  // The manufacturer block no longer has contact lines: an older PO's manufacturer contact shows as its Source contact.
+  const _srcC = d.srcContact || d.mfrContact || '', _srcT = d.srcContactTel || (d.srcContact?'':d.mfrContactTel) || '', _srcE = d.srcContactEmail || (d.srcContact?'':d.mfrContactEmail) || '';
   const proj=projects.find(p=>p.name===d.project);
   const poNum=d.poNum||(currentVPOId?(vendorPOs.find(v=>v.id===currentVPOId)||{poNum:vpoPoNum(proj,d.itemNum)}).poNum:vpoPoNum(proj,d.itemNum));
   const total=(d.qty||0)*(d.unitPrice||0);
@@ -11600,13 +11623,10 @@ function buildVPODoc(d, editable){
       ${proj&&proj.location?`<tr><td style="padding:2px 8px 2px 0;color:#777;vertical-align:top">Location:</td><td>${escHtml(proj.location)}</td></tr>`:''}
     </table>
     <table style="border-collapse:collapse;width:100%">
-      <tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap;width:100px">Manufacturer:</td><td style="font-weight:700">${vpoF(editable,'mfrName',d.mfrName,{placeholder:'Manufacturer name'})}</td></tr>
-      ${(editable||d.mfrTel)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Phone:</td><td>${vpoF(editable,'mfrTel',d.mfrTel,{placeholder:'Phone'})}</td></tr>`:''}
-      ${(editable||d.mfrEmail)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Email:</td><td>${vpoF(editable,'mfrEmail',d.mfrEmail,{placeholder:'Email'})}</td></tr>`:''}
-      ${(editable||d.mfrWeb)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Website:</td><td>${vpoF(editable,'mfrWeb',d.mfrWeb,{placeholder:'Website'})}</td></tr>`:''}
-      ${(editable||d.mfrContact)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Contact:</td><td style="font-weight:600">${vpoF(editable,'mfrContact',d.mfrContact,{placeholder:'Contact person'})}${(editable&&typeof ctPickBtn==='function')?ctPickBtn('mfr',d.mfrName):''}</td></tr>`:''}
-      ${(editable||d.mfrContactTel)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Contact Tel:</td><td>${vpoF(editable,'mfrContactTel',d.mfrContactTel,{placeholder:'Phone'})}</td></tr>`:''}
-      ${(editable||d.mfrContactEmail)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Contact Email:</td><td>${vpoF(editable,'mfrContactEmail',d.mfrContactEmail,{placeholder:'Email'})}</td></tr>`:''}
+      <tr><td style="padding:2px 8px 2px 0;color:#1a1a1a;font-weight:700;white-space:nowrap;width:118px">Manufacturer:</td><td style="font-weight:700">${vpoF(editable,'mfrName',d.mfrName,{placeholder:'Manufacturer name'})}</td></tr>
+      ${(editable||d.mfrTel)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Manufacturer Phone:</td><td>${vpoF(editable,'mfrTel',d.mfrTel,{placeholder:'Phone'})}</td></tr>`:''}
+      ${(editable||d.mfrEmail)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Manufacturer Email:</td><td>${vpoF(editable,'mfrEmail',d.mfrEmail,{placeholder:'Email'})}</td></tr>`:''}
+      ${(editable||d.mfrWeb)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Manufacturer Website:</td><td>${vpoF(editable,'mfrWeb',d.mfrWeb,{placeholder:'Website'})}</td></tr>`:''}
     </table>
   </div>
 
@@ -11622,11 +11642,11 @@ function buildVPODoc(d, editable){
       ${(editable||shipInstr)?`<tr><td style="padding:2px 8px 2px 0;color:#777;vertical-align:top">Instructions:</td><td><strong>${shipInstr}</strong></td></tr>`:''}
     </table>
     <table style="border-collapse:collapse;width:100%">
-      ${(editable||d.srcName)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap;width:100px">Source:</td><td style="font-weight:700">${vpoF(editable,'srcName',d.srcName,{placeholder:'Source company'})}</td></tr>`:''}
-      ${(editable||d.srcContact)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Contact:</td><td style="font-weight:600">${vpoF(editable,'srcContact',d.srcContact,{placeholder:'Contact person'})}${(editable&&typeof ctPickBtn==='function')?ctPickBtn('src',d.srcName):''}</td></tr>`:''}
-      ${(editable||d.srcContactTel)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Phone:</td><td>${vpoF(editable,'srcContactTel',d.srcContactTel,{placeholder:'Phone'})}</td></tr>`:''}
-      ${(editable||d.srcContactEmail)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Email:</td><td>${vpoF(editable,'srcContactEmail',d.srcContactEmail,{placeholder:'Email'})}</td></tr>`:''}
-      ${(editable||d.srcWeb)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Website:</td><td>${vpoF(editable,'srcWeb',d.srcWeb,{placeholder:'Website'})}</td></tr>`:''}
+      ${(editable||d.srcName)?`<tr><td style="padding:2px 8px 2px 0;color:#1a1a1a;font-weight:700;white-space:nowrap;width:118px">Source Company:</td><td style="font-weight:700">${vpoF(editable,'srcName',d.srcName,{placeholder:'Source company'})}</td></tr>`:''}
+      ${(editable||_srcC)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Source Contact:</td><td style="font-weight:600">${vpoF(editable,'srcContact',_srcC,{placeholder:'Contact person'})}${(editable&&typeof ctPickBtn==='function')?ctPickBtn('src',d.srcName||d.mfrName):''}</td></tr>`:''}
+      ${(editable||_srcT)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Source Phone:</td><td>${vpoF(editable,'srcContactTel',_srcT,{placeholder:'Phone'})}</td></tr>`:''}
+      ${(editable||_srcE)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Source Email:</td><td>${vpoF(editable,'srcContactEmail',_srcE,{placeholder:'Email'})}</td></tr>`:''}
+      ${(editable||d.srcWeb)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Source Website:</td><td>${vpoF(editable,'srcWeb',d.srcWeb,{placeholder:'Website'})}</td></tr>`:''}
     </table>
   </div>
 
@@ -11853,7 +11873,7 @@ function vpoMatchVendor(){
   if(!name){ ai3Toast('Enter a Manufacturer name first, then Match Source.'); return; }
   const s = vpoFindVendorMatch(name);
   if(!s){
-    ai3Toast('No vendor in your directory matches “'+name+'”. Add it on the Sources page to auto-fill next time.', 4200);
+    ai3Toast('No vendor in your directory matches “'+name+'”. Add it on the Manufacturer page to auto-fill next time.', 4200);
     return;
   }
   // path → human label; pull each only when the PO field is currently blank
@@ -11861,9 +11881,11 @@ function vpoMatchVendor(){
     ['mfrTel',          (s.phone||'').trim(),        'phone'],
     ['mfrEmail',        (s.email||'').trim(),        'email'],
     ['mfrWeb',          (s.website||'').trim(),      'website'],
-    ['mfrContact',      (s.contact||'').trim(),      'contact'],
-    ['mfrContactEmail', (s.contactEmail||'').trim(), 'contact email'],
-    ['mfrContactTel',   (s.contactPhone||'').trim(), 'contact phone'],
+    ['srcName',         (s.srcCompany||'').trim(),   'source company'],
+    ['srcContact',      (s.contact||'').trim(),      'source contact'],
+    ['srcContactEmail', (s.contactEmail||'').trim(), 'source email'],
+    ['srcContactTel',   (s.contactPhone||'').trim(), 'source phone'],
+    ['srcWeb',          (s.srcWebsite||'').trim(),   'source website'],
     ['delivery',   s.lead ? (s.lead + (s.lead==1?' week':' weeks') + ' lead time') : '', 'lead time'],
   ];
   pushUndo('Match vendor to PO');
@@ -11874,13 +11896,13 @@ function vpoMatchVendor(){
   recalcVPO();
   const matchedDifferent = _vpoNormVendor(s.name)!==_vpoNormVendor(name);
   const who = matchedDifferent ? ' (matched “'+s.name+'”)' : '';
-  if(filled.length) ai3Toast('Filled '+filled.join(', ')+' from your Sources directory'+who+'.', 3600);
+  if(filled.length) ai3Toast('Filled '+filled.join(', ')+' from your Manufacturer directory'+who+'.', 3600);
   else ai3Toast('“'+s.name+'” is already in your directory — nothing was missing to fill'+who+'.', 3600);
 }
 
 function emailVPO(){
   const d = getVPOFormData();
-  const to = (d.mfrContactEmail || d.mfrEmail || '').trim();
+  const to = (d.srcContactEmail || d.mfrContactEmail || d.mfrEmail || '').trim();
   const poNum    = currentVPOId ? (vendorPOs.find(v=>v.id===currentVPOId)||{poNum:''}).poNum : '';
   const subject  = (poNum ? poNum + ' — ' : '') + 'Purchase Order' + (d.project ? ' | ' + d.project : '');
   const itemLine = d.itemHeadline ? '\n    • ' + d.itemNum + ' ' + d.itemHeadline + (d.qty > 1 ? ' (Qty: ' + d.qty + ')' : '') : '';
@@ -19502,7 +19524,7 @@ document.addEventListener('wheel', function(e){
 <script src="cleanup.js?v=1789494623914"></script>
 <script src="backup.js?v=1789494623914"></script>
 <script src="autofill.js?v=1789494623914"></script>
-<script src="vendor-fill.js?v=1789494623914"></script>
+<script src="vendor-fill.js?v=1796940000000"></script>
 <script src="contacts.js?v=1789494623914"></script>
 <script src="contacts-companies.js?v=1789494623914"></script>
 <script src="manufacturers.js?v=1789494623914"></script>

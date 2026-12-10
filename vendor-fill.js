@@ -14,14 +14,14 @@
   'use strict';
 
   var FIELDS = [
-    { k: 'phone', label: 'Phone' },
-    { k: 'email', label: 'Email' },
-    { k: 'website', label: 'Website' },
-    { k: 'contact', label: 'Contact' },
-    { k: 'contactEmail', label: 'Contact email' },
-    { k: 'contactPhone', label: 'Contact phone' }
+    { k: 'phone', label: 'Manufacturer phone' },
+    { k: 'email', label: 'Manufacturer email' },
+    { k: 'website', label: 'Manufacturer website' },
+    { k: 'contact', label: 'Source contact' },
+    { k: 'contactEmail', label: 'Source email' },
+    { k: 'contactPhone', label: 'Source phone' }
   ];
-  var PO_MAP = { mfrTel: 'phone', mfrEmail: 'email', mfrWeb: 'website', mfrContact: 'contact', mfrContactEmail: 'contactEmail', mfrContactTel: 'contactPhone' };
+  var PO_MAP = { mfrTel: 'phone', mfrEmail: 'email', mfrWeb: 'website', mfrContact: 'contact', mfrContactEmail: 'contactEmail', mfrContactTel: 'contactPhone', srcContact: 'contact', srcContactEmail: 'contactEmail', srcContactTel: 'contactPhone' };
 
   function norm(s) { return String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
   function blank(v) { return !String(v == null ? '' : v).trim(); }
@@ -88,7 +88,7 @@
     pending = proposals();
     var body = document.getElementById('vf-backfill-body');
     if (!pending.length) {
-      body.innerHTML = '<p style="font-size:13px;color:var(--text2);margin:0">Nothing left to recover — every blank field on your sources is genuinely missing from your POs and notes too. Use <strong>Fill missing details</strong> or <strong>Paste signature</strong> to add them.</p>';
+      body.innerHTML = '<p style="font-size:13px;color:var(--text2);margin:0">Nothing left to recover — every blank field on your manufacturers is genuinely missing from your POs and notes too. Use <strong>Fill missing details</strong> or <strong>Paste signature</strong> to add them.</p>';
     } else {
       body.innerHTML =
         '<p style="font-size:13px;color:var(--text2);margin:0 0 10px">Found ' + pending.length + ' detail' + (pending.length === 1 ? '' : 's') + ' already recorded elsewhere. Uncheck anything you don\u2019t want.</p>' +
@@ -132,7 +132,7 @@
       .sort(function (a, b) { return (u[norm(b.name)] || 0) - (u[norm(a.name)] || 0) || String(a.name).localeCompare(String(b.name)); });
     var body = document.getElementById('vf-complete-body');
     if (!list.length) {
-      body.innerHTML = '<p style="font-size:13px;color:var(--text2);margin:0">Every source record is complete.</p>';
+      body.innerHTML = '<p style="font-size:13px;color:var(--text2);margin:0">Every manufacturer record is complete.</p>';
     } else {
       var inp = 'width:100%;padding:3px 5px;border:1px solid var(--border2);border-radius:3px;font-size:11.5px;font-family:inherit;box-sizing:border-box';
       body.innerHTML =
@@ -244,7 +244,7 @@
   // After a PO is saved, its manufacturer block is the freshest contact info in
   // the system. Blank source fields fill silently; genuine disagreements are
   // shown for review; an unknown manufacturer offers to become a source record.
-  var VF_MAP = { phone: 'mfrTel', email: 'mfrEmail', website: 'mfrWeb', contact: 'mfrContact', contactEmail: 'mfrContactEmail', contactPhone: 'mfrContactTel' };
+  var VF_MAP = { phone: 'mfrTel', email: 'mfrEmail', website: 'mfrWeb', contact: 'srcContact', contactEmail: 'srcContactEmail', contactPhone: 'srcContactTel', srcCompany: 'srcName', srcWebsite: 'srcWeb' };
   var sync = { diffs: [], vendorId: null, newRec: null };
 
   function syncFromPO() {
@@ -361,10 +361,10 @@
     var st = stats();
     card.querySelector('#vf-summary').innerHTML = st.total
       ? (st.incomplete
-        ? st.incomplete + ' of ' + st.total + ' sources are missing details (' + st.gaps + ' blank field' + (st.gaps === 1 ? '' : 's') + ')' +
+        ? st.incomplete + ' of ' + st.total + ' manufacturers are missing details (' + st.gaps + ' blank field' + (st.gaps === 1 ? '' : 's') + ')' +
           (st.recoverable ? ' \u00b7 <span style="color:var(--green)">' + st.recoverable + ' recoverable from your own records</span>' : '')
-        : 'All ' + st.total + ' source records are complete.')
-      : 'No sources in the directory yet.';
+        : 'All ' + st.total + ' manufacturer records are complete.')
+      : 'No manufacturers in the directory yet.';
     card.querySelector('#vf-backfill-btn').disabled = !st.recoverable;
   }
 
@@ -377,7 +377,7 @@
     card.style.cssText = 'margin-bottom:14px';
     card.innerHTML =
       '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
-        '<div><div style="font-weight:600;font-size:14px">Complete your source records</div>' +
+        '<div><div style="font-weight:600;font-size:14px">Complete your manufacturer records</div>' +
         '<div id="vf-summary" style="font-size:12px;color:var(--text2);margin-top:2px"></div></div>' +
         '<div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">' +
           '<button class="btn btn-sm btn-primary" id="vf-backfill-btn" onclick="vfOpenBackfill()">Recover from POs &amp; notes</button>' +
