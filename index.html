@@ -272,9 +272,9 @@
     <a data-page="status" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><path d="M9 15l2 2 4-4"/></svg></span> Weekly Status</a>
     <a class="active" data-page="projects" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span> Projects</a>
     <a data-page="templates" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="12" height="16" rx="1.5"/><path d="M8 7h4M8 11h4M8 15h2"/><path d="M8 3V1.8M20 6v13a2 2 0 0 1-2 2H9"/></svg></span> Templates</a>
-    <a data-page="suppliers" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16l1 5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0z"/><path d="M5 11v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M9.5 20v-4.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V20"/></svg></span> Sources</a>
-    <a data-page="manufacturers" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 20V10l5 3V10l5 3V9l5 3v8z"/><line x1="3" y1="20" x2="21" y2="20"/><path d="M18 12V5l2-2"/></svg></span> Manufacturers</a>
-    <a data-page="contacts" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><circle cx="10" cy="10" r="2.4"/><path d="M6.2 16.4a4.2 4.2 0 0 1 7.6 0"/><line x1="16" y1="9" x2="18" y2="9"/><line x1="16" y1="12" x2="18" y2="12"/></svg></span> Contacts</a>
+    <a data-page="suppliers" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16l1 5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0z"/><path d="M5 11v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M9.5 20v-4.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V20"/></svg></span> Manufacturer</a>
+    <a data-page="manufacturers" onclick="nav(this)" style="display:none"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 20V10l5 3V10l5 3V9l5 3v8z"/><line x1="3" y1="20" x2="21" y2="20"/><path d="M18 12V5l2-2"/></svg></span> Manufacturers</a>
+    <a data-page="contacts" onclick="nav(this)" style="display:none"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><circle cx="10" cy="10" r="2.4"/><path d="M6.2 16.4a4.2 4.2 0 0 1 7.6 0"/><line x1="16" y1="9" x2="18" y2="9"/><line x1="16" y1="12" x2="18" y2="12"/></svg></span> Contacts</a>
     <a data-page="library" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 5h6v14H4zM10 5h6v14h-6zM15.5 6.2l3.3.6-2.2 12.6-3.3-.6"/></svg></span> Library</a>
     <a data-page="import" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="8 4 8 20"/><polyline points="5 7 8 4 11 7"/><polyline points="16 20 16 4"/><polyline points="13 17 16 20 19 17"/></svg></span> Import / Export</a>
     </div>
@@ -317,6 +317,7 @@
         </div>
         <div class="nav-grp-items">
           <a data-page="purchase-auth" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3.2A1.2 1.2 0 0 1 10.2 2h3.6A1.2 1.2 0 0 1 15 3.2V4"/><polyline points="9.2 13 11 14.8 15 10.4"/></svg></span> Purchase Authorizations</a>
+          <a data-page="item-schedule" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="6" y="8" width="4" height="4"/><line x1="12" y1="9" x2="18" y2="9"/><line x1="12" y1="12" x2="16" y2="12"/><line x1="6" y1="16" x2="18" y2="16"/></svg></span> Item Schedule</a>
           <a data-page="approvals" onclick="nav(this)"><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.3 1.7 2.9-.2 1 2.7 2.3 1.8-1 2.7 1 2.7-2.3 1.8-1 2.7-2.9-.2L12 22l-2.3-1.7-2.9.2-1-2.7L3.5 16l1-2.7-1-2.7 2.3-1.8 1-2.7 2.9.2z"/><polyline points="9 12 11 14 15 9.5"/></svg></span> Client Approvals</a>
         </div>
       </div>
@@ -588,6 +589,8 @@
 
     <!-- SUBMITTAL LOG PAGE (rendered by submittal-log.js) -->
     <div class="page" id="page-submittal-log" data-screen-label="Submittal Log"></div>
+    <!-- ITEM SCHEDULE PAGE (all items on the project, with images and notes; no pricing) -->
+    <div class="page" id="page-item-schedule" data-screen-label="Item Schedule"></div>
 
     <!-- CLOSE-OUT BINDER PAGE (rendered by closeout-binder.js) -->
     <div class="page" id="page-closeout-binder" data-screen-label="Close-Out Binder"></div>
@@ -1911,8 +1914,8 @@
     <!-- SUPPLIERS PAGE -->
     <div class="page" id="page-suppliers">
       <div class="search-row">
-        <input class="search-input" placeholder="Search vendors..." id="supplier-search" oninput="renderSuppliers()" />
-        <select class="select-styled" id="supplier-filter" onchange="renderSuppliers()">
+        <input class="search-input" placeholder="Search manufacturer, source company, contact, email, phone…" id="supplier-search" oninput="renderSuppliers()" />
+        <select class="select-styled" id="supplier-filter" onchange="renderSuppliers()" style="display:none">
           <option value="">All Status</option>
           <option>Active</option><option>Inactive</option><option>Pending</option>
         </select>
@@ -1921,13 +1924,12 @@
         <div class="table-wrap">
           <table>
             <thead><tr>
-              <th onclick="sortSuppliers('name')" style="cursor:pointer;user-select:none;white-space:nowrap">Source <span class="sort-ind" data-k="name" style="font-size:10px;color:var(--accent)"></span></th>
+              <th onclick="sortSuppliers('name')" style="cursor:pointer;user-select:none;white-space:nowrap">Manufacturer <span class="sort-ind" data-k="name" style="font-size:10px;color:var(--accent)"></span></th>
+              <th onclick="sortSuppliers('contact')" style="cursor:pointer;user-select:none;white-space:nowrap">Source Contact <span class="sort-ind" data-k="contact" style="font-size:10px;color:var(--accent)"></span></th>
               <th onclick="sortSuppliers('category')" style="cursor:pointer;user-select:none;white-space:nowrap">Category <span class="sort-ind" data-k="category" style="font-size:10px;color:var(--accent)"></span></th>
               <th onclick="sortSuppliers('country')" style="cursor:pointer;user-select:none;white-space:nowrap">Country <span class="sort-ind" data-k="country" style="font-size:10px;color:var(--accent)"></span></th>
-              <th onclick="sortSuppliers('lead')" style="cursor:pointer;user-select:none;white-space:nowrap">Lead Time <span class="sort-ind" data-k="lead" style="font-size:10px;color:var(--accent)"></span></th>
               <th onclick="sortSuppliers('rating')" style="cursor:pointer;user-select:none;white-space:nowrap">Rating <span class="sort-ind" data-k="rating" style="font-size:10px;color:var(--accent)"></span></th>
               <th onclick="sortSuppliers('discount')" style="cursor:pointer;user-select:none;white-space:nowrap">Discount <span class="sort-ind" data-k="discount" style="font-size:10px;color:var(--accent)"></span></th>
-              <th onclick="sortSuppliers('status')" style="cursor:pointer;user-select:none;white-space:nowrap">Status <span class="sort-ind" data-k="status" style="font-size:10px;color:var(--accent)"></span></th>
               <th></th>
             </tr></thead>
             <tbody id="suppliers-tbody"></tbody>
@@ -2026,6 +2028,9 @@
         <select class="select-styled" id="bt-category-filter" onchange="renderBTTable()" style="width:160px">
           <option value="">All Categories</option>
         </select>
+        <select class="select-styled" id="bt-area-filter" onchange="renderBTTable()" style="width:150px" title="Show one area / room">
+          <option value="">All Areas</option>
+        </select>
         <select class="select-styled" id="bt-status-filter" onchange="renderBTTable()" style="width:140px">
           <option value="">All Statuses</option>
         </select>
@@ -2036,7 +2041,7 @@
         <button class="btn btn-sm" onclick="exportBTcsv()">↓ CSV</button>
         <button class="btn btn-sm btn-danger" onclick="btResetTracker()" title="Clear and reseed this tracker">↺ Reset</button>
         <select class="select-styled" id="bt-pa-filter" onchange="btSetPAView(this.value)" style="width:170px;display:none" title="Each Purchase Authorization has its own tracker"><option value="">All PAs</option></select>
-        <button class="btn btn-sm" id="bt-lock-btn" onclick="btToggleLock()" title="Freeze procurement fee, contingency, freight, tariff and tax at the Purchase Authorization's amounts">🔓 Lock to PA</button>
+        <button class="btn btn-sm" id="bt-lock-btn" onclick="btToggleLock()" title="Freeze procurement fee, contingency, freight, tariff and tax at each Purchase Authorization's amounts">🔓 Lock to PAs</button>
         <button class="btn btn-sm" onclick="btSaveNow()" title="Changes save automatically — this forces a save and cloud sync now">Save</button>
         <span id="bt-save-state" style="font-size:11px;color:var(--text3);white-space:nowrap">Autosaves as you work</span>
         <label style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text2);cursor:pointer;user-select:none" title="Adds List Price and Discount % columns — the trade discount ai3 gets vs. list">
@@ -2526,6 +2531,9 @@
                 <button id="pb-view-byarea" onclick="pbSetView('byarea')" title="Edit the budget grouped by project area, like an area-by-area budget sheet"
                   style="padding:5px 12px;font-size:11.5px;font-family:inherit;border:none;border-left:1px solid var(--border2);background:var(--surface);color:var(--text2);cursor:pointer">By Area</button>
               </div>
+              <label id="pb-client-pages-wrap" style="display:none;align-items:center;gap:5px;font-size:11.5px;color:var(--text2);cursor:pointer;user-select:none;margin-left:10px" title="Client View printout: the summary page, followed by one page per category">
+                <input type="checkbox" id="pb-client-pages" onchange="localStorage.setItem('steve_pb_client_pages',this.checked?'1':'0')" style="cursor:pointer" /> Print category pages
+              </label>
             </div>
             <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:auto;max-height:calc(100vh - 140px)">
               <div id="pb-preview"></div>
@@ -2550,6 +2558,7 @@
             <option>Lighting</option><option>Drapery</option><option>Carpet</option>
             <option>Art</option><option>Accessories</option><option>Installation</option>
           </select>
+          <select class="select-styled" id="vpo-area-filter" onchange="renderVPOList()" title="Show POs for one area / room"><option value="">All Areas</option></select>
           <select class="select-styled" id="vpo-pa-filter" onchange="renderVPOList()" style="display:none" title="Show POs for one Purchase Authorization"><option value="">All PAs</option></select>
           <span id="vpo-scope-label" style="font-size:11.5px;color:var(--accent-ink);font-style:italic;padding:0 4px;align-self:center"></span>
           <button class="btn btn-sm" onclick="vpoBulkRenumberOpen()" title="Reset every PO for the selected project to the standard {project number}-{item number} format" style="margin-left:auto">↻ Renumber POs</button>
@@ -2594,6 +2603,9 @@
               <option>Drapery Fabric</option><option>Installation</option>
               <option>Furniture</option><option>Fabric / COM</option><option>Carpet</option>
             </select>
+          </div>
+          <div style="font-size:12px;color:var(--text2)"><label for="vpo-area">Area</label>
+            <input id="vpo-area" list="vpo-area-list" placeholder="Room / area" oninput="vpoAreaInput(this.value)" style="margin-left:6px;width:150px;padding:3px 6px;font-size:12px;font-family:inherit;border:1px solid var(--border2);border-radius:3px" />
           </div>
           <div style="font-size:12px;color:var(--text2)">Status
             <select id="vpo-status-field" onchange="recalcVPO()" style="margin-left:6px">
@@ -2943,39 +2955,43 @@
 <div class="modal-overlay" id="supplier-modal">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title" id="supplier-modal-title">Add Source</div>
+      <div class="modal-title" id="supplier-modal-title">Add Manufacturer</div>
       <button class="modal-close" onclick="closeModal('supplier-modal')">✕</button>
     </div>
     <div class="modal-body">
       <div class="form-grid2">
-        <div class="form-row"><label>Company Name *</label><input id="s-name" placeholder="e.g. Nordic Interiors AB" /></div>
+        <div class="form-row"><label>Manufacturer Name *</label><input id="s-name" placeholder="e.g. Brown Jordan" /></div>
         <div class="form-row"><label>Category *</label>
           <select id="s-cat"><option>Seating</option><option>Tables</option><option>Storage</option><option>Bedroom</option><option>Outdoor</option><option>Lighting</option><option>Mixed</option></select>
         </div>
       </div>
       <div class="form-grid2">
         <div class="form-row"><label>Country</label><input id="s-country" placeholder="e.g. Sweden" /></div>
-        <div class="form-row"><label>Lead Time (days)</label><input type="number" id="s-lead" placeholder="30" /></div>
+        <div class="form-row"><label>Manufacturer Rating</label><div id="s-rating-stars" style="margin-top:5px"></div><input type="hidden" id="s-rating" />
+          <input type="hidden" id="s-lead" /><select id="s-status" style="display:none"><option>Active</option><option>Inactive</option><option>Pending</option></select></div>
       </div>
       <div class="form-grid2">
-        <div class="form-row"><label>Contact Email</label><input type="email" id="s-email" placeholder="buyer@vendor.com" /></div>
-        <div class="form-row"><label>Phone</label><input id="s-phone" placeholder="+1 555 0100" /></div>
+        <div class="form-row"><label>Manufacturer Email</label><input type="email" id="s-email" placeholder="orders@manufacturer.com" /></div>
+        <div class="form-row"><label>Manufacturer Phone</label><input id="s-phone" placeholder="+1 555 0100" /></div>
       </div>
       <div class="form-grid2">
-        <div class="form-row"><label>Website</label><input id="s-web" placeholder="vendor.com" /></div>
-        <div class="form-row"><label>Contact Person</label><input id="s-contact" placeholder="e.g. Dana Reyes" /></div>
+        <div class="form-row"><label>Manufacturer Website</label><input id="s-web" placeholder="manufacturer.com" /></div>
+        <div class="form-row"></div>
+      </div>
+      <div style="margin:6px 0 8px;padding-top:10px;border-top:1px solid var(--border);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3)">Source (rep / dealer you buy through)</div>
+      <div class="form-grid2">
+        <div class="form-row"><label>Source Company</label><input id="s-src-company" placeholder="e.g. Klem Group" /></div>
+        <div class="form-row"><label>Source Contact</label><input id="s-contact" placeholder="e.g. Jill Hafeli" /></div>
       </div>
       <div class="form-grid2">
-        <div class="form-row"><label>Contact Email</label><input type="email" id="s-contact-email" placeholder="dana@vendor.com" /></div>
-        <div class="form-row"><label>Contact Phone</label><input id="s-contact-phone" placeholder="+1 555 0101" /></div>
+        <div class="form-row"><label>Source Email</label><input type="email" id="s-contact-email" placeholder="jill@klemgroup.com" /></div>
+        <div class="form-row"><label>Source Phone</label><input id="s-contact-phone" placeholder="+1 555 0101" /></div>
       </div>
       <div class="form-grid2">
-        <div class="form-row"><label>Rating</label><div id="s-rating-stars" style="margin-top:5px"></div><input type="hidden" id="s-rating" /></div>
-        <div class="form-row"><label>Status</label>
-          <select id="s-status"><option>Active</option><option>Inactive</option><option>Pending</option></select>
-        </div>
+        <div class="form-row"><label>Source Website</label><input id="s-src-web" placeholder="klemgroup.com" /></div>
+        <div class="form-row"><label>Source Rating</label><div id="s-src-rating-stars" style="margin-top:5px"></div><input type="hidden" id="s-src-rating" /></div>
       </div>
-      <div class="form-grid2">
+      <div class="form-grid2" style="border-top:1px solid var(--border);padding-top:10px;margin-top:4px">
         <div class="form-row"><label>Default Discount % <span style="font-weight:400;color:var(--text3)">(off list price)</span></label><input type="number" id="s-discount" min="0" max="100" step="0.1" placeholder="e.g. 50" /></div>
         <div class="form-row"></div>
       </div>
@@ -2983,7 +2999,7 @@
     </div>
     <div class="modal-footer">
       <button class="btn" onclick="closeModal('supplier-modal')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveSupplier()">Save Source</button>
+      <button class="btn btn-primary" onclick="saveSupplier()">Save Manufacturer</button>
     </div>
   </div>
 </div>
@@ -3872,6 +3888,7 @@ let budgetTrackers = DB.load('fp11_bt',{});  // keyed by projectName
 let libMeta    = DB.load('fp11_libmeta',{});   // keyed by product fingerprint: {fav, tags:[], image}
 let librarySaved = DB.load('fp11_libsaved',{}); // keyed by projectName: [ shortlisted products ]
 let libraryOwn = DB.load('fp11_libown',[]);  // standalone master-catalog products, not tied to any project
+var itemSchedules = DB.load('fp11_itemsched',{}); // keyed by projectName; { notes:{itemKey:text}, photos:{itemKey:dataUrl} }
 let specBooks     = DB.load('fp11_specs',{}); // keyed by projectName; { areas:[], items:[], cover:{...}, issueDate:'' }
 let invoiceLedger = DB.load('fp11_invledger',[]); // flat array of invoice records, linked to tracker items
 let submittalLog  = DB.load('fp11_submittals',[]); // flat array of submittal records
@@ -4259,7 +4276,9 @@ let _ffeParsed = null;
       const isSub=/[.]/.test(norm(name)) || /glass|fabric|com$/i.test(name);
       const slot=bySheet[code]||(bySheet[code]={swatch:'',products:[]});
       if(isSub){ if(!slot.swatch){ const sw=dataUrl(imgs[0].mp); if(sw){ slot.swatch=sw; count++; } } }
-      else { imgs.forEach(i=>{ const u=dataUrl(i.mp); if(u){ slot.products.push(u); count++; } }); }
+      // ai3 item tabs put the product photo in the right-hand image column (F) and finish /
+      // hardware swatches to its left, so list the right-most image first: it becomes the item's picture.
+      else { imgs.slice().sort((a,b)=>b.col-a.col||a.row-b.row).forEach(i=>{ const u=dataUrl(i.mp); if(u){ slot.products.push(u); count++; } }); }
     }
     return { bySheet, count, logoFile };
   }
@@ -4530,6 +4549,15 @@ let _ffeParsed = null;
         if(im.products.length){ rec.imgProducts=im.products.slice(); rec.imgProduct=im.products[0]; }
         if(im.swatch) rec.imgSwatch=im.swatch;
       });
+      // Also give each Procurement Tracker line its picture (C1 → product image,
+      // C1.F1 fabric line → the swatch from its tab), so the Tracker and Item Schedule show it.
+      const _bt=budgetTrackers[name];
+      if(_bt&&_bt.items) _bt.items.forEach(it=>{ if(it.isCategory||it.photo||!it.itemNum) return;
+        const code=String(it.itemNum).trim(), base=code.split(/[.\s]/)[0];
+        const own=imgByItem[code], par=imgByItem[base];
+        const isSub=code!==base;
+        const pic = isSub ? ((own&&(own.swatch||own.products[0]))||(par&&par.swatch)||'') : ((own&&(own.products[0]||own.swatch))||'');
+        if(pic) it.photo=pic; });
     }
     console.log('[ffe] images attached:',attached,'(cloud:'+cloud+', inline:'+inline+', failed:'+failed+')');
 
@@ -5157,13 +5185,14 @@ const pageConfig={
   'status':{title:'Weekly Status',actions:'<span style="display:inline-flex;gap:4px;align-items:center;border-right:1px solid var(--border);padding-right:9px;margin-right:3px"><span style="font-size:11px;color:var(--text3)">Flag text:</span><button class="btn btn-sm" onmousedown="return false" onclick="statusColor(\'#1A1A1A\')">Normal</button><button class="btn btn-sm" onmousedown="return false" onclick="statusColor(\'#AE1A1D\')" style="color:#AE1A1D;font-weight:700">Red</button><button class="btn btn-sm" onmousedown="return false" onclick="statusColor(\'#2563A8\')" style="color:#2563A8;font-weight:700">Blue</button></span><button class="btn btn-sm" onclick="statusSyncProjects()" title="Add any STEVE projects not yet on the report">↻ Sync projects</button> <button class="btn btn-sm" onclick="statusAddRow()">+ Add project</button> <button class="btn btn-primary" onclick="statusPrint()">⎙ Print / PDF</button>'},
   'reports':{title:'Reports & Analytics',actions:''},
   'home':{title:'Home',actions:''},
-  'suppliers':{title:'Sources',actions:'<button class="btn" onclick="openImportSuppliers()" title="Import vendors from an Excel or CSV file">Import</button><button class="btn" onclick="clearAllSuppliers()" title="Remove every vendor from the directory">Clear All</button><button class="btn btn-primary" onclick="openAddSupplier()">+ Add Source</button>'},
+  'suppliers':{title:'Manufacturer',actions:'<button class="btn" onclick="openImportSuppliers()" title="Import manufacturers from an Excel or CSV file">Import</button><button class="btn" onclick="clearAllSuppliers()" title="Remove every manufacturer from the directory">Clear All</button><button class="btn btn-primary" onclick="openAddSupplier()">+ Add Manufacturer</button>'},
   'budget-tracker':{title:'Procurement Tracker',actions:'<button class="btn btn-sm" onclick="editCurrentProject()">✎ Edit Project</button>'},
   'invoice-register':{title:'Invoice Register',actions:'<button class="btn btn-primary" onclick="irOpenLog()">+ Log invoice</button>'},
   'owner-statement':{title:'Owner Statement',actions:''},
   'cash-flow':{title:'Cash-Flow Projection',actions:''},
   'sourcing':{title:'Sourcing',actions:''},
   'bid-analysis':{title:'Bid Analysis',actions:'<button class="btn btn-primary" onclick="baOpenPkg()">+ Put a line out to bid</button>'},
+  'item-schedule':{title:'Item Schedule',actions:'<button class="btn btn-primary" onclick="printItemSchedule()">⎙ Print / PDF</button>'},
   'submittal-log':{title:'Submittal Log',actions:'<button class="btn btn-primary" onclick="slOpen()">+ Log submittal</button>'},
   'closeout-binder':{title:'Owner Close-Out Binder',actions:'<button class="btn btn-primary" onclick="cbCompile()">⤓ Compile binder</button>'},
   'doc-budget':{title:'AI Budget Generator',actions:'<button class="btn btn-sm" onclick="editCurrentProject()">✎ Edit Project</button>'},
@@ -5343,6 +5372,7 @@ function nav(el){
   if(page==='sourcing'){ if(typeof renderSourcing==='function') renderSourcing(); }
   if(page==='bid-analysis'){ if(typeof renderBidAnalysis==='function') renderBidAnalysis(); }
   if(page==='submittal-log'){ if(typeof renderSubmittalLog==='function') renderSubmittalLog(); }
+  if(page==='item-schedule'){ if(typeof renderItemSchedule==='function') renderItemSchedule(); }
   if(page==='closeout-binder'){ if(typeof renderCloseoutBinder==='function') renderCloseoutBinder(); }
   if(page==='files'){ if(typeof renderFiles==='function') renderFiles(); }
   if(page==='purchase-auth'){
@@ -6519,29 +6549,46 @@ function sortSuppliers(key){
   else supplierSort = { key, dir:(key==='rating'?-1:1) };   // rating defaults high→low
   renderSuppliers();
 }
+// Every word typed must appear somewhere on the record: manufacturer, source company,
+// contacts, emails, phones (digits only), websites, category, country, notes.
+function _supHaystack(s){
+  const parts=[s.name,s.category,s.country,s.email,s.phone,s.website,s.contact,s.contactEmail,s.contactPhone,s.srcCompany,s.srcWebsite,s.notes,s.kind];
+  (Array.isArray(s.contacts)?s.contacts:[]).forEach(c=>{ if(c) parts.push(c.name,c.title,c.email,c.phone,c.role); });
+  const txt=parts.filter(Boolean).join(' ').toLowerCase();
+  return { txt, flat:txt.replace(/[^a-z0-9@.]/g,''), digits:txt.replace(/\D/g,'') };
+}
+function _supMatches(s,q){
+  if(!q) return true;
+  const h=_supHaystack(s);
+  return q.split(/\s+/).filter(Boolean).every(w=>{
+    if(h.txt.includes(w)) return true;
+    const d=w.replace(/\D/g,''); if(d.length>=3 && d.length===w.replace(/[\s().+\-]/g,'').length && h.digits.includes(d)) return true;
+    return false;
+  }) || h.flat.includes(q.replace(/[^a-z0-9@.]/g,''));   // "Klem Group" also finds klemgroup.com
+}
 function renderSuppliers(){
-  const q=(document.getElementById('supplier-search').value||'').toLowerCase();
-  const filt=document.getElementById('supplier-filter').value;
-  const list=suppliers.filter(s=>(!q||s.name.toLowerCase().includes(q)||s.category.toLowerCase().includes(q)||s.country.toLowerCase().includes(q))&&(!filt||s.status===filt));
+  const q=(document.getElementById('supplier-search').value||'').toLowerCase().trim();
+  const list=suppliers.filter(s=>_supMatches(s,q));
   const sk=supplierSort.key, sd=supplierSort.dir;
   list.sort((a,b)=>{
     if(sk==='lead'||sk==='rating'||sk==='discount'){ return ((+a[sk]||0)-(+b[sk]||0))*sd; }
     const x=(a[sk]||'').toString().toLowerCase(), y=(b[sk]||'').toString().toLowerCase();
     return (x<y?-1:x>y?1:0)*sd;
   });
+  const E=v=>escHtml(v==null?'':String(v));
   document.getElementById('suppliers-tbody').innerHTML=list.length
     ?list.map(s=>`<tr>
-        <td><span style="font-weight:500">${s.name}</span>${s.email?`<br><span style="font-size:12px;color:var(--text3)">${s.email}</span>`:''}</td>
-        <td>${s.category}</td><td>${s.country}</td><td>${s.lead||'—'} days</td>
+        <td><span style="font-weight:500">${E(s.name)}</span>${s.email?`<br><span style="font-size:12px;color:var(--text3)">${E(s.email)}</span>`:''}${s.phone?`<br><span style="font-size:12px;color:var(--text3)">${E(s.phone)}</span>`:''}</td>
+        <td>${s.contact?`<span style="font-weight:500">${E(s.contact)}</span>`:'<span style="color:var(--text3)">—</span>'}${s.srcCompany?`<br><span style="font-size:12px;color:var(--text2)">${E(s.srcCompany)}</span>`:''}${s.contactEmail?`<br><span style="font-size:12px;color:var(--text3)">${E(s.contactEmail)}</span>`:''}${s.contactPhone?`<br><span style="font-size:12px;color:var(--text3)">${E(s.contactPhone)}</span>`:''}</td>
+        <td>${E(s.category)}</td><td>${E(s.country)}</td>
         <td style="color:var(--accent2)">${starWidgetHTML(s.rating,'vendor',s.id)}</td>
         <td>${s.discount?s.discount+'%':'—'}</td>
-        <td>${statusBadge(s.status)}</td>
         <td><button class="btn btn-sm" onclick="viewSupplier(${s.id})">Edit</button></td>
       </tr>`).join('')
-    :`<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--text3)">No sources found.</td></tr>`;
+    :`<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text3)">No manufacturers found${q?' for “'+E(q)+'”':''}.</td></tr>`;
 }
 
-function openAddSupplier(){editingSupplier=null;document.getElementById('supplier-modal-title').textContent='Add Source';['s-name','s-country','s-lead','s-email','s-phone','s-rating','s-discount','s-notes','s-web','s-contact','s-contact-email','s-contact-phone'].forEach(id=>document.getElementById(id).value='');document.getElementById('s-status').value='Active';buildRatingStars();openModal('supplier-modal');}
+function openAddSupplier(){editingSupplier=null;document.getElementById('supplier-modal-title').textContent='Add Manufacturer';['s-name','s-country','s-lead','s-email','s-phone','s-rating','s-discount','s-notes','s-web','s-contact','s-contact-email','s-contact-phone','s-src-company','s-src-web','s-src-rating'].forEach(id=>document.getElementById(id).value='');document.getElementById('s-status').value='Active';buildRatingStars();openModal('supplier-modal');}
 
 // Remove every vendor from the directory — memory, localStorage, and the cloud.
 function clearAllSuppliers(){
@@ -6769,9 +6816,9 @@ async function runSupplierImport(){
 
 function saveSupplier(){
   const name=document.getElementById('s-name').value.trim();
-  if(!name){alert('Company name is required.');return;}
+  if(!name){alert('Manufacturer name is required.');return;}
   pushUndoSnapshot(editingSupplier?'Edit vendor':'Add vendor', ['suppliers']);
-  const data={name,category:document.getElementById('s-cat').value,country:document.getElementById('s-country').value.trim(),lead:parseInt(document.getElementById('s-lead').value)||0,email:document.getElementById('s-email').value.trim(),phone:document.getElementById('s-phone').value.trim(),rating:parseFloat(document.getElementById('s-rating').value)||0,discount:parseFloat(document.getElementById('s-discount').value)||0,status:document.getElementById('s-status').value,notes:document.getElementById('s-notes').value.trim(),website:document.getElementById('s-web').value.trim(),contact:document.getElementById('s-contact').value.trim(),contactEmail:document.getElementById('s-contact-email').value.trim(),contactPhone:document.getElementById('s-contact-phone').value.trim()};
+  const data={name,category:document.getElementById('s-cat').value,country:document.getElementById('s-country').value.trim(),lead:parseInt(document.getElementById('s-lead').value)||0,email:document.getElementById('s-email').value.trim(),phone:document.getElementById('s-phone').value.trim(),rating:parseFloat(document.getElementById('s-rating').value)||0,discount:parseFloat(document.getElementById('s-discount').value)||0,status:document.getElementById('s-status').value,notes:document.getElementById('s-notes').value.trim(),website:document.getElementById('s-web').value.trim(),contact:document.getElementById('s-contact').value.trim(),contactEmail:document.getElementById('s-contact-email').value.trim(),contactPhone:document.getElementById('s-contact-phone').value.trim(),srcCompany:document.getElementById('s-src-company').value.trim(),srcWebsite:document.getElementById('s-src-web').value.trim(),srcRating:parseFloat(document.getElementById('s-src-rating').value)||0};
   let _rec;
   if(editingSupplier){const idx=suppliers.findIndex(s=>s.id===editingSupplier);if(idx>=0){suppliers[idx]={...suppliers[idx],...data};_rec=suppliers[idx];}}
   else {_rec={id:genId(),...data};suppliers.push(_rec);}
@@ -6780,7 +6827,7 @@ function saveSupplier(){
 }
 function viewSupplier(id){
   const s=suppliers.find(x=>x.id===id);if(!s)return;
-  editingSupplier=id;document.getElementById('supplier-modal-title').textContent='Edit Source';
+  editingSupplier=id;document.getElementById('supplier-modal-title').textContent='Edit Manufacturer';document.getElementById('s-src-company').value=s.srcCompany||'';document.getElementById('s-src-web').value=s.srcWebsite||'';document.getElementById('s-src-rating').value=s.srcRating||'';
   document.getElementById('s-name').value=s.name;document.getElementById('s-cat').value=s.category;document.getElementById('s-country').value=s.country;document.getElementById('s-lead').value=s.lead;document.getElementById('s-email').value=s.email;document.getElementById('s-phone').value=s.phone;document.getElementById('s-rating').value=s.rating;document.getElementById('s-discount').value=s.discount||'';document.getElementById('s-status').value=s.status;document.getElementById('s-notes').value=s.notes;document.getElementById('s-web').value=s.website||'';document.getElementById('s-contact').value=s.contact||'';document.getElementById('s-contact-email').value=s.contactEmail||'';document.getElementById('s-contact-phone').value=s.contactPhone||'';
   buildRatingStars();
   openModal('supplier-modal');
@@ -6825,6 +6872,7 @@ function srSet(el, v){
 function buildRatingStars(){
   const c=document.getElementById('s-rating-stars'); if(!c) return;
   c.innerHTML = starWidgetHTML(document.getElementById('s-rating').value, 'input', 's-rating');
+  const c2=document.getElementById('s-src-rating-stars'); if(c2) c2.innerHTML = starWidgetHTML(document.getElementById('s-src-rating').value, 'input', 's-src-rating');
 }
 function setVendorRating(id, v){
   const s=suppliers.find(x=>String(x.id)===String(id)); if(!s) return;
@@ -7447,7 +7495,7 @@ function savePA(){
     currentPAId=pas[pas.length-1].id;
     document.getElementById('pa-editor-breadcrumb').textContent=paNum;
   }
-  if(typeof btSyncRatesFromPA==='function' && budgetTrackers[projName]){ const _r=btSyncRatesFromPA(projName), _i=btSyncItemsFromPA(projName); if(_r||_i.changed) DB.save('fp11_bt', budgetTrackers); }
+  if(budgetTrackers[projName]){ const _r=btSyncRatesFromPA(projName), _i=btSyncItemsFromPA(projName); if(_r||_i.changed) DB.save('fp11_bt', budgetTrackers); }
   saveAll();
   recalcPA();
 }
@@ -7456,6 +7504,12 @@ function savePA(){
 // without alerts. Used by the top toolbar fields, inline item/note edits, and
 // the Back button so changes persist without requiring a manual Save click.
 function paPersist(){
+  // Only persist while the PA editor is actually open. nav() calls closePAEditor(), which
+  // calls this; with the editor already closed the form still holds the last PA's project
+  // and items and currentPAId is null, so it used to create a brand-new duplicate PA
+  // every time you left a project and came back.
+  const _ed=document.getElementById('pa-editor');
+  if(!_ed || _ed.style.display==='none') return;
   const projName=document.getElementById('pa-project').value;
   if(!projName) return; // no project chosen yet — nothing to persist
   const proj=projects.find(p=>p.name===projName);
@@ -7484,7 +7538,7 @@ function paPersist(){
     currentPAId=pas[pas.length-1].id;
     const bc=document.getElementById('pa-editor-breadcrumb'); if(bc) bc.textContent=paNum;
   }
-  if(typeof btSyncRatesFromPA==='function' && budgetTrackers[projName]){ const _r=btSyncRatesFromPA(projName), _i=btSyncItemsFromPA(projName); if(_r||_i.changed) DB.save('fp11_bt', budgetTrackers); }
+  if(budgetTrackers[projName]){ const _r=btSyncRatesFromPA(projName), _i=btSyncItemsFromPA(projName); if(_r||_i.changed) DB.save('fp11_bt', budgetTrackers); }
   saveAll();
 }
 
@@ -7978,6 +8032,9 @@ function printPreview(previewId, title, extraCss, filename){
     .bt-research-btn, .rf-count, .doc-rowx, .doc-additem, .no-print { display: none !important; }
     body, body * { font-synthesis: none; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     b, strong, th { font-weight: 600; }
+    /* STEVE's own page number, so the browser's header/footer (which prints the page's
+       blob: address) can be turned off in the print dialog without losing page numbers. */
+    @page { @bottom-center { content: "Page " counter(page) " of " counter(pages); font: 8.5pt 'Source Sans 3','Helvetica Neue',Arial,sans-serif; color: #666; } }
     ${extraCss||''}
   </style>
 </head>
@@ -8910,6 +8967,9 @@ function pbEnsureInstallCategory(){
 function pbSetView(mode){
   window.pbGroupByArea = (mode==='byarea');
   pbViewMode = mode==='byarea' ? 'internal' : mode;
+  { const w=document.getElementById('pb-client-pages-wrap'), c=document.getElementById('pb-client-pages');
+    if(w) w.style.display = pbViewMode==='client' ? 'inline-flex' : 'none';
+    if(c) c.checked = localStorage.getItem('steve_pb_client_pages')!=='0'; }
   [['pb-view-internal','internal'],['pb-view-client','client'],['pb-view-area','area'],['pb-view-byarea','byarea']].forEach(function(pair){
     const _act = pair[1]==='byarea' ? window.pbGroupByArea : (pair[1]===pbViewMode && !(window.pbGroupByArea && pair[1]==='internal'));
     const b=document.getElementById(pair[0]); if(!b) return;
@@ -9495,8 +9555,8 @@ function buildPBClientPreview({projName,proj,dateStr,feePct,contPct,freightPct,t
       </div>
     </div>
 
-    <!-- Per-Category Detail Pages -->
-    ${detailPages}
+    <!-- Per-Category Detail Pages (printed unless "Print category pages" is unticked) -->
+    ${(typeof _pbPrintMode!=='undefined'&&_pbPrintMode&&localStorage.getItem('steve_pb_client_pages')==='0')?'':detailPages}
   </div>`;
 }
 
@@ -10215,9 +10275,30 @@ async function printSelectedVPOs(){
   setTimeout(()=>{ tmp.innerHTML=''; }, 3000);
 }
 
+// ── PO Area (room) ─────────────────────────────────────────────────────────
+// A PO's area is its own "Location in project" (itemLocation). When that is blank,
+// it shows the area of the same item # on the project's PAs / Preliminary Budgets.
+function vpoAreaLookup(projName){
+  const m={}; const n=v=>String(v||'').trim().toLowerCase();
+  const take=list=>(list||[]).forEach(it=>{ if(!it.isCategory&&it.itemNum&&String(it.location||'').trim()&&!m[n(it.itemNum)]) m[n(it.itemNum)]=String(it.location).trim(); });
+  (typeof pas!=='undefined'?pas:[]).filter(p=>!projName||p.project===projName).forEach(p=>take(p.items));
+  (typeof prelimBudgets!=='undefined'?prelimBudgets:[]).filter(p=>!projName||p.project===projName).forEach(p=>take(p.items));
+  return m;
+}
+function vpoArea(v, lk){
+  const own=String(v.itemLocation||'').trim(); if(own) return {area:own, inherited:false};
+  const by=lk&&lk[String(v.itemNum||'').trim().toLowerCase()]; return by?{area:by, inherited:true}:{area:'', inherited:false};
+}
+function vpoSetArea(id, val){
+  const v=vendorPOs.find(x=>x.id===id); if(!v) return;
+  v.itemLocation=String(val||'').trim();
+  if(typeof saveAll==='function') saveAll(); else DB.save('fp11_vpos', vendorPOs);
+  renderVPOList();
+}
 function renderVPOList(){
   const q=(document.getElementById('vpo-search').value||'').toLowerCase();
   const tf=document.getElementById('vpo-type-filter').value;
+  const af=(document.getElementById('vpo-area-filter')||{}).value||'';
   const projFilter = activeProject ? activeProject.name : (document.getElementById('vpo-project-filter').value||'');
   const showProjCol = !activeProject;
   if(typeof vpoPAPopulate==='function') vpoPAPopulate(projFilter);
@@ -10234,11 +10315,24 @@ function renderVPOList(){
     psel.style.display = activeProject ? 'none' : '';
   }
 
+  // Areas available in this scope → the All Areas dropdown + the area picker list
+  const _areaLk = vpoAreaLookup(projFilter);
+  const _scope = vendorPOs.filter(v=>!projFilter || v.project===projFilter);
+  const _areas = [...new Set(_scope.map(v=>vpoArea(v,_areaLk).area).filter(Boolean).concat(Object.values(_areaLk)))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  { const asel=document.getElementById('vpo-area-filter');
+    if(asel){ const cur=asel.value;
+      asel.innerHTML='<option value="">All Areas</option>'+_areas.map(a=>`<option ${a===cur?'selected':''}>${escHtml(a)}</option>`).join('')+`<option value="__none__" ${cur==='__none__'?'selected':''}>No area assigned</option>`;
+      if(cur && cur!=='__none__' && !_areas.includes(cur)) asel.value=''; } }
+  { let dl=document.getElementById('vpo-area-list'); if(!dl){ dl=document.createElement('datalist'); dl.id='vpo-area-list'; document.body.appendChild(dl); }
+    dl.innerHTML=_areas.map(a=>`<option value="${escHtml(a)}"></option>`).join(''); }
+  const af2=(document.getElementById('vpo-area-filter')||{}).value||'';
+
   const list=vendorPOs.filter(v=>{
     if(projFilter && v.project !== projFilter) return false;
     if(tf && v.type !== tf) return false;
+    if(af2){ const a=vpoArea(v,_areaLk).area; if(af2==='__none__' ? !!a : a!==af2) return false; }
     if(typeof vpoPAMatch==='function' && !vpoPAMatch(v)) return false;
-    if(q && !(v.poNum||'').toLowerCase().includes(q) && !(v.project||'').toLowerCase().includes(q) && !(v.mfrName||'').toLowerCase().includes(q) && !(v.itemHeadline||v.itemName||'').toLowerCase().includes(q)) return false;
+    if(q && !(v.poNum||'').toLowerCase().includes(q) && !(v.project||'').toLowerCase().includes(q) && !(v.mfrName||'').toLowerCase().includes(q) && !(v.itemHeadline||v.itemName||'').toLowerCase().includes(q) && !vpoArea(v,_areaLk).area.toLowerCase().includes(q)) return false;
     return true;
   });
 
@@ -10250,9 +10344,11 @@ function renderVPOList(){
     project:v => (v.project||'').toLowerCase(),
     mfrName:v => (v.mfrName||'').toLowerCase(),
     type:   v => (v.type||'').toLowerCase(),
+    area:   v => (vpoArea(v,_areaLk).area||'\uffff').toLowerCase(),
     qty:    v => (v.qty||0),
     total:  v => (v.qty||0)*(v.unitPrice||0),
     status: v => (v.status||'').toLowerCase(),
+    lead:   v => { const w=leadWeeks(v.delivery); return w<0 ? 1e9*vpoSort.dir : w; },   // blank lead times always last
   };
   let ordered;
   if(vpoSort.key && sortAccessors[vpoSort.key]){
@@ -10278,7 +10374,9 @@ function renderVPOList(){
     sortableTh('itemName','Item') +
     (showProjCol ? sortableTh('project','Project') : '') +
     sortableTh('mfrName','Manufacturer') +
+    sortableTh('lead','Lead Time') +
     sortableTh('type','Type') +
+    sortableTh('area','Area') +
     sortableTh('qty','Qty') +
     sortableTh('total','Total') +
     sortableTh('status','Status') +
@@ -10292,7 +10390,9 @@ function renderVPOList(){
         <td style="font-size:12px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${escHtml(v.itemHeadline||v.itemName||'')}">${escHtml(v.itemHeadline||v.itemName||'')||'—'}</td>
         ${showProjCol ? `<td>${v.project||'—'}</td>` : ''}
         <td>${v.mfrName||'—'}</td>
+        <td style="font-size:12px;white-space:nowrap">${escHtml(v.delivery||'')||'<span style="color:var(--text3)">—</span>'}</td>
         <td><span class="badge badge-gray">${v.type||'—'}</span></td>
+        <td>${(()=>{ const ar=vpoArea(v,_areaLk); return `<input list="vpo-area-list" value="${escHtml(ar.area)}" placeholder="+ Area" aria-label="Area for ${escHtml(v.poNum||'PO')}" title="${ar.inherited?'From the PA — type to set it on this PO':'Area / room for this PO'}" onchange="vpoSetArea(${v.id},this.value)" style="width:118px;padding:3px 6px;font-size:11.5px;font-family:inherit;border:1px solid ${ar.area?'var(--border2)':'var(--border)'};border-radius:10px;background:${ar.area?'var(--accent-bg)':'transparent'};color:${ar.inherited?'var(--text2)':'var(--accent-ink)'};${ar.inherited?'font-style:italic;':''}">`; })()}</td>
         <td>${v.qty||0}</td>
         <td style="font-weight:500">$${fmtD((v.qty||0)*(v.unitPrice||0))}</td>
         <td>${statusBadge(v.status||'Draft')}</td>
@@ -10300,7 +10400,7 @@ function renderVPOList(){
           <button class="btn btn-sm" onclick="openVPOEditor(${v.id})">Edit</button>
           <button class="btn btn-sm" onclick="openVPOEditor(${v.id},true)">Print</button>
         </td></tr>`).join('')
-    :`<tr><td colspan="${showProjCol?11:10}" style="text-align:center;padding:32px;color:var(--text3)">No purchase orders${activeProject?' for this project':''} yet.</td></tr>`;
+    :`<tr><td colspan="${showProjCol?13:12}" style="text-align:center;padding:32px;color:var(--text3)">No purchase orders${activeProject?' for this project':''} yet.</td></tr>`;
   vpoUpdateSelBar();
 }
 
@@ -10416,7 +10516,7 @@ function executeGeneratePOs(){
       itemFinish:   item.description||'',
       itemDims:     '',
       itemDetails:  '',
-      itemLocation: '',
+      itemLocation: item.location||'',
       qty:          item.qty||1,
       unitPrice:    item.price||0,
       delivery:     item.leadTime||'',
@@ -10722,7 +10822,7 @@ let vpoForm = {};
 let vpoSort = { key:null, dir:1 };
 function vpoSetSort(key){
   if(vpoSort.key===key){ vpoSort.dir = -vpoSort.dir; }
-  else { vpoSort.key = key; vpoSort.dir = 1; }
+  else { vpoSort.key = key; vpoSort.dir = (key==='lead' ? -1 : 1); }   // lead time: longest first
   renderVPOList();
 }
 // Last inline field the user clicked — target for Bold / Highlight toolbar buttons
@@ -10792,7 +10892,7 @@ function showVPOEditor(v){
     itemFinish:       v ? (v.itemFinish||'')        : '',
     itemDims:         v ? (v.itemDims||'')          : '',
     itemDetails:      v ? (v.itemDetails||'')       : '',
-    itemLocation:     v ? (v.itemLocation||'')      : '',
+    itemLocation:     v ? (v.itemLocation||((typeof vpoAreaLookup==='function'&&v.itemNum)?(vpoAreaLookup(v.project||'')[String(v.itemNum).trim().toLowerCase()]||''):''))      : '',
     qty:              v ? (v.qty!=null?v.qty:1)     : 1,
     unitPrice:        v ? (v.unitPrice!=null?v.unitPrice:'') : '',
     delivery:         v ? (v.delivery||'')          : '',
@@ -10826,6 +10926,8 @@ function showVPOEditor(v){
     links:            v ? (v.links||'')             : '',
     extraPages:       v && Array.isArray(v.extraPages) ? v.extraPages.map(pg=>({ title:pg.title||'', body:pg.body||'', images:(pg.images||[]).slice(), imgLayout:Object.assign({},pg.imgLayout||{}) })) : [],
     fmt:              v ? (v.fmt||{})               : {},
+    extraLines:       v ? JSON.parse(JSON.stringify(v.extraLines||[])) : [],   // user-added spec lines [{label,value}]
+    labels:           v ? Object.assign({}, v.labels||{}) : {},                // renamed spec-row labels {fieldKey:label}
     _poNumEdited:     v ? !!v.poNum                 : false,
     _billToEdited:    v ? !!v.billTo                : false
   };
@@ -10834,6 +10936,7 @@ function showVPOEditor(v){
   else if(v && v.imgProduct) vpoImages.products = [v.imgProduct]; // legacy single-image records
   else vpoImages.products = [];
   vpoImages.swatches = (v && Array.isArray(v.imgSwatches) && v.imgSwatches.length) ? v.imgSwatches.slice() : (v && v.imgSwatch ? [v.imgSwatch] : []);
+  vpoImages.swatchCaps = (v && Array.isArray(v.imgSwatchCaps)) ? v.imgSwatchCaps.slice() : [];
   vpoImages.layout = (v && v.imgLayout) ? Object.assign({}, v.imgLayout) : {};
   vpoRenderProductThumbs();
   vpoRenderSwatchThumbs();
@@ -11253,6 +11356,7 @@ async function vpoAddSwatches(input){
       let scaled; try { scaled = await vpoDownscaleImage(dataUrl, 700, 0.82); } catch(e){ scaled = dataUrl; }
       const out = await sbUploadImage(scaled, folder);
       vpoImages.swatches.push(out);
+      (vpoImages.swatchCaps = vpoImages.swatchCaps || [])[vpoImages.swatches.length-1] = '';
       vpoRenderSwatchThumbs();
     }catch(err){ /* skip this file, keep going */ }
   }
@@ -11261,9 +11365,14 @@ async function vpoAddSwatches(input){
   recalcVPO();
 }
 
+function vpoSetSwatchCap(idx, text){
+  (vpoImages.swatchCaps = vpoImages.swatchCaps || [])[idx] = text;
+  recalcVPO();
+}
 function vpoRemoveSwatch(idx){
   const removed = (vpoImages.swatches||[])[idx];
   vpoImages.swatches.splice(idx,1);
+  if(vpoImages.swatchCaps) vpoImages.swatchCaps.splice(idx,1);
   sbDeleteImageByUrl(removed);
   vpoRenderSwatchThumbs();
   recalcVPO();
@@ -11271,7 +11380,7 @@ function vpoRemoveSwatch(idx){
 
 function vpoClearSwatches(){
   const removed = (vpoImages.swatches||[]).slice();
-  vpoImages.swatches = [];
+  vpoImages.swatches = []; vpoImages.swatchCaps = [];
   removed.forEach(sbDeleteImageByUrl);
   vpoRenderSwatchThumbs();
   recalcVPO();
@@ -11287,6 +11396,7 @@ function vpoRenderSwatchThumbs(){
     <div style="position:relative;display:inline-block">
       <img ${sbImgAttrs(src)} style="max-height:60px;max-width:100px;border:1px solid var(--border);border-radius:4px;object-fit:contain;display:block" />
       <button onclick="vpoRemoveSwatch(${i})" title="Remove" style="position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;border:none;background:#b3261e;color:#fff;font-size:11px;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center">✕</button>
+      <input type="text" value="${escHtml((vpoImages.swatchCaps||[])[i]||'')}" placeholder="Caption, e.g. SEAT FABRIC TAGGED ${escHtml((vpoForm&&vpoForm.itemNum)||'')}" oninput="vpoSetSwatchCap(${i},this.value)" style="display:block;width:100px;margin-top:4px;padding:3px 4px;font-size:10px;border:1px solid var(--border);border-radius:3px;font-family:inherit" />
     </div>`).join('');
 }
 
@@ -11343,10 +11453,13 @@ function getVPOFormData(){
     notes:f.notes||'',
     links:f.links||'',
     extraPages:(f.extraPages||[]).map(pg=>({ title:pg.title||'', body:pg.body||'', images:(pg.images||[]).slice(), imgLayout:Object.assign({},pg.imgLayout||{}) })),
+    extraLines:(f.extraLines||[]).filter(l=>l&&(String(l.label||'').trim()||String(l.value||'').trim())).map(l=>({label:l.label||'',value:l.value||''})),
+    labels:f.labels||{},
     fmt:f.fmt||{},
     imgProducts: vpoImages.products.slice(),
     imgProduct: vpoImages.products[0] || '', // legacy: first image, for list thumbnails
     imgSwatches: (vpoImages.swatches||[]).slice(),
+    imgSwatchCaps: (vpoImages.swatches||[]).map(function(_,i){ return ((vpoImages.swatchCaps||[])[i])||''; }),
     imgSwatch:  (vpoImages.swatches||[])[0] || '', // legacy: first swatch, for older readers
     imgLayout: (function(){ var o={}; (vpoImages.products||[]).forEach(function(s){ var L=(vpoImages.layout||{})[s]; if(L && (L.w>0 || (L.align && L.align!=='center'))) o[s]=Object.assign({},L); }); return o; })(),
     ...extraFields
@@ -11403,7 +11516,19 @@ function vpoPoNum(proj, itemNum){
   return 'PO';
 }
 
+// Area box in the PO edit bar ↔ the PO's "Location" (itemLocation) on the document.
+function vpoAreaInput(val){ if(!vpoForm) return; vpoForm.itemLocation=val; recalcVPO(); }
+function vpoAreaSync(){
+  const el=document.getElementById('vpo-area'); if(!el||!vpoForm) return;
+  if(document.activeElement!==el) el.value=vpoForm.itemLocation||'';
+  // suggestions: this project's areas (same list as the PO list's Area column)
+  let dl=document.getElementById('vpo-area-list'); if(!dl){ dl=document.createElement('datalist'); dl.id='vpo-area-list'; document.body.appendChild(dl); }
+  const pj=vpoForm.project||'', lk=(typeof vpoAreaLookup==='function')?vpoAreaLookup(pj):{};
+  const areas=[...new Set(vendorPOs.filter(v=>!pj||v.project===pj).map(v=>String(v.itemLocation||'').trim()).filter(Boolean).concat(Object.values(lk)))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  dl.innerHTML=areas.map(a=>`<option value="${escHtml(a)}"></option>`).join('');
+}
 function recalcVPO(){
+  try{ vpoAreaSync(); }catch(e){}
   // Keep the PO number current for new, un-overridden POs as project/item change.
   if(!currentVPOId && !vpoForm._poNumEdited){
     const proj=projects.find(p=>p.name===vpoForm.project);
@@ -11416,6 +11541,8 @@ function recalcVPO(){
 // Build the Source PO document. editable=true → inline-editable fields (editor);
 // editable=false → clean static text with empty optionals omitted (print/PDF).
 function buildVPODoc(d, editable){
+  // The manufacturer block no longer has contact lines: an older PO's manufacturer contact shows as its Source contact.
+  const _srcC = d.srcContact || d.mfrContact || '', _srcT = d.srcContactTel || (d.srcContact?'':d.mfrContactTel) || '', _srcE = d.srcContactEmail || (d.srcContact?'':d.mfrContactEmail) || '';
   const proj=projects.find(p=>p.name===d.project);
   const poNum=d.poNum||(currentVPOId?(vendorPOs.find(v=>v.id===currentVPOId)||{poNum:vpoPoNum(proj,d.itemNum)}).poNum:vpoPoNum(proj,d.itemNum));
   const total=(d.qty||0)*(d.unitPrice||0);
@@ -11441,8 +11568,16 @@ function buildVPODoc(d, editable){
     if(!editable && (val==null || String(val).trim()==='')) return '';
     let pre='';
     if(key.indexOf('com')===0 && !_comStarted){ _comStarted=true; pre='<tr><td colspan="2" style="padding:9px 0 3px"><div style="font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#4A6E7E;border-top:1px dashed #cbd3d7;padding-top:6px">COM &middot; Customer&rsquo;s Own Material</div></td></tr>'; }
-    return pre+'<tr><td style="padding:3px 10px 3px 0;color:#777;width:120px;vertical-align:top">'+escHtml(label)+':</td><td style="font-weight:'+(key==='itemName'?600:400)+'">'+vpoF(editable,key,val,{multiline:multi,placeholder:label})+'</td></tr>';
-  }).join('');
+    const lbl=(d.labels&&String(d.labels[key]||'').trim())||label;
+    return pre+'<tr><td style="padding:3px 10px 3px 0;color:#777;width:120px;vertical-align:top">'+(editable?vpoF(true,'labels.'+key,lbl,{placeholder:label}):escHtml(lbl))+':</td><td style="font-weight:'+(key==='itemName'?600:400)+'">'+vpoF(editable,key,val,{multiline:multi,placeholder:lbl})+'</td></tr>';
+  }).join('')
+  // User-added lines (e.g. Trim, Pattern, Special Instructions) — label and value both editable.
+  + (d.extraLines||[]).map(function(ln,i){
+      if(!editable && !String(ln.value||'').trim() && !String(ln.label||'').trim()) return '';
+      return '<tr><td style="padding:3px 10px 3px 0;color:#777;width:120px;vertical-align:top">'+vpoF(editable,'extraLines.'+i+'.label',ln.label,{placeholder:'Label'})+':</td><td>'+vpoF(editable,'extraLines.'+i+'.value',ln.value,{multiline:true,placeholder:'Details'})
+        +(editable?' <span class="no-print" onclick="vpoRemoveLine('+i+')" title="Remove this line" style="cursor:pointer;color:#bbb;font-size:11px;margin-left:6px">✕</span>':'')+'</td></tr>';
+    }).join('')
+  + (editable?'<tr class="no-print"><td colspan="2" style="padding:6px 0 2px"><button type="button" onclick="vpoAddLine()" style="font-size:10.5px;font-family:inherit;border:1px dashed #9aa9b0;background:#f7fafb;color:#3F606D;border-radius:3px;padding:3px 10px;cursor:pointer">+ Add line</button> <span style="font-size:9.5px;color:#999">Click any label to rename it</span></td></tr>':'');
   const shipInstr = editable
     ? vpoF(true,'shipInstructions',d.shipInstructions,{multiline:true,placeholder:'Delivery instructions'})
     : (d.shipInstructions?d.shipInstructions.split('\n').filter(Boolean).map(l=>`<div style="font-size:11px">${escHtml(l)}</div>`).join(''):'');
@@ -11509,13 +11644,10 @@ function buildVPODoc(d, editable){
       ${proj&&proj.location?`<tr><td style="padding:2px 8px 2px 0;color:#777;vertical-align:top">Location:</td><td>${escHtml(proj.location)}</td></tr>`:''}
     </table>
     <table style="border-collapse:collapse;width:100%">
-      <tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap;width:100px">Manufacturer:</td><td style="font-weight:700">${vpoF(editable,'mfrName',d.mfrName,{placeholder:'Manufacturer name'})}</td></tr>
-      ${(editable||d.mfrTel)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Phone:</td><td>${vpoF(editable,'mfrTel',d.mfrTel,{placeholder:'Phone'})}</td></tr>`:''}
-      ${(editable||d.mfrEmail)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Email:</td><td>${vpoF(editable,'mfrEmail',d.mfrEmail,{placeholder:'Email'})}</td></tr>`:''}
-      ${(editable||d.mfrWeb)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Website:</td><td>${vpoF(editable,'mfrWeb',d.mfrWeb,{placeholder:'Website'})}</td></tr>`:''}
-      ${(editable||d.mfrContact)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Contact:</td><td style="font-weight:600">${vpoF(editable,'mfrContact',d.mfrContact,{placeholder:'Contact person'})}${(editable&&typeof ctPickBtn==='function')?ctPickBtn('mfr',d.mfrName):''}</td></tr>`:''}
-      ${(editable||d.mfrContactTel)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Contact Tel:</td><td>${vpoF(editable,'mfrContactTel',d.mfrContactTel,{placeholder:'Phone'})}</td></tr>`:''}
-      ${(editable||d.mfrContactEmail)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Contact Email:</td><td>${vpoF(editable,'mfrContactEmail',d.mfrContactEmail,{placeholder:'Email'})}</td></tr>`:''}
+      <tr><td style="padding:2px 8px 2px 0;color:#1a1a1a;font-weight:700;white-space:nowrap;width:118px">Manufacturer:</td><td style="font-weight:700">${vpoF(editable,'mfrName',d.mfrName,{placeholder:'Manufacturer name'})}${editable?` <span class="no-print" onclick="event.stopPropagation();vpoMfrPick(event)" title="Choose a manufacturer from the directory — fills the manufacturer and source details" style="cursor:pointer;color:#555;font-size:10px;font-weight:600;border:1px solid #bbb;border-radius:3px;padding:0 5px;margin-left:4px;background:#f7f7f7">Choose ▾</span>`:''}</td></tr>
+      ${(editable||d.mfrTel)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Manufacturer Phone:</td><td>${vpoF(editable,'mfrTel',d.mfrTel,{placeholder:'Phone'})}</td></tr>`:''}
+      ${(editable||d.mfrEmail)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Manufacturer Email:</td><td>${vpoF(editable,'mfrEmail',d.mfrEmail,{placeholder:'Email'})}</td></tr>`:''}
+      ${(editable||d.mfrWeb)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Manufacturer Website:</td><td>${vpoF(editable,'mfrWeb',d.mfrWeb,{placeholder:'Website'})}</td></tr>`:''}
     </table>
   </div>
 
@@ -11531,11 +11663,11 @@ function buildVPODoc(d, editable){
       ${(editable||shipInstr)?`<tr><td style="padding:2px 8px 2px 0;color:#777;vertical-align:top">Instructions:</td><td><strong>${shipInstr}</strong></td></tr>`:''}
     </table>
     <table style="border-collapse:collapse;width:100%">
-      ${(editable||d.srcName)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap;width:100px">Source:</td><td style="font-weight:700">${vpoF(editable,'srcName',d.srcName,{placeholder:'Source company'})}</td></tr>`:''}
-      ${(editable||d.srcContact)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Contact:</td><td style="font-weight:600">${vpoF(editable,'srcContact',d.srcContact,{placeholder:'Contact person'})}${(editable&&typeof ctPickBtn==='function')?ctPickBtn('src',d.srcName):''}</td></tr>`:''}
-      ${(editable||d.srcContactTel)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Phone:</td><td>${vpoF(editable,'srcContactTel',d.srcContactTel,{placeholder:'Phone'})}</td></tr>`:''}
-      ${(editable||d.srcContactEmail)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Email:</td><td>${vpoF(editable,'srcContactEmail',d.srcContactEmail,{placeholder:'Email'})}</td></tr>`:''}
-      ${(editable||d.srcWeb)?`<tr><td style="padding:2px 8px 2px 0;color:#777">Website:</td><td>${vpoF(editable,'srcWeb',d.srcWeb,{placeholder:'Website'})}</td></tr>`:''}
+      ${(editable||d.srcName)?`<tr><td style="padding:2px 8px 2px 0;color:#1a1a1a;font-weight:700;white-space:nowrap;width:118px">Source Company:</td><td style="font-weight:700">${vpoF(editable,'srcName',d.srcName,{placeholder:'Source company'})}${editable?` <span class="no-print" onclick="event.stopPropagation();vpoSrcPick(event)" title="Choose a source from the Manufacturer directory" style="cursor:pointer;color:#555;font-size:10px;font-weight:600;border:1px solid #bbb;border-radius:3px;padding:0 5px;margin-left:4px;background:#f7f7f7">Choose ▾</span>`:''}</td></tr>`:''}
+      ${(editable||_srcC)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Source Contact:</td><td style="font-weight:600">${vpoF(editable,'srcContact',_srcC,{placeholder:'Contact person'})}${(editable&&typeof ctPickBtn==='function')?(ctPickBtn('src',d.srcName)||ctPickBtn('src',d.mfrName)):''}</td></tr>`:''}
+      ${(editable||_srcT)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Source Phone:</td><td>${vpoF(editable,'srcContactTel',_srcT,{placeholder:'Phone'})}</td></tr>`:''}
+      ${(editable||_srcE)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Source Email:</td><td>${vpoF(editable,'srcContactEmail',_srcE,{placeholder:'Email'})}</td></tr>`:''}
+      ${(editable||d.srcWeb)?`<tr><td style="padding:2px 8px 2px 0;color:#777;white-space:nowrap">Source Website:</td><td>${vpoF(editable,'srcWeb',d.srcWeb,{placeholder:'Website'})}</td></tr>`:''}
     </table>
   </div>
 
@@ -11591,7 +11723,7 @@ function buildVPODoc(d, editable){
     <div style="font-size:13px;font-weight:700;border-bottom:1px solid #ddd;padding-bottom:6px;margin-bottom:16px">Product Images &nbsp;<span style="font-weight:400;color:#777">${escHtml(d.itemNum||'')} ${escHtml(d.itemHeadline||'')}</span></div>
     ${prodImgsPageHtml}
     ${prodImgs.length?`<div style="font-size:8.5px;color:#888;font-style:italic;text-transform:uppercase;letter-spacing:.04em;text-align:center;margin-top:2px">Product Image${prodImgs.length>1?'s':''} for Reference</div>`:''}
-    ${(function(){ var sw=(d.imgSwatches&&d.imgSwatches.length)?d.imgSwatches:(d.imgSwatch?[d.imgSwatch]:[]); return sw.length?('<div style="text-align:center;margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+sw.map(function(s){return '<img '+sbImgAttrs(s)+' style="max-width:220px;max-height:170px;object-fit:contain;border:0.5px solid #ddd;display:inline-block" />';}).join('')+'</div><div style="font-size:8.5px;color:#888;font-style:italic;margin-top:4px">Image — Graded in Fabric</div>'):''; })()}
+    ${(function(){ var sw=(d.imgSwatches&&d.imgSwatches.length)?d.imgSwatches:(d.imgSwatch?[d.imgSwatch]:[]); return sw.length?('<div style="text-align:center;margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+sw.map(function(s,i){var cap=((d.imgSwatchCaps||[])[i]||'').trim(); return '<div style="display:inline-block;text-align:center;vertical-align:top"><img '+sbImgAttrs(s)+' style="max-width:220px;max-height:170px;object-fit:contain;border:0.5px solid #ddd;display:block;margin:0 auto" />'+(cap?'<div style="font-size:9px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;margin-top:4px;max-width:220px">'+escHtml(cap)+'</div>':'')+'</div>';}).join('')+'</div><div style="font-size:8.5px;color:#888;font-style:italic;margin-top:4px">Image — Graded in Fabric</div>'):''; })()}
   </div>`:''}
 
   ${buildVPOExtraPages(d, editable)}
@@ -11599,6 +11731,18 @@ function buildVPODoc(d, editable){
 </div>`;
 }
 
+function vpoAddLine(){
+  if(!vpoForm) return; if(!Array.isArray(vpoForm.extraLines)) vpoForm.extraLines=[];
+  if(typeof pushUndo==='function') pushUndo('Add PO line');
+  vpoForm.extraLines.push({label:'',value:''}); recalcVPO();
+  // open the new label for typing
+  setTimeout(()=>{ const sp=document.querySelector('#vpo-preview .vpo-field[data-f="extraLines.'+(vpoForm.extraLines.length-1)+'.label"]'); if(sp) vpoEditField(sp); },30);
+}
+function vpoRemoveLine(i){
+  if(!vpoForm||!Array.isArray(vpoForm.extraLines)) return;
+  if(typeof pushUndo==='function') pushUndo('Remove PO line');
+  vpoForm.extraLines.splice(i,1); recalcVPO();
+}
 function saveVPO(){
   const d=getVPOFormData();
   if(!d.mfrName){alert('Manufacturer name is required.');return;}
@@ -11745,12 +11889,89 @@ function vpoFindVendorMatch(name){
                     .sort((a,b)=>_vpoNormVendor(b.name).length-_vpoNormVendor(a.name).length);
   return cands[0] || null;
 }
+// ── Source dropdown on the PO ────────────────────────────────────────────────
+// Lists every source on file: the current manufacturer's own source first, then
+// every other Source Company / source-type record in the Manufacturer directory.
+// Picking one fills Source Company, Contact, Phone, Email and Website.
+function vpoSourceOptions(){
+  const out=[], seen={}; const n=v=>String(v||'').trim().toLowerCase();
+  const add=o=>{ const k=n(o.company)+'|'+n(o.contact); if(!o.company&&!o.contact) return; if(seen[k]) return; seen[k]=1; out.push(o); };
+  const mf = (typeof vpoFindVendorMatch==='function' && vpoForm && vpoForm.mfrName) ? vpoFindVendorMatch(vpoForm.mfrName) : null;
+  const fromRec=(s,tag)=>{
+    add({ company:s.srcCompany||'', contact:s.contact||'', phone:s.contactPhone||'', email:s.contactEmail||'', web:s.srcWebsite||'', tag });
+    (Array.isArray(s.contacts)?s.contacts:[]).forEach(c=>{ if(c&&(c.name||c.email)) add({ company:s.srcCompany||'', contact:c.name||'', phone:c.phone||'', email:c.email||'', web:s.srcWebsite||'', tag }); });
+  };
+  if(mf) fromRec(mf, 'For '+mf.name);
+  (typeof suppliers!=='undefined'?suppliers:[]).forEach(s=>{
+    if(mf && s===mf) return;
+    const isSrcKind = s.kind==='Source'||s.kind==='Both';
+    if(isSrcKind) add({ company:s.name||'', contact:s.contact||'', phone:s.contactPhone||s.phone||'', email:s.contactEmail||s.email||'', web:s.website||'', tag:'Source' });
+    if(s.srcCompany) add({ company:s.srcCompany, contact:s.contact||'', phone:s.contactPhone||'', email:s.contactEmail||'', web:s.srcWebsite||'', tag:'Rep for '+(s.name||'') });
+  });
+  return out;
+}
+// Choose a manufacturer from the directory: fills Manufacturer name/phone/email/website
+// and, from the same record, Source Company/Contact/Phone/Email/Website.
+function vpoMfrPick(ev){
+  const old=document.getElementById('vpo-src-pop'); if(old){ old.remove(); return; }
+  const all=(typeof suppliers!=='undefined'?suppliers:[]).filter(s=>s&&String(s.name||'').trim()).slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),undefined,{sensitivity:'base'}));
+  const E=v=>escHtml(v==null?'':String(v));
+  const pop=document.createElement('div'); pop.id='vpo-src-pop';
+  pop.style.cssText='position:fixed;z-index:10000;background:#fff;border:1px solid #bbb;box-shadow:0 6px 20px rgba(0,0,0,.16);border-radius:4px;font-size:12px;width:340px;max-height:380px;display:flex;flex-direction:column';
+  const rows=q=>{ const l=all.filter(s=>typeof _supMatches==='function'?_supMatches(s,String(q||'').toLowerCase().trim()):true);
+    return l.length ? l.slice(0,100).map(s=>`<div data-id="${E(s.id)}" style="padding:6px 9px;cursor:pointer;border-top:1px solid #eee"><div style="font-weight:600">${E(s.name)}</div><div style="color:#888;font-size:10.5px">${[s.phone,s.email,(s.srcCompany||s.contact)?'Source: '+[s.srcCompany,s.contact].filter(Boolean).join(' · '):''].filter(Boolean).map(E).join(' · ')}</div></div>`).join('')+(l.length>100?`<div style="padding:6px 9px;color:#999;font-size:10.5px">Showing 100 of ${l.length} — keep typing to narrow</div>`:'')
+      : '<div style="padding:10px;color:#888">No manufacturer matches. Add it on the Manufacturer page.</div>'; };
+  pop.innerHTML='<div style="padding:6px;border-bottom:1px solid #e2e2e2;background:#f4f4f4"><input id="vpo-src-q" placeholder="Search manufacturer, source, contact, phone…" style="width:100%;box-sizing:border-box;padding:4px 7px;border:1px solid #ccc;border-radius:3px;font:inherit;font-size:12px" /></div><div id="vpo-src-list" style="overflow:auto">'+rows((vpoForm&&vpoForm.mfrName)||'')+'</div>';
+  document.body.appendChild(pop);
+  const x=(ev&&ev.clientX)||200, y=((ev&&ev.clientY)||200)+8;
+  pop.style.left=Math.max(8,Math.min(x, window.innerWidth-pop.offsetWidth-12))+'px';
+  pop.style.top=Math.max(8,Math.min(y, window.innerHeight-pop.offsetHeight-12))+'px';
+  const q=document.getElementById('vpo-src-q'); q.value=(vpoForm&&vpoForm.mfrName)||''; q.focus(); q.select();
+  if(!document.querySelector('#vpo-src-list [data-id]')){ q.value=''; document.getElementById('vpo-src-list').innerHTML=rows(''); }
+  q.oninput=()=>{ document.getElementById('vpo-src-list').innerHTML=rows(q.value); };
+  pop.addEventListener('click',e=>{ const r=e.target.closest('[data-id]'); if(!r) return;
+    const s2=all.find(x=>String(x.id)===r.dataset.id); if(!s2) return;
+    if(typeof pushUndo==='function') pushUndo('Choose PO manufacturer');
+    const set=(k,v)=>{ vpoForm[k]=String(v||'').trim(); };
+    set('mfrName',s2.name); set('mfrTel',s2.phone); set('mfrEmail',s2.email); set('mfrWeb',s2.website);
+    // Source lines come from the same record; a record with no source on file leaves the PO's source as it is.
+    if([s2.srcCompany,s2.contact,s2.contactPhone,s2.contactEmail,s2.srcWebsite].some(v=>String(v||'').trim())){
+      set('srcName',s2.srcCompany); set('srcContact',s2.contact); set('srcContactTel',s2.contactPhone); set('srcContactEmail',s2.contactEmail); set('srcWeb',s2.srcWebsite);
+    }
+    // the old per-PO manufacturer contact lines are retired — clear them so they can't show through
+    vpoForm.mfrContact=''; vpoForm.mfrContactTel=''; vpoForm.mfrContactEmail='';
+    if(typeof vpoAfterEdit==='function'){ try{ vpoAfterEdit('mfrName'); }catch(_){} }
+    pop.remove(); recalcVPO(); if(typeof ai3Toast==='function') ai3Toast('✓ Filled from '+s2.name);
+  });
+  setTimeout(()=>{ document.addEventListener('mousedown', function off(e){ if(pop.isConnected && !pop.contains(e.target)){ pop.remove(); } if(!pop.isConnected) document.removeEventListener('mousedown',off); }); },10);
+}
+function vpoSrcPick(ev){
+  const opts=vpoSourceOptions();
+  const old=document.getElementById('vpo-src-pop'); if(old){ old.remove(); return; }
+  const pop=document.createElement('div'); pop.id='vpo-src-pop';
+  pop.style.cssText='position:fixed;z-index:10000;background:#fff;border:1px solid #bbb;box-shadow:0 6px 20px rgba(0,0,0,.16);border-radius:4px;font-size:12px;width:320px;max-height:360px;display:flex;flex-direction:column';
+  const E=v=>escHtml(v==null?'':String(v));
+  const rows=q=>{ const t=String(q||'').toLowerCase(); const l=opts.filter(o=>!t||[o.company,o.contact,o.email,o.phone,o.tag].join(' ').toLowerCase().includes(t));
+    return l.length ? l.slice(0,80).map((o,i)=>`<div data-i="${opts.indexOf(o)}" style="padding:6px 9px;cursor:pointer;border-top:1px solid #eee"><div style="font-weight:600">${E(o.company||'(no company)')}${o.contact?` <span style="font-weight:400">· ${E(o.contact)}</span>`:''}</div><div style="color:#888;font-size:10.5px">${[o.tag,o.email,o.phone].filter(Boolean).map(E).join(' · ')}</div></div>`).join('')
+      : '<div style="padding:10px;color:#888">No sources on file yet. Add one on the Manufacturer page (Source Company / Source Contact).</div>'; };
+  pop.innerHTML='<div style="padding:6px;border-bottom:1px solid #e2e2e2;background:#f4f4f4"><input id="vpo-src-q" placeholder="Search sources…" style="width:100%;box-sizing:border-box;padding:4px 7px;border:1px solid #ccc;border-radius:3px;font:inherit;font-size:12px" /></div><div id="vpo-src-list" style="overflow:auto">'+rows('')+'</div>';
+  document.body.appendChild(pop);
+  const x=(ev&&ev.clientX)||200, y=((ev&&ev.clientY)||200)+8;
+  pop.style.left=Math.max(8,Math.min(x, window.innerWidth-pop.offsetWidth-12))+'px';
+  pop.style.top=Math.max(8,Math.min(y, window.innerHeight-pop.offsetHeight-12))+'px';
+  const q=document.getElementById('vpo-src-q'); q.focus(); q.oninput=()=>{ document.getElementById('vpo-src-list').innerHTML=rows(q.value); };
+  pop.addEventListener('click',e=>{ const r=e.target.closest('[data-i]'); if(!r) return; const o=opts[+r.dataset.i]; if(!o) return;
+    if(typeof pushUndo==='function') pushUndo('Choose PO source');
+    vpoForm.srcName=o.company||vpoForm.srcName||''; vpoForm.srcContact=o.contact||''; vpoForm.srcContactTel=o.phone||''; vpoForm.srcContactEmail=o.email||''; if(o.web) vpoForm.srcWeb=o.web;
+    pop.remove(); recalcVPO(); if(typeof ai3Toast==='function') ai3Toast('✓ Source set: '+(o.company||o.contact)); });
+  setTimeout(()=>{ document.addEventListener('mousedown', function off(e){ if(pop.isConnected && !pop.contains(e.target)){ pop.remove(); } if(!pop.isConnected) document.removeEventListener('mousedown',off); }); },10);
+}
 function vpoMatchVendor(){
   const name = (vpoForm.mfrName||'').trim();
   if(!name){ ai3Toast('Enter a Manufacturer name first, then Match Source.'); return; }
   const s = vpoFindVendorMatch(name);
   if(!s){
-    ai3Toast('No vendor in your directory matches “'+name+'”. Add it on the Sources page to auto-fill next time.', 4200);
+    ai3Toast('No vendor in your directory matches “'+name+'”. Add it on the Manufacturer page to auto-fill next time.', 4200);
     return;
   }
   // path → human label; pull each only when the PO field is currently blank
@@ -11758,9 +11979,11 @@ function vpoMatchVendor(){
     ['mfrTel',          (s.phone||'').trim(),        'phone'],
     ['mfrEmail',        (s.email||'').trim(),        'email'],
     ['mfrWeb',          (s.website||'').trim(),      'website'],
-    ['mfrContact',      (s.contact||'').trim(),      'contact'],
-    ['mfrContactEmail', (s.contactEmail||'').trim(), 'contact email'],
-    ['mfrContactTel',   (s.contactPhone||'').trim(), 'contact phone'],
+    ['srcName',         (s.srcCompany||'').trim(),   'source company'],
+    ['srcContact',      (s.contact||'').trim(),      'source contact'],
+    ['srcContactEmail', (s.contactEmail||'').trim(), 'source email'],
+    ['srcContactTel',   (s.contactPhone||'').trim(), 'source phone'],
+    ['srcWeb',          (s.srcWebsite||'').trim(),   'source website'],
     ['delivery',   s.lead ? (s.lead + (s.lead==1?' week':' weeks') + ' lead time') : '', 'lead time'],
   ];
   pushUndo('Match vendor to PO');
@@ -11771,32 +11994,25 @@ function vpoMatchVendor(){
   recalcVPO();
   const matchedDifferent = _vpoNormVendor(s.name)!==_vpoNormVendor(name);
   const who = matchedDifferent ? ' (matched “'+s.name+'”)' : '';
-  if(filled.length) ai3Toast('Filled '+filled.join(', ')+' from your Sources directory'+who+'.', 3600);
+  if(filled.length) ai3Toast('Filled '+filled.join(', ')+' from your Manufacturer directory'+who+'.', 3600);
   else ai3Toast('“'+s.name+'” is already in your directory — nothing was missing to fill'+who+'.', 3600);
 }
 
 function emailVPO(){
   const d = getVPOFormData();
-  const to = (d.mfrContactEmail || d.mfrEmail || '').trim();
-  const poNum    = currentVPOId ? (vendorPOs.find(v=>v.id===currentVPOId)||{poNum:''}).poNum : '';
-  const subject  = (poNum ? poNum + ' — ' : '') + 'Purchase Order' + (d.project ? ' | ' + d.project : '');
-  const itemLine = d.itemHeadline ? '\n    • ' + d.itemNum + ' ' + d.itemHeadline + (d.qty > 1 ? ' (Qty: ' + d.qty + ')' : '') : '';
-  const linkBlock = (function(){
-    const lines = (d.links||'').split('\n').map(l=>l.trim()).filter(Boolean);
-    if(!lines.length) return '';
-    const out = lines.map(l=>{ const lk=vpoParseLink(l); return lk ? '    • ' + (lk.label && lk.label!==lk.url ? lk.label + ': ' : '') + lk.url : ''; }).filter(Boolean).join('\n');
-    return out ? '\nReference Links:\n' + out + '\n' : '';
-  })();
+  const to = (d.srcContactEmail || d.mfrContactEmail || d.mfrEmail || '').trim();
+  const poNum    = currentVPOId ? (vendorPOs.find(v=>v.id===currentVPOId)||{poNum:''}).poNum : (d.poNum||'');
+  const poShort  = String(poNum||'').replace(/^\s*PO\s*/i,'').trim();          // "PO 2025-15-104" → "2025-15-104"
+  const mfr      = (d.mfrName || d.srcName || '').trim();
+  const rep      = (d.srcContact || d.mfrContact || '').trim().split(/\s+/)[0]; // first name of the rep
+  const proj     = projects.find(p=>p.name===d.project) || {};
+  const place    = (proj.location || d.shipCity || '').trim();
+  const subject  = 'ai3 Purchase Order' + (poShort ? ' ' + poShort : '') + (mfr ? ' ' + mfr : '');
   const body =
-    'Dear ' + (d.mfrContact || 'Team') + ',\n\n' +
-    'Please find attached our Purchase Order ' + (poNum || '') + ' for the following item(s):' +
-    itemLine + '\n\n' +
-    'Project: ' + (d.project || '') + '\n' +
-    'Delivery: ' + (d.delivery || 'Per quoted lead time') + '\n' +
-    'Sales Tax: ' + (d.salesTax === 'charge' ? 'Please charge sales tax' : d.salesTax === 'exempt' ? 'Tax exempt' : 'N/A') + '\n' +
-    linkBlock + '\n' +
-    'Please confirm receipt and acknowledgment of this order.\n\n' +
-    'Tag each item: ' + (poNum || '') + '\n\n' +
+    'Hi ' + (rep || 'Team') + ',\n\n' +
+    'Please see attached ai3 Purchase Order for ' + (d.project || 'the project') + (place ? ' located in ' + place : '') + '.\n\n' +
+    'We look forward to receiving the ' + (mfr || 'manufacturer') + ' invoice to provide payment.\n\n' +
+    'Please let us know if you need any additional information from us at this time.\n\n' +
     'Thank you,';
   // Open Outlook (the default mail app) directly and synchronously so the browser keeps the
   // click's user-gesture. Use Print / Save PDF first, then drag the PDF onto the draft.
@@ -12506,18 +12722,141 @@ function ensureBudgetTracker(projName){
   // into the tracker even if the tracker was created first. Only fills BLANK tracker
   // lead times — a value typed directly in the tracker is never overwritten.
   if(btSyncLeadTimesFromPA(projName) > 0) saveAll();
-  // Keep the tracker's fee / contingency / freight / tariff / tax % linked to the PA.
-  if(btSyncRatesFromPA(projName)) saveAll();
-  // Keep line items (qty / price / added items) linked to the PA too.
-  if(btSyncItemsFromPA(projName).changed) saveAll();
+  // Keep the tracker's % and line items linked to the PA(s) — unless locked.
+  const _syncR = btSyncRatesFromPA(projName), _syncI = btSyncItemsFromPA(projName);
+  if(_syncR || _syncI.changed) saveAll();
   return budgetTrackers[projName];
 }
 
-// ── Lock to PA ──────────────────────────────────────────────────────────────
-// Once real POs are being issued the tracker's actual prices move away from the PA.
-// Locking snapshots the PA's dollar amounts for procurement fee, contingency, freight,
-// tariff and tax (and the percentages), and the tracker shows those instead of
-// recalculating them from actual prices. While locked, the PA -> tracker syncs are off.
+// ── Lead time → weeks, for sorting ("6-8 Weeks" → 8, "10 days" → 1.4, "3 months" → 13) ──
+function leadWeeks(v){
+  const t = String(v==null?'':v).toLowerCase();
+  const m = t.match(/(\d+(?:\.\d+)?)(?:\s*(?:-|–|—|to)\s*(\d+(?:\.\d+)?))?/);
+  if(!m) return -1;                                   // blank / "Pending" → no lead time
+  const n = parseFloat(m[2] || m[1]);
+  if(/\bday|\bd\b/.test(t)) return n/7;
+  if(/month|\bmo\b/.test(t)) return n*4.33;
+  return n;                                           // weeks (default)
+}
+// Sort rows by lead time, longest first ('desc') or shortest first ('asc').
+// Rows with no lead time always go last. Works within each category.
+function btSortByLead(items, dir){
+  if(!dir) return items;
+  const out = []; let head = null, grp = [];
+  const flush = () => {
+    if(head) out.push(head);
+    out.push(...grp.map((r,i)=>[r,i]).sort((a,b)=>{
+      const x=leadWeeks(a[0].leadTime), y=leadWeeks(b[0].leadTime);
+      if(x<0 && y<0) return a[1]-b[1];
+      if(x<0) return 1; if(y<0) return -1;
+      return (dir==='desc' ? y-x : x-y) || a[1]-b[1];
+    }).map(p=>p[0]));
+    head = null; grp = [];
+  };
+  items.forEach(it => { if(it.isCategory){ flush(); head = it; } else grp.push(it); });
+  flush();
+  return out;
+}
+let btLeadSort = '';        // '' (as entered) → 'desc' (long first) → 'asc' (short first)
+function btToggleLeadSort(){
+  btLeadSort = btLeadSort==='' ? 'desc' : btLeadSort==='desc' ? 'asc' : '';
+  renderBTTable();
+}
+
+// ── PA -> tracker links ─────────────────────────────────────────────────────
+function btIsLocked(bt){ return !!(bt && bt.locked && bt.locked.on); }
+
+// Percentages: the tracker follows the project's first PA (the one it was seeded from).
+// Per-PA views take their own PA's percentages (see btApplyPAPcts). Skipped while locked.
+function btSyncRatesFromPA(projName){
+  const bt = budgetTrackers[projName];
+  if(!bt || btIsLocked(bt)) return false;
+  const pa = pas.find(p => p.project === projName && p.items && p.items.length) || pas.find(p => p.project === projName);
+  if(!pa) return false;
+  let changed = false;
+  [['feePct',25],['contPct',5],['freightPct',10],['tariffPct',5],['taxPct',8.9]].forEach(([k,d])=>{
+    const v = pa[k] ?? d;
+    if(bt[k] !== v){ bt[k] = v; changed = true; }
+  });
+  return changed;
+}
+
+// Line items: for EVERY PA on the project, bring its tracker rows (tagged paId) in line
+// with the PA. Matches by item number (or category + name when there is none). Never
+// touches payments, order numbers, status, vendor or anything else typed in the tracker.
+//  - PA Qty / PA Price (budgetQty / budgetPrice) always follow the PA.
+//  - Tracker qty / actual price follow the PA only if they still matched the old PA value.
+//  - Items on the PA that the tracker lacks are added to that PA's rows.
+//  - Items only in the tracker are left alone. Skipped while locked.
+function btSyncItemsFromPA(projName){
+  const out = {changed:false, updated:0, added:0};
+  const bt = budgetTrackers[projName];
+  if(!bt || !bt.items || btIsLocked(bt)) return out;
+  const projPAs = pas.filter(p => p.project === projName && p.items && p.items.length);
+  if(!projPAs.length) return out;
+  const firstId = String(projPAs[0].id);
+  const norm = v => String(v==null?'':v).trim().toLowerCase();
+  const keyOf = (it, cat) => it.itemNum && String(it.itemNum).trim() ? 'n:'+norm(it.itemNum) : 'c:'+norm(cat)+'|'+norm(it.name);
+  const owner = it => (it.paId==null || it.paId==='') ? firstId : String(it.paId);   // legacy rows -> seed PA
+  let nextId = Math.max(0, ...bt.items.map(i => i.id||0)) + 1;
+
+  projPAs.forEach(pa => {
+    const pid = String(pa.id);
+    const mine = () => bt.items.filter(i => owner(i) === pid);
+    const index = {}, catIndex = {};
+    let tcat = '';
+    mine().forEach(it => {
+      if(it.isCategory){ tcat = it.name || it.category || ''; catIndex[norm(tcat)] = it; return; }
+      const k = keyOf(it, tcat); if(!(k in index)) index[k] = it;
+    });
+    let anchor = null;
+    const insertAfter = (row) => {
+      row.paId = pa.id;
+      let at;
+      if(anchor) at = bt.items.indexOf(anchor) + 1;
+      else { const m = mine(); at = m.length ? bt.items.indexOf(m[m.length-1]) + 1 : bt.items.length; }
+      bt.items.splice(at, 0, row);
+      anchor = row; out.added++; out.changed = true;
+    };
+    let pcat = '';
+    pa.items.forEach(it => {
+      if(it.isCategory){
+        pcat = it.name || '';
+        const ex = catIndex[norm(pcat)];
+        if(ex){ anchor = ex; return; }
+        const c = {id:nextId++, category:pcat, itemNum:'', name:pcat, vendor:'', description:'', qty:0, estPrice:0,
+          leadTime:'', isCategory:true, orderNo:'', amtPaid:0, paymentType:'', taxPaid:0, freightPaid:0,
+          datePaid:'', budgetQty:0, budgetPrice:0, contingencyUsed:0, statusRemarks:''};
+        insertAfter(c); catIndex[norm(pcat)] = c; return;
+      }
+      const k = keyOf(it, pcat), tr = index[k];
+      const q = parseFloat(it.qty)||0, pr = parseFloat(it.price)||0;
+      if(tr){
+        const oq = parseFloat(tr.budgetQty)||0, op = parseFloat(tr.budgetPrice)||0;
+        if(oq !== q || op !== pr){
+          if((parseFloat(tr.qty)||0) === oq)      tr.qty = q;
+          if((parseFloat(tr.estPrice)||0) === op) tr.estPrice = pr;
+          tr.budgetQty = q; tr.budgetPrice = pr;
+          out.updated++; out.changed = true;
+        }
+        anchor = tr;
+      } else {
+        const n = {id:nextId++, category:'', itemNum:it.itemNum||'', name:it.name||'', vendor:it.vendor||'',
+          description:it.description||'', qty:q, estPrice:pr, leadTime:it.leadTime||'', isCategory:false,
+          orderNo:'', amtPaid:0, paymentType:'', taxPaid:0, freightPaid:0, datePaid:'',
+          budgetQty:q, budgetPrice:pr, contingencyUsed:0, statusRemarks:''};
+        insertAfter(n); index[k] = n;
+      }
+    });
+  });
+  return out;
+}
+
+// ── Lock to PA (all PAs on the project) ─────────────────────────────────────
+// Once real POs are being issued the tracker's actual prices move away from the PAs.
+// Locking snapshots EACH PA's dollar amounts for procurement fee, contingency, freight,
+// tariff and tax (plus its percentages). A per-PA view shows that PA's frozen figures;
+// "All PAs" shows their sum. While locked the PA -> tracker syncs are off.
 function btPAAmounts(pa){
   const allItems = pa.items ? pa.items.filter(i=>!i.isCategory) : [];
   const sub = allItems.reduce((a,i)=>a+((i.costType==='excluded'?0:(i.qty||0)*(i.price||0))),0);
@@ -12530,9 +12869,24 @@ function btPAAmounts(pa){
   const freight = pa.freightOverride ?? ftBaseOf(pa.items,'price',pa.project)*freightPct;
   const tariff = pa.tariffOverride ?? goodsSub*tariffPct;
   const tax = pa.taxOverride ?? (ftBaseOf(pa.items,'price',pa.project)+freight)*taxPct;
-  return {fee, cont, freight, tariff, tax, goodsSub, sub};
+  return {fee, cont, freight, tariff, tax};
 }
-function btIsLocked(bt){ return !!(bt && bt.locked && bt.locked.on); }
+// The frozen amounts that apply to the view being shown (a PA id, or '' for All PAs), or null.
+function btLockFor(bt, view){
+  if(!btIsLocked(bt)) return null;
+  const L = bt.locked;
+  if(view) return L.pas ? (L.pas[view] || null) : L;
+  return L;
+}
+// A per-PA view uses that PA's own percentages (frozen ones when locked). `bt` must be a copy.
+function btApplyPAPcts(bt, view){
+  if(!view) return;
+  const L = btIsLocked(bt) && bt.locked.pas ? bt.locked.pas[view] : null;
+  const pa = pas.find(p => String(p.id) === String(view));
+  const src = L ? L : pa;
+  if(!src) return;
+  [['feePct',25],['contPct',5],['freightPct',10],['tariffPct',5],['taxPct',8.9]].forEach(([k,d])=>{ bt[k] = src[k] ?? d; });
+}
 function btToggleLock(){
   const projName = btCurrentProject;
   const bt = budgetTrackers[projName];
@@ -12541,106 +12895,21 @@ function btToggleLock(){
     if(!confirm('Unlock? Fees will go back to recalculating from the tracker\'s actual prices, and PA syncing resumes.')) return;
     bt.locked.on = false;
   } else {
-    const pa = pas.find(p => p.project === projName && p.items && p.items.length);
-    if(!pa){ alert('No Purchase Authorization found for this project to lock to.'); return; }
-    const a = btPAAmounts(pa);
-    bt.feePct=pa.feePct??25; bt.contPct=pa.contPct??5; bt.freightPct=pa.freightPct??10;
-    bt.tariffPct=pa.tariffPct??5; bt.taxPct=pa.taxPct??8.9;
-    bt.locked = {on:true, at:new Date().toISOString(), paId:pa.id||'', paNum:pa.paNum||'',
-      fee:a.fee, cont:a.cont, freight:a.freight, tariff:a.tariff, tax:a.tax};
+    const list = pas.filter(p => p.project === projName && p.items && p.items.length);
+    if(!list.length){ alert('No Purchase Authorization found for this project to lock to.'); return; }
+    const L = {on:true, at:new Date().toISOString(), pas:{}, fee:0, cont:0, freight:0, tariff:0, tax:0};
+    list.forEach(pa => {
+      const a = btPAAmounts(pa);
+      L.pas[String(pa.id)] = {paNum:pa.paNum||'', feePct:pa.feePct??25, contPct:pa.contPct??5, freightPct:pa.freightPct??10,
+        tariffPct:pa.tariffPct??5, taxPct:pa.taxPct??8.9, fee:a.fee, cont:a.cont, freight:a.freight, tariff:a.tariff, tax:a.tax};
+      ['fee','cont','freight','tariff','tax'].forEach(k => L[k] += a[k]);
+    });
+    const f = list[0];
+    bt.feePct=f.feePct??25; bt.contPct=f.contPct??5; bt.freightPct=f.freightPct??10; bt.tariffPct=f.tariffPct??5; bt.taxPct=f.taxPct??8.9;
+    bt.locked = L;
   }
   DB.save('fp11_bt', budgetTrackers);
   renderBTTable();
-}
-
-// Bring a project's tracker line items in line with its PA. Matches by item number
-// (or category + name when there is no item number). Never touches payments, order
-// numbers, status, vendor or anything else entered in the tracker.
-//  - PA Qty / PA Price columns (budgetQty / budgetPrice) always follow the PA.
-//  - Tracker qty / actual price follow the PA only if the tracker still matched the
-//    old PA value (i.e. nobody overrode it in the tracker).
-//  - Items on the PA that the tracker lacks are added, next to their PA neighbour.
-//  - Items only in the tracker are left alone.
-function btSyncItemsFromPA(projName){
-  const out = {changed:false, updated:0, added:0};
-  const bt = budgetTrackers[projName];
-  if(!bt || !bt.items) return out;
-  if(bt.locked && bt.locked.on) return out;     // frozen to the PA — don't touch
-  const pa = pas.find(p => p.project === projName && p.items && p.items.length);
-  if(!pa) return out;
-  const norm = v => String(v==null?'':v).trim().toLowerCase();
-  const keyOf = (it, cat) => it.itemNum && String(it.itemNum).trim()
-      ? 'n:' + norm(it.itemNum)
-      : 'c:' + norm(cat) + '|' + norm(it.name);
-  // Index tracker items by key, tracking the category each sits under
-  const index = {};
-  let tcat = '';
-  bt.items.forEach(it => {
-    if(it.isCategory){ tcat = it.name || it.category || ''; return; }
-    const k = keyOf(it, tcat);
-    if(!(k in index)) index[k] = it;
-  });
-  const catIndex = {};
-  bt.items.forEach(it => { if(it.isCategory) catIndex[norm(it.name||it.category)] = it; });
-  let nextId = Math.max(0, ...bt.items.map(i => i.id||0)) + 1;
-  let pcat = '';
-  let anchor = null; // tracker item that the next added PA item goes after
-  pa.items.forEach(it => {
-    if(it.isCategory){
-      pcat = it.name || '';
-      const existing = catIndex[norm(pcat)];
-      if(existing){ anchor = existing; }
-      else {
-        const c = {id:nextId++, category:pcat, itemNum:'', name:pcat, vendor:'', description:'', qty:0, estPrice:0,
-          leadTime:'', isCategory:true, orderNo:'', amtPaid:0, paymentType:'', taxPaid:0, freightPaid:0,
-          datePaid:'', budgetQty:0, budgetPrice:0, contingencyUsed:0, statusRemarks:''};
-        const at = anchor ? bt.items.indexOf(anchor) + 1 : bt.items.length;
-        bt.items.splice(at, 0, c);
-        catIndex[norm(pcat)] = c; anchor = c; out.added++; out.changed = true;
-      }
-      return;
-    }
-    const k = keyOf(it, pcat);
-    const tr = index[k];
-    const q = parseFloat(it.qty)||0, pr = parseFloat(it.price)||0;
-    if(tr){
-      const oq = parseFloat(tr.budgetQty)||0, op = parseFloat(tr.budgetPrice)||0;
-      if(oq !== q || op !== pr){
-        if((parseFloat(tr.qty)||0) === oq)      tr.qty = q;
-        if((parseFloat(tr.estPrice)||0) === op) tr.estPrice = pr;
-        tr.budgetQty = q; tr.budgetPrice = pr;
-        out.updated++; out.changed = true;
-      }
-      anchor = tr;
-    } else {
-      const n = {id:nextId++, category:'', itemNum:it.itemNum||'', name:it.name||'', vendor:it.vendor||'',
-        description:it.description||'', qty:q, estPrice:pr, leadTime:it.leadTime||'', isCategory:false,
-        orderNo:'', amtPaid:0, paymentType:'', taxPaid:0, freightPaid:0, datePaid:'',
-        budgetQty:q, budgetPrice:pr, contingencyUsed:0, statusRemarks:''};
-      const at = anchor ? bt.items.indexOf(anchor) + 1 : bt.items.length;
-      bt.items.splice(at, 0, n);
-      index[k] = n; anchor = n; out.added++; out.changed = true;
-    }
-  });
-  return out;
-}
-
-// Copy the percentages from a project's Purchase Authorization into its tracker, so a
-// change to tariff % or tax % on the PA shows up in the Procurement Tracker. Uses the
-// same PA the tracker is seeded from (first PA with items). Tracker % are not editable
-// in the tracker itself, so this is safe to run every time. Returns true if anything changed.
-function btSyncRatesFromPA(projName){
-  const bt = budgetTrackers[projName];
-  if(!bt) return false;
-  if(bt.locked && bt.locked.on) return false;   // frozen to the PA — don't touch
-  const pa = pas.find(p => p.project === projName && p.items && p.items.length) || pas.find(p => p.project === projName);
-  if(!pa) return false;
-  let changed = false;
-  [['feePct',25],['contPct',5],['freightPct',10],['tariffPct',5],['taxPct',8.9]].forEach(([k,d])=>{
-    const v = pa[k] ?? d;
-    if(bt[k] !== v){ bt[k] = v; changed = true; }
-  });
-  return changed;
 }
 
 // Pull lead times from a project's PA(s) into its tracker, matched by item number.
@@ -12735,6 +13004,7 @@ function renderBTTable(){
   const bt = (typeof btViewTracker==='function') ? btViewTracker(projName, _btPAView) : budgetTrackers[projName];
   if(_btPAView && !bt.items.length){ document.getElementById('bt-stats').innerHTML=''; document.getElementById('bt-table-wrap').innerHTML = btEmptyPAView(projName,_btPAView); return; }
   const _btMultiPA = (typeof btProjectPAs==='function') && btProjectPAs(projName).length>1 && !_btPAView;
+  if(_btPAView) btApplyPAPcts(bt, _btPAView);   // bt is a per-view copy here
   const catFilter = document.getElementById('bt-category-filter').value;
   const statusFilter = document.getElementById('bt-status-filter').value;
   const proj = projects.find(p=>p.name===projName);
@@ -12763,7 +13033,7 @@ function renderBTTable(){
   // Fee and contingency on goods only (never installation); freight and tax also exclude art
   const _btR = feeRules(projName);
   const ftSubtotal = _btR.artNoFT ? goodsItems.filter(i=>!isArtLine(i,i._cat)).reduce((a,i)=>a+(i.qty||0)*(i.estPrice||0), 0) : goodsSubtotal;
-  const _lk = btIsLocked(bt) ? bt.locked : null;   // frozen to the PA's dollar amounts
+  const _lk = btLockFor(bt, _btPAView);   // frozen to the PA's dollar amounts (null if not locked)
   const feeAmt     = _lk ? _lk.fee     : goodsSubtotal * feeP;
   const contAmt    = _lk ? _lk.cont    : (_btR.contGoodsOnly ? goodsSubtotal : paSubtotal) * contP;
   const freightAmt = _lk ? _lk.freight : ftSubtotal * freightP;
@@ -12794,8 +13064,8 @@ function renderBTTable(){
 
   const _lb = document.getElementById('bt-lock-btn');
   if(_lb){
-    const on = btIsLocked(bt);
-    _lb.textContent = on ? '🔒 Locked to ' + (bt.locked.paNum||'PA') : '🔓 Lock to PA';
+    const on = btIsLocked(bt), n = on && bt.locked.pas ? Object.keys(bt.locked.pas).length : 0;
+    _lb.textContent = on ? '🔒 Locked to PA' + (n>1 ? 's ('+n+')' : '') : '🔓 Lock to PAs';
     _lb.className = 'btn btn-sm' + (on ? ' btn-primary' : '');
   }
   document.getElementById('bt-stats').innerHTML = [
@@ -13017,7 +13287,7 @@ function renderBTTable(){
         <th style="${THR};width:60px">Actual Price</th>
         ${showDisc?`<th style="${THR};width:60px">List Price</th><th style="${THR};width:56px">Discount %</th>`:''}
         <th style="${THR};width:68px">Extension</th>
-        <th style="${THL};width:92px">Order No.<div style="font-weight:400;font-size:9px;color:var(--text3)">+ lead time</div></th>
+        <th style="${THL};width:92px;cursor:pointer;user-select:none" onclick="btToggleLeadSort()" title="Click to sort by lead time: longest first, shortest first, then back to the original order">Order No.<span style="color:var(--accent2);font-size:10px">${btLeadSort==='desc'?' ▼':btLeadSort==='asc'?' ▲':''}</span><div style="font-weight:400;font-size:9px;color:var(--text3)">+ lead time${btLeadSort==='desc'?' · long first':btLeadSort==='asc'?' · short first':''}</div></th>
         <th style="${THR};width:80px">Balance Due</th>
         <th style="${THL};padding:7px 8px">${paymentsHead}</th>
         <th style="${THR};width:38px">PA Qty</th>
@@ -13041,6 +13311,22 @@ function renderBTTable(){
     });
   }
 
+  // Apply area filter — a line's area is its own location, else its PO's Area, else the PA / budget line's
+  { const asel=document.getElementById('bt-area-filter');
+    if(asel){
+      const n=v=>String(v||'').trim().toLowerCase();
+      const poA={}; (typeof vendorPOs!=='undefined'?vendorPOs:[]).forEach(v=>{ if(v.project===projName&&v.itemNum&&String(v.itemLocation||'').trim()&&!poA[n(v.itemNum)]) poA[n(v.itemNum)]=String(v.itemLocation).trim(); });
+      const lk=(typeof vpoAreaLookup==='function')?vpoAreaLookup(projName):{};
+      const areaOf=it=>String(it.location||'').trim()||poA[n(it.itemNum)]||lk[n(it.itemNum)]||'';
+      const areas=[...new Set(bt.items.filter(i=>!i.isCategory).map(areaOf).filter(Boolean))].sort((x,y)=>x.localeCompare(y,undefined,{numeric:true}));
+      const cur=asel.value;
+      asel.innerHTML='<option value="">All Areas</option>'+areas.map(a=>`<option ${a===cur?'selected':''}>${escHtml(a)}</option>`).join('')+`<option value="__none__" ${cur==='__none__'?'selected':''}>No area assigned</option>`;
+      if(cur && cur!=='__none__' && !areas.includes(cur)) asel.value='';
+      const af=asel.value;
+      if(af) visibleItems = visibleItems.filter(item=> item.isCategory || (af==='__none__' ? !areaOf(item) : areaOf(item)===af));
+      if(af) visibleItems = visibleItems.filter((item,ix,arr)=> !item.isCategory || (arr[ix+1] && !arr[ix+1].isCategory));
+    } }
+
   // Apply status filter
   if(statusFilter){
     visibleItems = visibleItems.filter(item=>{
@@ -13052,6 +13338,8 @@ function renderBTTable(){
       return item.itemStatus===statusFilter;
     });
   }
+
+  if(btLeadSort) visibleItems = btSortByLead(visibleItems, btLeadSort);
 
   let catSubtotal = 0, catPaid = 0;
 
@@ -13805,7 +14093,7 @@ function printBudgetTracker(){
         tariffP=(bt.tariffPct||0)/100, taxP=bt.taxPct/100;
   const _prR=feeRules(projName);
   const _ftS=_prR.artNoFT ? goodsItems.filter(i=>!isArtLine(i,i._cat)).reduce((a,i)=>a+(i.qty||0)*(i.estPrice||0),0) : goodsSubtotal;
-  const _lk = btIsLocked(bt) ? bt.locked : null;
+  const _lk = btLockFor(bt, '');
   const feeAmt=_lk?_lk.fee:goodsSubtotal*feeP, contAmt=_lk?_lk.cont:(_prR.contGoodsOnly?goodsSubtotal:paSubtotal)*contP,
         freightAmt=_lk?_lk.freight:_ftS*freightP, tariffAmt=_lk?_lk.tariff:goodsSubtotal*tariffP,
         taxAmt=_lk?_lk.tax:(_ftS+freightAmt)*taxP;
@@ -15826,6 +16114,7 @@ const SB_STATE = [
   {k:'libsaved',   ls:'fp11_libsaved',   get:()=>librarySaved,   set:v=>{librarySaved=v&&typeof v==='object'?v:{};}, render:()=>{ const _p=document.getElementById('page-sourcing'); if(_p&&_p.classList.contains('active')&&typeof renderSourcing==='function') renderSourcing(); }},
   {k:'libown',     ls:'fp11_libown',     get:()=>libraryOwn,     set:v=>{libraryOwn=Array.isArray(v)?v:[];}, render:()=>{ const _p=document.getElementById('page-library'); if(_p&&_p.classList.contains('active')&&typeof libRender==='function') libRender(); }},
   {k:'closeouts',  ls:'fp11_closeouts',  get:()=>closeOuts,      set:v=>{closeOuts=v;},      render:()=>{}},
+  {k:'itemsched',  ls:'fp11_itemsched',  get:()=>itemSchedules,  set:v=>{itemSchedules=(v&&typeof v==='object')?v:{};}, render:()=>{ const _p=document.getElementById('page-item-schedule'); if(_p&&_p.classList.contains('active')&&typeof renderItemSchedule==='function') renderItemSchedule(); }},
   {k:'specs',      ls:'fp11_specs',      get:()=>specBooks,      set:v=>{specBooks=v;},      render:()=>{ if(document.getElementById('spec-dashboard')) renderSpecProjectDashboard(); else if(document.getElementById('spec-items-wrap')||document.getElementById('spec-table')) renderSpecifications(); }},
   {k:'invledger',  ls:'fp11_invledger',  get:()=>invoiceLedger,  set:v=>{invoiceLedger=Array.isArray(v)?v:[];}, render:()=>{ const _p=document.getElementById('page-invoice-register'); if(_p&&_p.classList.contains('active')&&typeof renderInvoiceRegister==='function') renderInvoiceRegister(); }},
   {k:'submittals', ls:'fp11_submittals', get:()=>submittalLog,   set:v=>{submittalLog=Array.isArray(v)?v:[];},  render:()=>{ const _p=document.getElementById('page-submittal-log'); if(_p&&_p.classList.contains('active')&&typeof renderSubmittalLog==='function') renderSubmittalLog(); }},
@@ -19524,7 +19813,7 @@ document.addEventListener('wheel', function(e){
 <script src="cleanup.js?v=1789494623914"></script>
 <script src="backup.js?v=1789494623914"></script>
 <script src="autofill.js?v=1789494623914"></script>
-<script src="vendor-fill.js?v=1789494623914"></script>
+<script src="vendor-fill.js?v=1796940000000"></script>
 <script src="contacts.js?v=1789494623914"></script>
 <script src="contacts-companies.js?v=1789494623914"></script>
 <script src="manufacturers.js?v=1789494623914"></script>
@@ -19588,6 +19877,352 @@ var STEVE_BUILD='2026-11-23T16:00:10.795Z';
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ show(); }); else show();
   setTimeout(check,5000); setInterval(check,10*60*1000);
 })();
+</script>
+<script>
+// ============================================================================
+// ITEM SCHEDULE — every item on a project (all PAs + the Procurement Tracker),
+// laid out like the PA: Item # · Image · Description · Qty · Notes. No pricing.
+// Notes and any photos added here are saved per project in itemSchedules
+// (synced like the other collections, key 'itemsched').
+// ============================================================================
+(function(){
+  const norm = v => String(v==null?'':v).trim().toLowerCase().replace(/\s+/g,' ');
+  // One line per item number (names often differ slightly between a PA and the tracker);
+  // lines without an item number are matched by name.
+  const keyOf = it => norm(it.itemNum) ? norm(it.itemNum) : '|'+norm(it.name);
+  let isGroup = 'category';   // 'category' | 'area'
+  // Image frame size per project (S/M/L) and per-image crop: fit (contain|cover), zoom, focus x/y (%).
+  const IS_SIZES = { S:80, M:110, L:150, XL:200 };
+  let isAdjKey = null;
+  function adjOf(proj, key){ const a = store(proj).imgAdj[key] || {}; return { fit:a.fit==='cover'?'cover':'contain', z:+a.z||1, x:(a.x==null?50:+a.x), y:(a.y==null?50:+a.y) }; }
+  function imgStyle(a){ return `position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:${a.fit};object-position:${a.x}% ${a.y}%;transform:scale(${a.z});transform-origin:${a.x}% ${a.y}%;display:block`; }
+
+  function store(proj){
+    if(!itemSchedules[proj]) itemSchedules[proj] = { notes:{}, photos:{} };
+    const s = itemSchedules[proj];
+    if(!s.notes) s.notes = {}; if(!s.photos) s.photos = {}; if(!s.imgAdj) s.imgAdj = {}; if(!s.imgSize) s.imgSize = 'M'; if(!s.hidden) s.hidden = {}; if(!s.show) s.show = {};
+    return s;
+  }
+  function save(){ try{ DB.save('fp11_itemsched', itemSchedules); }catch(e){} }
+
+  // Collect every item on the project: all PAs (the ORIGINAL FULL reference copy is
+  // skipped when numbered PAs exist), then any Procurement Tracker lines not on a PA.
+  function collect(proj){
+    const projPAs = (typeof pas!=='undefined'?pas:[]).filter(p=>p.project===proj);
+    const numbered = projPAs.filter(p=>!p.isOriginalFull);
+    const useP = (numbered.length?numbered:projPAs).slice().sort((a,b)=>(a.paSeq||999)-(b.paSeq||999));
+    const bt = (typeof budgetTrackers!=='undefined' && budgetTrackers[proj]) ? budgetTrackers[proj] : null;
+    const btByKey = {};
+    if(bt && bt.items) bt.items.forEach(it=>{ if(!it.isCategory && (it.name||it.itemNum)) btByKey[keyOf(it)] = it; });
+
+    const map = {}, order = [];
+    const add = (it, cat, src) => {
+      if(it.isCategory || !(String(it.name||'').trim() || String(it.itemNum||'').trim())) return;
+      const k = keyOf(it);
+      let row = map[k];
+      if(!row){
+        row = map[k] = { key:k, itemNum:it.itemNum||'', name:it.name||'', description:it.description||'',
+          vendor:it.vendor||'', qty:parseFloat(it.qty)||0, location:it.location||'', category:cat||'',
+          itemNote:it.notes||'', photo:it.photo||'', sources:[] };
+        order.push(row);
+      } else {
+        row.qty = Math.max(row.qty, parseFloat(it.qty)||0);
+        if(!row.description && it.description) row.description = it.description;
+        if(!row.location && it.location) row.location = it.location;
+        if(!row.itemNote && it.notes) row.itemNote = it.notes;
+        if(!row.photo && it.photo) row.photo = it.photo;
+      }
+      if(src && row.sources.indexOf(src)<0) row.sources.push(src);
+    };
+    useP.forEach(pa=>{
+      let cat='';
+      (pa.items||[]).forEach(it=>{ if(it.isCategory){ cat=it.name||''; return; } add(it, cat, pa.isOriginalFull?'Original PA':(pa.paSeq?'PA '+pa.paSeq:(pa.paNum||'PA'))); });
+    });
+    if(bt && bt.items){
+      let cat='';
+      bt.items.forEach(it=>{ if(it.isCategory){ cat=it.name||''; return; } add(it, it.category||cat, 'Tracker'); });
+    }
+    // Tracker is the record of what was ordered: its qty and photo win when the item is there.
+    order.forEach(r=>{ const t=btByKey[r.key]; if(t){ if(parseFloat(t.qty)) r.qty=parseFloat(t.qty); if(t.photo) r.photo=t.photo; } });
+    // No tracker photo? Use the picture on the item's source PO (imported workbooks put them there).
+    const pov = (typeof vendorPOs!=='undefined'?vendorPOs:[]).filter(v=>v.project===proj && v.itemNum);
+    const poBy = {}; pov.forEach(v=>{ poBy[norm(v.itemNum)] = poBy[norm(v.itemNum)] || v; });
+    order.forEach(r=>{ if(r.photo || !r.itemNum) return;
+      const code=norm(r.itemNum), base=code.split(/[.\s]/)[0], own=poBy[code], par=poBy[base];
+      r.photo = (code!==base) ? ((own&&(own.imgSwatch||own.imgProduct))||(par&&par.imgSwatch)||'') : ((own&&(own.imgProduct||(own.imgProducts||[])[0]||own.imgSwatch))||''); });
+    const st = store(proj);
+    order.forEach(r=>{ if(st.photos[r.key]) r.photo = st.photos[r.key]; });
+    return { rows:order, paCount:useP.length, hasTracker:!!(bt&&bt.items&&bt.items.length) };
+  }
+
+  function groups(rows){
+    const g = [], m = {};
+    rows.forEach(r=>{
+      const name = isGroup==='area' ? (String(r.location||'').trim()||'No area assigned') : (String(r.category||'').trim()||'Other');
+      if(!m[name]){ m[name] = { name, list:[] }; g.push(m[name]); }
+      m[name].list.push(r);
+    });
+    ['No area assigned','Other'].forEach(n=>{ const i=g.findIndex(x=>x.name===n); if(i>=0&&i<g.length-1) g.push(g.splice(i,1)[0]); });
+    return g;
+  }
+
+  function descLines(r){
+    const lines = String(r.description||'').split('\n').map(s=>s.trim()).filter(Boolean);
+    if(r.vendor && !lines.some(l=>norm(l).indexOf(norm(r.vendor))>=0)) lines.push(r.vendor);
+    return lines;
+  }
+  // Split the description into manufacturer text and product / model text so each can be turned off.
+  // "ISA International, 1441 Blake Arm Bar Stool" → mfr "ISA International" + detail "1441 Blake Arm Bar Stool".
+  function descParts(r){
+    const v = norm(r.vendor), out = [];
+    descLines(r).forEach(l=>{
+      const nl = norm(l);
+      if(v && nl===v){ out.push({t:l, k:'mfr'}); return; }
+      if(v && nl.indexOf(v)===0){
+        const rest = l.slice(String(r.vendor).trim().length).replace(/^\s*[,\-–—:|]\s*/,'');
+        if(rest && rest.length < l.length){ out.push({t:l.slice(0, l.length-rest.length).replace(/[\s,\-–—:|]+$/,''), k:'mfr'}); out.push({t:rest, k:'detail'}); return; }
+      }
+      out.push({t:l, k:'detail'});
+    });
+    return out;
+  }
+  const IS_SHOW_KEYS = [['image','Image'],['name','Item name'],['detail','Product / model'],['mfr','Manufacturer'],['qty','Qty'],['notes','Notes']];
+  function showOf(proj){ const sh = store(proj).show; const o={}; IS_SHOW_KEYS.forEach(([k])=>o[k]=sh[k]!==false); return o; }
+  let isShowHidden = true;   // on screen: list hidden items (greyed) so they can be brought back
+  function noteOf(proj, r){
+    const st = store(proj);
+    return (st.notes[r.key]!=null) ? st.notes[r.key] : (r.itemNote||'');
+  }
+
+  // Build the document. editable=true → screen (notes boxes, add-photo); false → print.
+  function buildDoc(proj, editable){
+    const p = projects.find(x=>x.name===proj) || {};
+    const { rows } = collect(proj);
+    const E = s=>escHtml(s==null?'':String(s));
+    const LOGO = document.querySelector('.logo img') ? document.querySelector('.logo img').src : '';
+    const client = (p.client && p.client!==proj) ? p.client : '';
+    const today = new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+    const FR = IS_SIZES[store(proj).imgSize] || IS_SIZES.M;
+    const imgCell = r => {
+      const src = r.photo ? (editable ? sbImgAttrs(r.photo) : `src="${String(sbSignedSrc(r.photo)||r.photo).replace(/"/g,'&quot;')}"`) : '';
+      const k = encodeURIComponent(r.key);
+      if(r.photo){
+        const a = adjOf(proj, r.key);
+        const frame = `<div class="is-frame" data-key="${k}" ${editable?`title="Drag to position · scroll to zoom · click to adjust"`:''} style="position:relative;width:${FR}px;height:${FR}px;margin:0 auto;overflow:hidden;background:#fff;${editable?`cursor:grab;touch-action:none;user-select:none;${isAdjKey===r.key?'outline:2px solid #3F606D;outline-offset:1px;':''}`:''}">`
+          + `<img ${src} alt="${E(r.name)}" style="${imgStyle(a)}" /></div>`;
+        if(!editable) return frame;
+        const open = isAdjKey===r.key;
+        const sl = (lbl,prop,min,max,step,val,suffix) => `<label style="display:flex;align-items:center;gap:5px;font-size:10px;color:#555;margin:3px 0">${lbl}<input type="range" min="${min}" max="${max}" step="${step}" value="${val}" oninput="isAdj('${k}','${prop}',this.value)" onchange="isAdjSave()" aria-label="${lbl}" style="flex:1;min-width:0;width:100%" /></label>`;
+        return frame + `<div class="no-print" style="text-align:center;margin-top:3px;font-size:10px">`
+          + `<button type="button" onclick="isAdjOpen('${k}')" style="font-size:10px;border:none;background:none;color:#3F606D;cursor:pointer;padding:0;font-weight:${open?'700':'400'}">${open?'Done':'Adjust'}</button>`
+          + ` · <button type="button" onclick="isPhotoUpload('${k}')" style="font-size:10px;border:none;background:none;color:#3F606D;cursor:pointer;padding:0">Replace</button>`
+          + (store(proj).photos[r.key]?` · <button type="button" onclick="isPhotoRemove('${k}')" style="font-size:10px;border:none;background:none;color:#999;cursor:pointer;padding:0">Remove</button>`:'')
+          + `</div>`
+          + (open ? `<div class="no-print" style="margin-top:5px;padding:6px 7px;border:1px solid #ddd;border-radius:4px;background:#fafafa;text-align:left">
+              <div style="display:flex;gap:4px;margin-bottom:4px">
+                <button type="button" onclick="isAdj('${k}','fit','contain');isAdjSave(true)" style="flex:1;font-size:10px;padding:2px 0;border:1px solid #ccc;border-radius:3px;cursor:pointer;background:${a.fit!=='cover'?'#3F606D':'#fff'};color:${a.fit!=='cover'?'#fff':'#333'}">Fit</button>
+                <button type="button" onclick="isAdj('${k}','fit','cover');isAdjSave(true)" style="flex:1;font-size:10px;padding:2px 0;border:1px solid #ccc;border-radius:3px;cursor:pointer;background:${a.fit==='cover'?'#3F606D':'#fff'};color:${a.fit==='cover'?'#fff':'#333'}">Fill</button>
+              </div>
+              ${sl('Zoom','z',1,4,0.05,a.z)}
+              ${sl('Left/Right','x',0,100,1,a.x)}
+              ${sl('Up/Down','y',0,100,1,a.y)}
+              <div style="font-size:9.5px;color:#888;margin-top:3px;line-height:1.3">Tip: drag the image to place it; scroll over it to zoom.</div>
+              <button type="button" onclick="isAdjReset('${k}')" style="font-size:10px;border:none;background:none;color:#999;cursor:pointer;padding:0;margin-top:2px">Reset</button>
+            </div>` : '');
+      }
+      return editable
+        ? `<button type="button" onclick="isPhotoUpload('${k}')" style="width:${FR}px;height:${Math.round(FR*0.76)}px;border:1px dashed #bbb;border-radius:3px;background:#fafafa;color:#888;font-size:10.5px;cursor:pointer;font-family:inherit">+ Add image</button>`
+        : '';
+    };
+    const SH = showOf(proj), HID = store(proj).hidden;
+    const ncol = 2 + (SH.image?1:0) + (SH.qty?1:0) + (SH.notes?1:0);
+    const shownRows = rows.filter(r=>!HID[r.key]);
+    let body = '';
+    groups(rows).forEach(g=>{
+      const list = g.list.filter(r=> !HID[r.key] || (editable && isShowHidden));
+      if(!list.length) return;
+      const nShown = g.list.filter(r=>!HID[r.key]).length;
+      body += `<tr><td colspan="${ncol}" style="padding:8px 10px 5px;font-weight:700;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;background:#f2f2f2;border-top:1.5px solid #999;border-bottom:1px solid #ccc;-webkit-print-color-adjust:exact;print-color-adjust:exact">${E(g.name)} <span style="font-weight:400;letter-spacing:0;text-transform:none;color:#777">(${nShown})</span></td></tr>`;
+      list.forEach(r=>{
+        const hid = !!HID[r.key];
+        const k = encodeURIComponent(r.key);
+        const note = noteOf(proj, r);
+        const noteCell = editable
+          ? `<textarea aria-label="Notes for ${E(r.itemNum||r.name)}" data-key="${k}" oninput="isAutoGrow(this)" onchange="isNoteSave(this)" placeholder="Add notes" rows="2" style="width:100%;box-sizing:border-box;border:1px solid #ddd;border-radius:3px;padding:5px 6px;font:inherit;font-size:11.5px;line-height:1.4;resize:vertical;background:#fffdf6">${E(note)}</textarea>`
+          : E(note).replace(/\n/g,'<br>');
+        const parts = descParts(r).filter(pt=> pt.k==='mfr' ? SH.mfr : SH.detail);
+        const hideBtn = editable ? `<div class="no-print" style="margin-top:6px"><button type="button" onclick="isToggleHide('${k}')" style="font-size:10px;font-family:inherit;border:1px solid ${hid?'#3F606D':'#ddd'};background:${hid?'#3F606D':'#fff'};color:${hid?'#fff':'#777'};border-radius:10px;padding:1px 8px;cursor:pointer" title="${hid?'Show this item again':'Hide this item from the schedule and the PDF'}">${hid?'Hidden · Show':'Hide'}</button></div>` : '';
+        body += `<tr style="vertical-align:top;border-bottom:1px solid #e5e5e5;page-break-inside:avoid;break-inside:avoid;${hid?'opacity:.38;background:repeating-linear-gradient(135deg,#fafafa 0 8px,#f2f2f2 8px 16px);':''}">
+          <td style="padding:8px 8px;font-size:11px;color:#444;white-space:nowrap">${E(r.itemNum)}${hideBtn}</td>
+          ${SH.image?`<td style="padding:8px 8px;text-align:center">${imgCell(r)}</td>`:''}
+          <td style="padding:8px 8px;font-size:11.5px">${SH.name?`<div style="font-weight:600;margin-bottom:2px">${E(r.name)}</div>`:''}${parts.map(pt=>`<div style="font-size:10.5px;color:${pt.k==='mfr'?'#333':'#555'}">${E(pt.t)}</div>`).join('')}${(editable&&r.sources.length)?`<div class="no-print" style="font-size:9.5px;color:#999;margin-top:3px">${E(r.sources.join(' · '))}</div>`:''}</td>
+          ${SH.qty?`<td style="padding:8px 8px;font-size:11.5px;text-align:center">${r.qty?E(r.qty):''}</td>`:''}
+          ${SH.notes?`<td style="padding:8px 8px;font-size:11px;line-height:1.4">${noteCell}</td>`:''}
+        </tr>`;
+      });
+    });
+    if(!rows.length) body = `<tr><td colspan="${ncol}" style="padding:30px;text-align:center;color:#888;font-size:12px">No items yet. Items appear here from this project's Purchase Authorizations and Procurement Tracker.</td></tr>`;
+    return `<div style="font-family:'Source Sans 3','Helvetica Neue',Arial,sans-serif;color:#1a1a1a;${editable?'padding:36px 44px;max-width:1000px;margin:0 auto':''}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:14px;border-bottom:2.5px solid #1a1a1a;margin-bottom:16px">
+        <div>
+          ${client?`<div style="font-size:22px;font-weight:700;margin-bottom:2px">${E(client)}</div>`:''}
+          <div style="font-size:${client?'15':'22'}px;font-weight:700;margin-bottom:2px">${E(proj)}</div>
+          ${p.location?`<div style="font-size:11px;color:#666;margin-bottom:4px">${E(p.location)}</div>`:''}
+          <div style="font-size:13px;font-weight:600;margin-bottom:2px">FF&amp;E Item Schedule</div>
+          <div style="font-size:12px;color:#666">${E(today)} · ${shownRows.length} item${shownRows.length!==1?'s':''}</div>
+        </div>
+        ${LOGO?`<img src="${LOGO}" alt="ai3" style="height:44px;width:auto" />`:'<div style="font-weight:700;font-size:20px">ai3</div>'}
+      </div>
+      <table style="width:100%;border-collapse:collapse;table-layout:fixed">
+        <colgroup><col style="width:${editable?78:62}px">${SH.image?`<col style="width:${Math.max(FR+18, editable?150:0)}px">`:''}<col>${SH.qty?'<col style="width:52px">':''}${SH.notes?'<col style="width:30%">':''}</colgroup>
+        <thead><tr style="border-top:2px solid #1a1a1a;border-bottom:1px solid #1a1a1a">
+          <th style="padding:7px 8px;text-align:left;font-size:10.5px;font-weight:600">Item #</th>
+          ${SH.image?'<th style="padding:7px 8px;text-align:center;font-size:10.5px;font-weight:600">Image</th>':''}
+          <th style="padding:7px 8px;text-align:left;font-size:10.5px;font-weight:600">Description</th>
+          ${SH.qty?'<th style="padding:7px 8px;text-align:center;font-size:10.5px;font-weight:600">Qty</th>':''}
+          ${SH.notes?'<th style="padding:7px 8px;text-align:left;font-size:10.5px;font-weight:600">Notes</th>':''}
+        </tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+    </div>`;
+  }
+
+  function curProj(){ return (typeof activeProject!=='undefined' && activeProject) ? activeProject.name : ''; }
+
+  window.renderItemSchedule = function(){
+    const host = document.getElementById('page-item-schedule'); if(!host) return;
+    const proj = curProj();
+    if(!proj){ host.innerHTML = '<div style="padding:40px;color:var(--text3)">Open a project to see its Item Schedule.</div>'; return; }
+    const info = collect(proj);
+    const src = [info.paCount?info.paCount+' PA'+(info.paCount!==1?'s':''):'', info.hasTracker?'the Procurement Tracker':''].filter(Boolean).join(' and ');
+    host.innerHTML = `<div class="no-print" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;color:var(--text2)">
+        <span>Every item on this project${src?' from '+escHtml(src):''}. Images come from the Procurement Tracker; add or replace any here.</span>
+        <div style="order:9;flex-basis:100%;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:7px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm)">
+          <span style="font-weight:600;color:var(--text)">Show:</span>
+          ${(()=>{ const sh=showOf(proj); return IS_SHOW_KEYS.map(([k,l])=>`<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" ${sh[k]?'checked':''} onchange="isSetShow('${k}',this.checked)" /> ${l}</label>`).join(''); })()}
+          ${(()=>{ const n=Object.keys(store(proj).hidden).filter(k=>store(proj).hidden[k]).length; return `<span style="margin-left:auto;color:var(--text2)">${n} hidden item${n!==1?'s':''}${n?` · <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" ${isShowHidden?'checked':''} onchange="isSetShowHidden(this.checked)" /> list them here</label> · <button type="button" onclick="isUnhideAll()" style="border:none;background:none;color:var(--accent-ink);cursor:pointer;font:inherit;padding:0;text-decoration:underline">Show all</button>`:''}</span>`; })()}
+        </div>
+        <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px">Image size
+          <span style="display:inline-flex;border:1px solid var(--border2);border-radius:var(--radius-sm);overflow:hidden">${Object.keys(IS_SIZES).map(z=>`<button type="button" onclick="isSetSize('${z}')" aria-pressed="${store(proj).imgSize===z}" style="padding:4px 9px;font-size:11.5px;font-family:inherit;border:none;cursor:pointer;background:${store(proj).imgSize===z?'var(--accent)':'var(--surface)'};color:${store(proj).imgSize===z?'#fff':'var(--text2)'}">${z}</button>`).join('')}</span>
+        </span>
+        <span style="display:inline-flex;border:1px solid var(--border2);border-radius:var(--radius-sm);overflow:hidden">
+          <button type="button" onclick="isSetGroup('category')" style="padding:4px 10px;font-size:11.5px;font-family:inherit;border:none;cursor:pointer;background:${isGroup==='category'?'var(--accent)':'var(--surface)'};color:${isGroup==='category'?'#fff':'var(--text2)'}">By Category</button>
+          <button type="button" onclick="isSetGroup('area')" style="padding:4px 10px;font-size:11.5px;font-family:inherit;border:none;cursor:pointer;background:${isGroup==='area'?'var(--accent)':'var(--surface)'};color:${isGroup==='area'?'#fff':'var(--text2)'}">By Area</button>
+        </span>
+      </div>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)">${buildDoc(proj, true)}</div>`;
+    host.querySelectorAll('textarea[data-key]').forEach(isAutoGrow);
+    if(typeof sbHydrateImages==='function') sbHydrateImages(host);
+  };
+
+  window.isSetGroup = function(g){ isGroup = g; renderItemSchedule(); };
+  window.isSetShow = function(k, on){ const proj=curProj(); if(!proj) return; store(proj).show[k] = !!on; save(); renderItemSchedule(); };
+  window.isToggleHide = function(k){ const proj=curProj(); if(!proj) return; const key=decodeURIComponent(k), h=store(proj).hidden; if(h[key]) delete h[key]; else h[key]=true; save(); renderItemSchedule(); };
+  window.isSetShowHidden = function(on){ isShowHidden = !!on; renderItemSchedule(); };
+  window.isUnhideAll = function(){ const proj=curProj(); if(!proj) return; store(proj).hidden = {}; save(); renderItemSchedule(); };
+  window.isSetSize = function(z){ const proj=curProj(); if(!proj) return; store(proj).imgSize = z; save(); renderItemSchedule(); };
+  window.isAdjOpen = function(k){ const key=decodeURIComponent(k); isAdjKey = (isAdjKey===key) ? null : key; renderItemSchedule(); };
+  // Live update while dragging a slider (no re-render); saved on release.
+  window.isAdj = function(k, prop, val){
+    const proj=curProj(); if(!proj) return; const key=decodeURIComponent(k); const st=store(proj);
+    const a = adjOf(proj, key); a[prop] = (prop==='fit') ? val : parseFloat(val); st.imgAdj[key] = a;
+    const fr = document.querySelector('#page-item-schedule .is-frame[data-key="'+k+'"] img'); if(fr) fr.setAttribute('style', imgStyle(a));
+  };
+  window.isAdjSave = function(rerender){ save(); if(rerender) renderItemSchedule(); };
+
+  // Drag an image inside its frame to position it; mouse wheel / trackpad pinch zooms.
+  // A click without dragging opens (or closes) that image's Adjust panel.
+  (function(){
+    let drag=null;
+    const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+    document.addEventListener('pointerdown', e=>{
+      const fr = e.target.closest && e.target.closest('#page-item-schedule .is-frame'); if(!fr || e.button!==0) return;
+      const proj=curProj(); if(!proj) return;
+      const key=decodeURIComponent(fr.dataset.key);
+      e.preventDefault();
+      drag={ fr, k:fr.dataset.key, key, x0:e.clientX, y0:e.clientY, a:adjOf(proj,key), size:fr.clientWidth||110, moved:false };
+      try{ fr.setPointerCapture(e.pointerId); }catch(_){}
+      fr.style.cursor='grabbing';
+    });
+    document.addEventListener('pointermove', e=>{
+      if(!drag) return;
+      const dx=e.clientX-drag.x0, dy=e.clientY-drag.y0;
+      if(!drag.moved && Math.abs(dx)+Math.abs(dy)<4) return;
+      if(!drag.moved){
+        drag.moved=true;
+        // Nothing to move in a whole-image Fit at 100% — switch to Fill so the drag does something.
+        if(drag.a.fit!=='cover' && drag.a.z<=1){ drag.a.fit='cover'; isAdj(drag.k,'fit','cover'); }
+      }
+      const sc=100/(drag.size*Math.max(1,drag.a.z));
+      isAdj(drag.k,'x', clamp(drag.a.x - dx*sc, 0, 100));
+      isAdj(drag.k,'y', clamp(drag.a.y - dy*sc, 0, 100));
+    });
+    const end=e=>{
+      if(!drag) return; const d=drag; drag=null; d.fr.style.cursor='grab';
+      if(d.moved){ isAdjKey=d.key; isAdjSave(true); } else { isAdjOpen(d.k); }
+    };
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+    let wt=null;
+    document.addEventListener('wheel', e=>{
+      const fr = e.target.closest && e.target.closest('#page-item-schedule .is-frame'); if(!fr) return;
+      const proj=curProj(); if(!proj) return;
+      e.preventDefault();
+      const a=adjOf(proj, decodeURIComponent(fr.dataset.key));
+      isAdj(fr.dataset.key,'z', clamp(+(a.z*Math.exp(-e.deltaY*0.0015)).toFixed(3), 1, 4));
+      clearTimeout(wt); wt=setTimeout(()=>{ isAdjKey=decodeURIComponent(fr.dataset.key); isAdjSave(true); }, 350);
+    }, {passive:false});
+  })();
+  window.isAdjReset = function(k){ const proj=curProj(); if(!proj) return; delete store(proj).imgAdj[decodeURIComponent(k)]; save(); renderItemSchedule(); };
+  window.isAutoGrow = function(el){ el.style.height='auto'; el.style.height=Math.max(44, el.scrollHeight+2)+'px'; };
+  window.isNoteSave = function(el){
+    const proj = curProj(); if(!proj) return;
+    store(proj).notes[decodeURIComponent(el.dataset.key)] = el.value; save();
+  };
+
+  // Photos added here are shrunk to ≤700px JPEG so the synced data stays small.
+  window.isPhotoUpload = function(k){
+    const proj = curProj(); if(!proj) return;
+    const key = decodeURIComponent(k);
+    const inp = document.createElement('input'); inp.type='file'; inp.accept='image/*';
+    inp.onchange = ()=>{
+      const f = inp.files && inp.files[0]; if(!f) return;
+      const rd = new FileReader();
+      rd.onload = ()=>{
+        const img = new Image();
+        img.onload = ()=>{
+          const sc = Math.min(1, 700/Math.max(img.width, img.height));
+          const c = document.createElement('canvas'); c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc);
+          const ctx = c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); ctx.drawImage(img,0,0,c.width,c.height);
+          store(proj).photos[key] = c.toDataURL('image/jpeg', 0.85); save(); renderItemSchedule();
+        };
+        img.onerror = ()=>{ store(proj).photos[key] = rd.result; save(); renderItemSchedule(); };
+        img.src = rd.result;
+      };
+      rd.readAsDataURL(f);
+    };
+    inp.click();
+  };
+  window.isPhotoRemove = function(k){
+    const proj = curProj(); if(!proj) return;
+    delete store(proj).photos[decodeURIComponent(k)]; save(); renderItemSchedule();
+  };
+
+  window.printItemSchedule = async function(){
+    const proj = curProj(); if(!proj){ alert('Open a project first.'); return; }
+    // save any note still being typed
+    document.querySelectorAll('#page-item-schedule textarea[data-key]').forEach(el=>{ if(document.activeElement===el) isNoteSave(el); });
+    const { rows } = collect(proj);
+    if(typeof sbPrewarmSignedUrls==='function') await sbPrewarmSignedUrls(rows.map(r=>r.photo).filter(Boolean));
+    const box = document.createElement('div'); box.id='is-print-doc'; box.style.display='none';
+    box.innerHTML = buildDoc(proj, false); document.body.appendChild(box);
+    printPreview('is-print-doc','Item Schedule',
+      '@page{size:letter;margin:0.5in}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}thead{display:table-header-group}tr{page-break-inside:avoid;break-inside:avoid}.is-frame img{max-width:none !important;height:100% !important}',
+      proj+' - Item Schedule');
+    setTimeout(()=>box.remove(), 500);
+  };
+})();
+
 </script>
 </body>
 </html>
