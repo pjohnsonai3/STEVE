@@ -2036,6 +2036,7 @@
         <button class="btn btn-sm" onclick="exportBTcsv()">↓ CSV</button>
         <button class="btn btn-sm btn-danger" onclick="btResetTracker()" title="Clear and reseed this tracker">↺ Reset</button>
         <select class="select-styled" id="bt-pa-filter" onchange="btSetPAView(this.value)" style="width:170px;display:none" title="Each Purchase Authorization has its own tracker"><option value="">All PAs</option></select>
+        <button class="btn btn-sm" id="bt-lock-btn" onclick="btToggleLock()" title="Freeze procurement fee, contingency, freight, tariff and tax at the Purchase Authorization's amounts">🔓 Lock to PA</button>
         <button class="btn btn-sm" onclick="btSaveNow()" title="Changes save automatically — this forces a save and cloud sync now">Save</button>
         <span id="bt-save-state" style="font-size:11px;color:var(--text3);white-space:nowrap">Autosaves as you work</span>
         <label style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text2);cursor:pointer;user-select:none" title="Adds List Price and Discount % columns — the trade discount ai3 gets vs. list">
@@ -7446,7 +7447,7 @@ function savePA(){
     currentPAId=pas[pas.length-1].id;
     document.getElementById('pa-editor-breadcrumb').textContent=paNum;
   }
-  if(typeof btSyncRatesFromPA==='function' && btSyncRatesFromPA(projName)) DB.save('fp11_bt', budgetTrackers);
+  if(typeof btSyncRatesFromPA==='function' && budgetTrackers[projName]){ const _r=btSyncRatesFromPA(projName), _i=btSyncItemsFromPA(projName); if(_r||_i.changed) DB.save('fp11_bt', budgetTrackers); }
   saveAll();
   recalcPA();
 }
@@ -7483,7 +7484,7 @@ function paPersist(){
     currentPAId=pas[pas.length-1].id;
     const bc=document.getElementById('pa-editor-breadcrumb'); if(bc) bc.textContent=paNum;
   }
-  if(typeof btSyncRatesFromPA==='function' && btSyncRatesFromPA(projName)) DB.save('fp11_bt', budgetTrackers);
+  if(typeof btSyncRatesFromPA==='function' && budgetTrackers[projName]){ const _r=btSyncRatesFromPA(projName), _i=btSyncItemsFromPA(projName); if(_r||_i.changed) DB.save('fp11_bt', budgetTrackers); }
   saveAll();
 }
 
@@ -12507,7 +12508,121 @@ function ensureBudgetTracker(projName){
   if(btSyncLeadTimesFromPA(projName) > 0) saveAll();
   // Keep the tracker's fee / contingency / freight / tariff / tax % linked to the PA.
   if(btSyncRatesFromPA(projName)) saveAll();
+  // Keep line items (qty / price / added items) linked to the PA too.
+  if(btSyncItemsFromPA(projName).changed) saveAll();
   return budgetTrackers[projName];
+}
+
+// ── Lock to PA ──────────────────────────────────────────────────────────────
+// Once real POs are being issued the tracker's actual prices move away from the PA.
+// Locking snapshots the PA's dollar amounts for procurement fee, contingency, freight,
+// tariff and tax (and the percentages), and the tracker shows those instead of
+// recalculating them from actual prices. While locked, the PA -> tracker syncs are off.
+function btPAAmounts(pa){
+  const allItems = pa.items ? pa.items.filter(i=>!i.isCategory) : [];
+  const sub = allItems.reduce((a,i)=>a+((i.costType==='excluded'?0:(i.qty||0)*(i.price||0))),0);
+  const goodsSub = splitGoodsInstall(pa.items,'price').goods;
+  const feePct=(pa.feePct??25)/100, contPct=(pa.contPct??5)/100, freightPct=(pa.freightPct??10)/100,
+        tariffPct=(pa.tariffPct??5)/100, taxPct=(pa.taxPct??8.9)/100;
+  const fee = pa.feeOverride ?? (pa.feeFixed!=null ? pa.feeFixed
+        : (typeof sfFee==='function') ? sfFee(pa.project,pa.items,goodsSub,feePct*100).fee : goodsSub*feePct);
+  const cont = pa.contOverride ?? contBaseOf(pa.project,goodsSub,sub-goodsSub)*contPct;
+  const freight = pa.freightOverride ?? ftBaseOf(pa.items,'price',pa.project)*freightPct;
+  const tariff = pa.tariffOverride ?? goodsSub*tariffPct;
+  const tax = pa.taxOverride ?? (ftBaseOf(pa.items,'price',pa.project)+freight)*taxPct;
+  return {fee, cont, freight, tariff, tax, goodsSub, sub};
+}
+function btIsLocked(bt){ return !!(bt && bt.locked && bt.locked.on); }
+function btToggleLock(){
+  const projName = btCurrentProject;
+  const bt = budgetTrackers[projName];
+  if(!bt) return;
+  if(btIsLocked(bt)){
+    if(!confirm('Unlock? Fees will go back to recalculating from the tracker\'s actual prices, and PA syncing resumes.')) return;
+    bt.locked.on = false;
+  } else {
+    const pa = pas.find(p => p.project === projName && p.items && p.items.length);
+    if(!pa){ alert('No Purchase Authorization found for this project to lock to.'); return; }
+    const a = btPAAmounts(pa);
+    bt.feePct=pa.feePct??25; bt.contPct=pa.contPct??5; bt.freightPct=pa.freightPct??10;
+    bt.tariffPct=pa.tariffPct??5; bt.taxPct=pa.taxPct??8.9;
+    bt.locked = {on:true, at:new Date().toISOString(), paId:pa.id||'', paNum:pa.paNum||'',
+      fee:a.fee, cont:a.cont, freight:a.freight, tariff:a.tariff, tax:a.tax};
+  }
+  DB.save('fp11_bt', budgetTrackers);
+  renderBTTable();
+}
+
+// Bring a project's tracker line items in line with its PA. Matches by item number
+// (or category + name when there is no item number). Never touches payments, order
+// numbers, status, vendor or anything else entered in the tracker.
+//  - PA Qty / PA Price columns (budgetQty / budgetPrice) always follow the PA.
+//  - Tracker qty / actual price follow the PA only if the tracker still matched the
+//    old PA value (i.e. nobody overrode it in the tracker).
+//  - Items on the PA that the tracker lacks are added, next to their PA neighbour.
+//  - Items only in the tracker are left alone.
+function btSyncItemsFromPA(projName){
+  const out = {changed:false, updated:0, added:0};
+  const bt = budgetTrackers[projName];
+  if(!bt || !bt.items) return out;
+  if(bt.locked && bt.locked.on) return out;     // frozen to the PA — don't touch
+  const pa = pas.find(p => p.project === projName && p.items && p.items.length);
+  if(!pa) return out;
+  const norm = v => String(v==null?'':v).trim().toLowerCase();
+  const keyOf = (it, cat) => it.itemNum && String(it.itemNum).trim()
+      ? 'n:' + norm(it.itemNum)
+      : 'c:' + norm(cat) + '|' + norm(it.name);
+  // Index tracker items by key, tracking the category each sits under
+  const index = {};
+  let tcat = '';
+  bt.items.forEach(it => {
+    if(it.isCategory){ tcat = it.name || it.category || ''; return; }
+    const k = keyOf(it, tcat);
+    if(!(k in index)) index[k] = it;
+  });
+  const catIndex = {};
+  bt.items.forEach(it => { if(it.isCategory) catIndex[norm(it.name||it.category)] = it; });
+  let nextId = Math.max(0, ...bt.items.map(i => i.id||0)) + 1;
+  let pcat = '';
+  let anchor = null; // tracker item that the next added PA item goes after
+  pa.items.forEach(it => {
+    if(it.isCategory){
+      pcat = it.name || '';
+      const existing = catIndex[norm(pcat)];
+      if(existing){ anchor = existing; }
+      else {
+        const c = {id:nextId++, category:pcat, itemNum:'', name:pcat, vendor:'', description:'', qty:0, estPrice:0,
+          leadTime:'', isCategory:true, orderNo:'', amtPaid:0, paymentType:'', taxPaid:0, freightPaid:0,
+          datePaid:'', budgetQty:0, budgetPrice:0, contingencyUsed:0, statusRemarks:''};
+        const at = anchor ? bt.items.indexOf(anchor) + 1 : bt.items.length;
+        bt.items.splice(at, 0, c);
+        catIndex[norm(pcat)] = c; anchor = c; out.added++; out.changed = true;
+      }
+      return;
+    }
+    const k = keyOf(it, pcat);
+    const tr = index[k];
+    const q = parseFloat(it.qty)||0, pr = parseFloat(it.price)||0;
+    if(tr){
+      const oq = parseFloat(tr.budgetQty)||0, op = parseFloat(tr.budgetPrice)||0;
+      if(oq !== q || op !== pr){
+        if((parseFloat(tr.qty)||0) === oq)      tr.qty = q;
+        if((parseFloat(tr.estPrice)||0) === op) tr.estPrice = pr;
+        tr.budgetQty = q; tr.budgetPrice = pr;
+        out.updated++; out.changed = true;
+      }
+      anchor = tr;
+    } else {
+      const n = {id:nextId++, category:'', itemNum:it.itemNum||'', name:it.name||'', vendor:it.vendor||'',
+        description:it.description||'', qty:q, estPrice:pr, leadTime:it.leadTime||'', isCategory:false,
+        orderNo:'', amtPaid:0, paymentType:'', taxPaid:0, freightPaid:0, datePaid:'',
+        budgetQty:q, budgetPrice:pr, contingencyUsed:0, statusRemarks:''};
+      const at = anchor ? bt.items.indexOf(anchor) + 1 : bt.items.length;
+      bt.items.splice(at, 0, n);
+      index[k] = n; anchor = n; out.added++; out.changed = true;
+    }
+  });
+  return out;
 }
 
 // Copy the percentages from a project's Purchase Authorization into its tracker, so a
@@ -12517,6 +12632,7 @@ function ensureBudgetTracker(projName){
 function btSyncRatesFromPA(projName){
   const bt = budgetTrackers[projName];
   if(!bt) return false;
+  if(bt.locked && bt.locked.on) return false;   // frozen to the PA — don't touch
   const pa = pas.find(p => p.project === projName && p.items && p.items.length) || pas.find(p => p.project === projName);
   if(!pa) return false;
   let changed = false;
@@ -12647,11 +12763,12 @@ function renderBTTable(){
   // Fee and contingency on goods only (never installation); freight and tax also exclude art
   const _btR = feeRules(projName);
   const ftSubtotal = _btR.artNoFT ? goodsItems.filter(i=>!isArtLine(i,i._cat)).reduce((a,i)=>a+(i.qty||0)*(i.estPrice||0), 0) : goodsSubtotal;
-  const feeAmt     = goodsSubtotal * feeP;
-  const contAmt    = (_btR.contGoodsOnly ? goodsSubtotal : paSubtotal) * contP;
-  const freightAmt = ftSubtotal * freightP;
-  const tariffAmt  = goodsSubtotal * tariffP;
-  const taxAmt     = (ftSubtotal + freightAmt) * taxP;  // freight is also taxed
+  const _lk = btIsLocked(bt) ? bt.locked : null;   // frozen to the PA's dollar amounts
+  const feeAmt     = _lk ? _lk.fee     : goodsSubtotal * feeP;
+  const contAmt    = _lk ? _lk.cont    : (_btR.contGoodsOnly ? goodsSubtotal : paSubtotal) * contP;
+  const freightAmt = _lk ? _lk.freight : ftSubtotal * freightP;
+  const tariffAmt  = _lk ? _lk.tariff  : goodsSubtotal * tariffP;
+  const taxAmt     = _lk ? _lk.tax     : (ftSubtotal + freightAmt) * taxP;  // freight is also taxed
   const paTotal    = paSubtotal + feeAmt + contAmt + freightAmt + tariffAmt + taxAmt;
 
   const totalPaid    = lineItems.reduce((a,i)=>a+(i.amtPaid||0),0);
@@ -12675,6 +12792,12 @@ function renderBTTable(){
   const clientReceived = btGetClientTotalReceived ? btGetClientTotalReceived(projName) : null;
   const clientBalance  = clientReceived !== null ? paTotal - clientReceived : null;
 
+  const _lb = document.getElementById('bt-lock-btn');
+  if(_lb){
+    const on = btIsLocked(bt);
+    _lb.textContent = on ? '🔒 Locked to ' + (bt.locked.paNum||'PA') : '🔓 Lock to PA';
+    _lb.className = 'btn btn-sm' + (on ? ' btn-primary' : '');
+  }
   document.getElementById('bt-stats').innerHTML = [
     ['PA Subtotal', '$'+fmtD(paSubtotal), ''],
     ['PA Total (w/ fees)', '$'+fmtD(paTotal), ''],
@@ -13682,9 +13805,10 @@ function printBudgetTracker(){
         tariffP=(bt.tariffPct||0)/100, taxP=bt.taxPct/100;
   const _prR=feeRules(projName);
   const _ftS=_prR.artNoFT ? goodsItems.filter(i=>!isArtLine(i,i._cat)).reduce((a,i)=>a+(i.qty||0)*(i.estPrice||0),0) : goodsSubtotal;
-  const feeAmt=goodsSubtotal*feeP, contAmt=(_prR.contGoodsOnly?goodsSubtotal:paSubtotal)*contP,
-        freightAmt=_ftS*freightP, tariffAmt=goodsSubtotal*tariffP,
-        taxAmt=(_ftS+freightAmt)*taxP;
+  const _lk = btIsLocked(bt) ? bt.locked : null;
+  const feeAmt=_lk?_lk.fee:goodsSubtotal*feeP, contAmt=_lk?_lk.cont:(_prR.contGoodsOnly?goodsSubtotal:paSubtotal)*contP,
+        freightAmt=_lk?_lk.freight:_ftS*freightP, tariffAmt=_lk?_lk.tariff:goodsSubtotal*tariffP,
+        taxAmt=_lk?_lk.tax:(_ftS+freightAmt)*taxP;
   const paTotal=paSubtotal+feeAmt+contAmt+freightAmt+tariffAmt+taxAmt;
 
   // Get logo src
